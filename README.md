@@ -2,22 +2,19 @@
 
 A responsive movie and TV discovery website using MovieZone's lime green, white and light-grey visual identity.
 
-## Included
-- Responsive homepage and navigation for Home, Movies, TV Shows, Watchlist and History.
-- Live trending, popular movie and popular TV catalogue sections.
-- TMDB-backed search/detail API, recommendations-ready routes, TV season metadata and regional watch-provider availability.
-- Browser-local watchlist and recently viewed history.
-- Accessible controls, lazy-loaded posters and reduced-motion support.
-- Cloudflare Pages Functions API under `functions/api/[[path]].js`.
+## Cloudflare Workers deployment
 
-## Deploy with Cloudflare Pages
-1. Connect this GitHub repository to Cloudflare Pages and use the repository root as the project root.
-2. This is a plain static HTML/CSS/JavaScript project; no build command is required. Set the build output directory to `/` (or leave the Pages static asset default as instructed by the Cloudflare setup UI).
-3. In Cloudflare Pages, open Settings → Variables and Secrets and add a server-side secret named `TMDB_API_KEY`. Use a TMDB API Read Access Token. Never put the token in browser JavaScript or commit it to Git.
-4. Redeploy after adding the secret. Check `/api/health`; the response should report `metadataConfigured: true`.
-5. Review TMDB's current API terms and display its required attribution where applicable.
+This repository uses a Cloudflare Worker with Static Assets. The Worker handles the API and serves the existing root-level HTML, CSS, JavaScript and image assets.
+
+1. Connect this repository to Cloudflare Workers Builds, using the repository root.
+2. Set the deploy command to `npx wrangler deploy`. No build command or package installation is required.
+3. In the Worker's settings, add a server-side secret named `TMDB_API_KEY` containing your TMDB API Read Access Token. Do not put the token in browser JavaScript or commit it to Git.
+4. Deploy, then visit `/api/health`. It should return `ok: true` and report whether the secret is configured.
+
+The `.assetsignore` file keeps Worker source, Wrangler configuration, documentation and the obsolete Pages Functions folder out of the public static asset bundle.
 
 ## API routes
+
 - `GET /api/health`
 - `GET /api/home`
 - `GET /api/search?q={query}&page={page}`
@@ -29,13 +26,22 @@ A responsive movie and TV discovery website using MovieZone's lime green, white 
 - `GET /api/movie/{id}/watch-providers?region=US`
 - `GET /api/tv/{id}/watch-providers?region=US`
 
-## Playback and advertising
-Playback is intentionally not activated. The previously supplied embed host has not yet been verified against current provider documentation, permissions and permitted-use terms. No stream scraping, DRM/paywall bypass or unauthorized hosting is included. Once an approved provider is confirmed, implement its documented embed contract and user-facing error handling.
+## Features
 
-Ad placements are not hard-coded because publisher placement codes must belong to the site owner. Add only owner-supplied, approved ad snippets after reviewing the ad network's policies. Ads must not cover playback controls or force clicks.
+- Responsive homepage and navigation for Home, Movies, TV Shows, Watchlist and History.
+- Live trending, popular movie and popular TV catalogue sections.
+- TMDB-backed search/detail API, recommendations, TV season metadata and regional watch-provider availability.
+- Browser-local watchlist and recently viewed history.
+- Accessible controls, lazy-loaded posters and reduced-motion support.
 
-## Privacy and storage
-Watchlist and recent-title history are stored in this browser's localStorage. Clearing browser site data removes them. Add a privacy notice that accurately describes the site's actual storage, analytics, embeds and advertising before launch.
+## Playback, advertising and privacy
+
+Playback is intentionally not activated. No stream scraping, DRM/paywall bypass or unauthorized hosting is included. Add only provider integrations that are documented and permitted.
+
+Ad placements are not hard-coded; add only owner-supplied, approved ad snippets after reviewing the ad network's policies.
+
+Watchlist and recent-title history are stored in this browser's localStorage. Clearing browser site data removes them. Add a privacy notice that accurately describes actual storage, analytics, embeds and advertising before launch.
 
 ## Metadata and attribution
+
 MovieZone uses TMDB metadata when configured. MovieZone is not endorsed or certified by TMDB. Regional availability is informational and should link users to the provider/TMDB destination rather than implying MovieZone hosts the content. Follow TMDB and JustWatch attribution and usage terms.
