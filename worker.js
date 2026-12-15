@@ -20,12 +20,18 @@ function safeId(value) {
   return /^\d{1,12}$/.test(value || "");
 }
 
+function getTmdbToken(env) {
+  // Accept the existing Cloudflare secret name; retain backward compatibility.
+  return env.TMDB_API_READ_ACCESS_TOKEN || env.TMDB_API_KEY;
+}
+
 async function tmdb(path, env) {
-  if (!env.TMDB_API_KEY) throw new Error("TMDB_API_KEY is not configured");
+  const token = getTmdbToken(env);
+  if (!token) throw new Error("TMDB_API_READ_ACCESS_TOKEN is not configured");
   const url = new URL(API_ORIGIN + path);
   const response = await fetch(url, {
     headers: {
-      Authorization: "Bearer " + env.TMDB_API_KEY,
+      Authorization: "Bearer " + token,
       Accept: "application/json"
     }
   });
@@ -55,13 +61,13 @@ async function handleApi(request, env) {
       return json({
         ok: true,
         service: "moviezone-api",
-        metadataConfigured: Boolean(env.TMDB_API_KEY)
+        metadataConfigured: Boolean(getTmdbToken(env))
       });
     }
 
-    if (!env.TMDB_API_KEY) {
+    if (!getTmdbToken(env)) {
       return json({
-        error: "Catalogue not configured. Add TMDB_API_KEY as a Cloudflare Worker secret."
+        error: "Catalogue not configured. Add TMDB_API_READ_ACCESS_TOKEN as a Cloudflare Worker secret."
       }, 503);
     }
 
