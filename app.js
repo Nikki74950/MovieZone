@@ -1,40 +1,27 @@
-const titles = [
-  {id:1,title:"Midnight Run",year:2025,genre:"Action",tone:"tone-1"},
-  {id:2,title:"The Last Chapter",year:2024,genre:"Drama",tone:"tone-2"},
-  {id:3,title:"Beyond the Stars",year:2025,genre:"Sci-Fi",tone:"tone-3"},
-  {id:4,title:"Summer Days",year:2023,genre:"Comedy",tone:"tone-4"},
-  {id:5,title:"Hidden Truth",year:2024,genre:"Drama",tone:"tone-5"},
-  {id:6,title:"Wild Horizon",year:2025,genre:"Action",tone:"tone-6"}
-];
-let activeFilter = "All";
-let saved = JSON.parse(localStorage.getItem("moviezone-watchlist") || "[]");
-const grid = document.querySelector("#movieGrid");
-const search = document.querySelector("#searchInput");
-function render(){
-  const query = search.value.trim().toLowerCase();
-  const visible = titles.filter(item => (activeFilter==="All" || item.genre===activeFilter) && item.title.toLowerCase().includes(query));
-  grid.innerHTML = visible.length ? visible.map(item => `
-    <article class="movie-card">
-      <div class="movie-art ${item.tone}"><span>${item.title.toUpperCase()}</span></div>
-      <div class="card-meta"><div><h3>${item.title}</h3><small>${item.year} · ${item.genre}</small></div>
-      <button class="save-button ${saved.includes(item.id)?"saved":""}" data-save="${item.id}" aria-label="${saved.includes(item.id)?"Remove from":"Add to"} watchlist">${saved.includes(item.id)?"♥":"♡"}</button></div>
-    </article>`).join("") : '<p>No titles found. Try another search.</p>';
-  renderWatchlist();
-}
-function renderWatchlist(){
-  const el = document.querySelector("#watchlistItems");
-  const items = titles.filter(item => saved.includes(item.id));
-  el.textContent = items.length ? items.map(item => item.title + " (" + item.year + ")").join(" · ") : "Your watchlist is empty. Add a title using the ♡ button.";
-}
-document.querySelectorAll(".filter").forEach(button => button.addEventListener("click",()=>{
-  document.querySelector(".filter.active")?.classList.remove("active");
-  button.classList.add("active"); activeFilter=button.dataset.filter; render();
-}));
-search.addEventListener("input",render);
-grid.addEventListener("click",event=>{
-  const button=event.target.closest("[data-save]"); if(!button)return;
-  const id=Number(button.dataset.save);
-  saved=saved.includes(id)?saved.filter(value=>value!==id):[...saved,id];
-  localStorage.setItem("moviezone-watchlist",JSON.stringify(saved)); render();
-});
-render();
+const API = "/api";
+const STORAGE = {watchlist:"moviezone-watchlist-v1",history:"moviezone-history-v1"};
+const state = {filter:"all",query:"",watchlist:readStore(STORAGE.watchlist),history:readStore(STORAGE.history),catalogue:{trending:[],movies:[],shows:[]}};
+const $ = (selector) => document.querySelector(selector);
+function readStore(key){try{return JSON.parse(localStorage.getItem(key)||"[]");}catch{return [];}}
+function saveStore(){localStorage.setItem(STORAGE.watchlist,JSON.stringify(state.watchlist));localStorage.setItem(STORAGE.history,JSON.stringify(state.history));}
+function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,(char)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
+function posterUrl(path){return path?"https://image.tmdb.org/t/p/w342"+path:"";}
+function titleName(item){return item.title||item.name||"Untitled";}
+function yearOf(item){const date=item.release_date||item.first_air_date||"";return date?date.slice(0,4):"Year unknown";}
+function keyOf(item){return (item.media_type||item.type||"movie")+":"+item.id;}
+function normalise(item,type){return {...item,media_type:item.media_type||type||"movie"};}
+function card(item){const title=titleName(item);const saved=state.watchlist.some(x=>keyOf(x)===keyOf(item));const image=posterUrl(item.poster_path);return '<article class="movie-card"><button class="poster-button" data-details="'+escapeHtml(keyOf(item))+'" aria-label="View details for '+escapeHtml(title)+'">'+(image?'<img loading="lazy" src="'+image+'" alt="Poster for '+escapeHtml(title)+'">':'<span class="poster-placeholder">'+escapeHtml(title)+'</span>')+'</button><div class="card-meta"><div><h4>'+escapeHtml(title)+'</h4><small>'+escapeHtml(yearOf(item))+' · '+(item.media_type==="tv"?"TV":"Movie")+'</small></div><button class="save-button '+(saved?"saved":"")+'" data-save="'+escapeHtml(keyOf(item))+'" aria-label="'+(saved?"Remove from":"Add to")+' watchlist">'+(saved?"♥":"♡")+'</button></div></article>';}
+function renderGrid(selector,items){const el=$(selector);if(!el)return;const filtered=items.filter(item=>{const kind=item.media_type==="tv"?"tv":"movie";return (state.filter==="all"||state.filter===kind)&&titleName(item).toLowerCase().includes(state.query);});el.innerHTML=filtered.length?filtered.map(card).join(""):'<p class="muted">No titles match this search.</p>';}
+function renderAll(){renderGrid("#trendingGrid",state.catalogue.trending);renderGrid("#moviesGrid",state.catalogue.movies);renderGrid("#showsGrid",state.catalogue.shows);renderSaved();}
+function renderSaved(){const watch=$("#watchlistItems"),history=$("#historyItems");const all=[...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows];const resolve=(key)=>all.find(x=>keyOf(x)===key)||state.watchlist.find(x=>keyOf(x)===key);const saved=state.watchlist.map(resolve).filter(Boolean);const recent=state.history.map(resolve).filter(Boolean);watch.innerHTML=saved.length?saved.map(card).join(""):"Your watchlist is empty. Add a title using the ♡ button.";history.innerHTML=recent.length?recent.map(card).join(""):"No recently viewed titles yet.";}
+async function request(path){const response=await fetch(API+path,{headers:{Accept:"application/json"}});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Catalogue request failed ("+response.status+")");return data;}
+async function loadCatalogue(){const status=$("#catalogueStatus");try{const data=await request("/home");state.catalogue.trending=(data.trending||[]).map(x=>normalise(x));state.catalogue.movies=(data.movies||[]).map(x=>normalise(x,"movie"));state.catalogue.shows=(data.tv||[]).map(x=>normalise(x,"tv"));status.textContent="Live catalogue";renderAll();}catch(error){status.textContent="Catalogue not connected";const message='<p class="muted">Live catalogue is not configured yet. Add your TMDB API key as a Cloudflare Pages secret named TMDB_API_KEY, then redeploy.</p>';["#trendingGrid","#moviesGrid","#showsGrid"].forEach(s=>$(s).innerHTML=message);}}
+function remember(item){const key=keyOf(item);state.history=[key,...state.history.filter(x=>x!==key)].slice(0,20);saveStore();renderSaved();}
+async function openDetails(key){const item=[...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows,...state.watchlist].find(x=>keyOf(x)===key);if(!item)return;remember(item);const dialog=$("#detailDialog"),content=$("#detailContent");content.innerHTML='<p class="muted">Loading title details…</p>';dialog.showModal();try{const kind=item.media_type==="tv"?"tv":"movie";const data=await request("/"+kind+"/"+encodeURIComponent(item.id));const providers=await request("/"+kind+"/"+encodeURIComponent(item.id)+"/watch-providers?region=US").catch(()=>({results:[]}));const providersData=providers.results||providers;const image=posterUrl(data.poster_path||item.poster_path);const groups=[["Subscription",providersData.flatrate],["Free",providersData.free],["With ads",providersData.ads],["Rent",providersData.rent],["Buy",providersData.buy]];const availability=groups.filter(g=>g[1]&&g[1].length).map(g=>'<p><b>'+g[0]+':</b> '+g[1].map(p=>escapeHtml(p.provider_name)).join(", ")+'</p>').join("")||'<p>No US availability information found.</p>';content.innerHTML='<div class="detail-layout">'+(image?'<img class="detail-poster" src="'+image+'" alt="Poster for '+escapeHtml(titleName(data))+'">':'')+'<div><p class="eyebrow">'+(kind==="tv"?"TV SERIES":"MOVIE")+'</p><h2>'+escapeHtml(titleName(data))+'</h2><p class="detail-meta">'+escapeHtml(yearOf(data))+' · '+escapeHtml((data.genres||[]).map(g=>g.name).join(", "))+'</p><p>'+escapeHtml(data.overview||"No synopsis is available.")+'</p><p><b>Rating:</b> '+(data.vote_average?data.vote_average.toFixed(1)+"/10":"Not rated")+'</p><h3>Where to watch · US</h3>'+availability+'<p class="muted">Provider listings are informational; follow the provider link for viewing options.</p><button class="button button-lime" id="detailSave">'+(state.watchlist.some(x=>keyOf(x)===key)?"Remove from watchlist":"Add to watchlist")+'</button><div class="playback-note"><b>Playback</b><p>Playback is not enabled yet. MovieZone will only connect a player after a permitted provider and its official embed documentation are verified.</p></div></div></div>';$("#detailSave").addEventListener("click",()=>toggleSaved(item));}catch(error){content.innerHTML='<h2>'+escapeHtml(titleName(item))+'</h2><p class="muted">'+escapeHtml(error.message)+'</p>';}}
+function toggleSaved(item){const key=keyOf(item);state.watchlist=state.watchlist.some(x=>keyOf(x)===key)?state.watchlist.filter(x=>keyOf(x)!==key):[item,...state.watchlist];saveStore();renderAll();if($("#detailSave"))$("#detailSave").textContent=state.watchlist.some(x=>keyOf(x)===key)?"Remove from watchlist":"Add to watchlist";}
+document.addEventListener("click",event=>{const save=event.target.closest("[data-save]");if(save){const key=save.dataset.save;const item=[...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows,...state.watchlist].find(x=>keyOf(x)===key);if(item)toggleSaved(item);return;}const details=event.target.closest("[data-details]");if(details)openDetails(details.dataset.details);});
+$("#searchInput").addEventListener("input",event=>{state.query=event.target.value.trim().toLowerCase();renderAll();});
+document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{document.querySelector(".filter.active")?.classList.remove("active");button.classList.add("active");state.filter=button.dataset.filter;renderAll();}));
+$("#closeDialog").addEventListener("click",()=>$("#detailDialog").close());
+$("#detailDialog").addEventListener("click",event=>{if(event.target===$("#detailDialog"))$("#detailDialog").close();});
+renderSaved();loadCatalogue();
