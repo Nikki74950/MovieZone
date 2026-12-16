@@ -1,6 +1,6 @@
 const API = "/api";
 const STORAGE = {watchlist:"moviezone-watchlist-v1",history:"moviezone-history-v1"};
-const state = {filter:"all",query:"",watchlist:readStore(STORAGE.watchlist),history:readStore(STORAGE.history),catalogue:{trending:[],movies:[],shows:[],latest:[],fans:[],topRated:[]},personalRecommendations:[],featured:null,remoteResults:[],detailItems:[],currentDetailId:null,currentDetailKind:"movie",searchTimer:null,browseType:"movie",browseSort:"popularity.desc",browseRegion:"NG",browseGenre:"",browseProvider:"",discoveryResults:[],moviePage:1,tvPage:1,movieLoading:false,tvLoading:false};
+const state = {filter:"all",query:"",watchlist:readStore(STORAGE.watchlist),history:readStore(STORAGE.history),catalogue:{trending:[],movies:[],shows:[],latest:[],fans:[],topRated:[]},personalRecommendations:[],featured:null,remoteResults:[],detailItems:[],currentDetailId:null,currentDetailKind:"movie",searchTimer:null,browseType:"movie",browseSort:"popularity.desc",browseRegion:"US",browseGenre:"",browseProvider:"",discoveryResults:[],moviePage:1,tvPage:1,movieLoading:false,tvLoading:false};
 const $ = (selector) => document.querySelector(selector);
 function readStore(key){try{return JSON.parse(localStorage.getItem(key)||"[]");}catch{return [];}}
 function saveStore(){localStorage.setItem(STORAGE.watchlist,JSON.stringify(state.watchlist));localStorage.setItem(STORAGE.history,JSON.stringify(state.history));}
@@ -54,7 +54,7 @@ async function loadMoreTitles(type){
 }
 
 async function loadDiscoveryOptions(){
- const type=state.browseType,region=state.browseRegion;
+ const type=state.browseType,region="US";
  const [genres,providers]=await Promise.all([
   request("/genres?type="+type),
   request("/providers?type="+type+"&region="+region)
@@ -67,10 +67,10 @@ function renderDiscoveryOptions(){
  const genres=$("#genreList"),providers=$("#providerList");
  if(genres)genres.innerHTML=state.availableGenres?.length?state.availableGenres.map(g=>'<button type="button" class="genre-tile '+(String(g.id)===state.browseGenre?"active":"")+'" data-genre="'+g.id+'">'+escapeHtml(g.name)+'<span>Explore →</span></button>').join(""):'<p class="muted">Genres are unavailable.</p>';
  if(providers)providers.innerHTML=state.availableProviders?.length?state.availableProviders.map(p=>'<button type="button" class="provider-tile '+(String(p.provider_id)===state.browseProvider?"active":"")+'" data-provider="'+p.provider_id+'" aria-pressed="'+(String(p.provider_id)===state.browseProvider)+'">'+(p.logo_path?'<img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w92'+p.logo_path+'" alt="">':'')+'<span>'+escapeHtml(p.provider_name)+'</span></button>').join(""):'<p class="muted">No streaming services are listed for this region.</p>';
- const label=$("#providerRegionLabel");if(label)label.textContent=({NG:"Nigeria",US:"US",GB:"UK",CA:"Canada",AU:"Australia"}[state.browseRegion]||state.browseRegion)+" catalogue · Streaming services";
+ const label=$("#providerRegionLabel");if(label)label.textContent="United States catalogue · Streaming services";
 }
 async function runDiscovery(){
- const params=new URLSearchParams({type:state.browseType,sort:state.browseSort,region:state.browseRegion,page:"1"});
+ const params=new URLSearchParams({type:state.browseType,sort:state.browseSort,region:"US",page:"1"});
  if(state.browseGenre)params.set("genre",state.browseGenre);
  if(state.browseProvider)params.set("provider",state.browseProvider);
  const row=$("#discoveryResults"),grid=$("#discoveryGrid"),heading=$("#discoveryResultsTitle");
@@ -82,7 +82,6 @@ async function runDiscovery(){
 function setupDiscovery(){
  $("#browseType")?.addEventListener("change",async e=>{state.browseType=e.target.value;state.browseGenre="";state.browseProvider="";await loadDiscoveryOptions();runDiscovery();});
  $("#browseSort")?.addEventListener("change",e=>{state.browseSort=e.target.value;if(state.browseGenre||state.browseProvider)runDiscovery();});
- $("#browseRegion")?.addEventListener("change",async e=>{state.browseRegion=e.target.value;state.browseProvider="";await loadDiscoveryOptions();if(state.browseGenre||state.browseProvider)runDiscovery();});
  $("#genreList")?.addEventListener("click",e=>{const button=e.target.closest("[data-genre]");if(!button)return;state.browseGenre=state.browseGenre===button.dataset.genre?"":button.dataset.genre;renderDiscoveryOptions();runDiscovery();});
  $("#providerList")?.addEventListener("click",e=>{const button=e.target.closest("[data-provider]");if(!button)return;state.browseProvider=state.browseProvider===button.dataset.provider?"":button.dataset.provider;renderDiscoveryOptions();runDiscovery();});
  $("#clearDiscovery")?.addEventListener("click",()=>{state.browseGenre="";state.browseProvider="";renderDiscoveryOptions();$("#discoveryResults").hidden=true;});
