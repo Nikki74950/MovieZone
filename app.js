@@ -14,7 +14,7 @@ function card(item){const title=titleName(item);const saved=state.watchlist.some
 function renderGrid(selector,items){const el=$(selector);if(!el)return;const filtered=items.filter(item=>{const kind=item.media_type==="tv"?"tv":"movie";return (state.filter==="all"||state.filter===kind)&&titleName(item).toLowerCase().includes(state.query);});el.innerHTML=filtered.length?filtered.map(card).join(""):'<p class="muted">No titles match this search.</p>';}
 function renderRail(selector,items){const el=$(selector);if(!el)return;const filtered=(items||[]).filter(item=>(state.filter==="all"||(item.media_type==="tv"?"tv":"movie")===state.filter)&&titleName(item).toLowerCase().includes(state.query)).slice(0,30);el.innerHTML=filtered.length?filtered.map(card).join(""):'<p class="muted">No titles to show yet.</p>';}
 function allCatalogueItems(){return [...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows,...state.catalogue.latest,...state.catalogue.fans,...state.catalogue.topRated,...state.personalRecommendations,...state.watchlist,...state.remoteResults,...state.detailItems,...state.discoveryResults];}
-function renderAll(){renderGrid("#searchResultsGrid",state.remoteResults);renderRail("#trendingGrid",state.catalogue.trending.slice(0,10));renderRail("#latestGrid",state.catalogue.latest);renderRail("#fansGrid",state.catalogue.fans);renderRail("#personalGrid",state.personalRecommendations);renderRail("#moviesGrid",state.catalogue.movies);renderRail("#showsGrid",state.catalogue.shows);renderSaved();renderFeatured();}
+function renderAll(){renderGrid("#searchResultsGrid",state.remoteResults);renderRail("#trendingGrid",state.catalogue.trending.slice(0,10));renderRail("#latestGrid",state.catalogue.latest);renderRail("#fansGrid",state.catalogue.fans);renderRail("#personalGrid",state.personalRecommendations);renderRail("#comedyGrid",state.catalogue.comedy||[]);renderRail("#moviesGrid",state.catalogue.movies);renderRail("#showsGrid",state.catalogue.shows);renderSaved();renderFeatured();}
 function renderFeatured(){
  const items=[...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows].filter((item,index,all)=>item.backdrop_path&&all.findIndex(x=>keyOf(x)===keyOf(item))===index).slice(0,5);
  if(!items.length)return;
@@ -34,6 +34,17 @@ function renderFeatured(){
 function renderSaved(){const watch=$("#watchlistItems"),history=$("#historyItems");const all=[...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows];const resolve=(key)=>all.find(x=>keyOf(x)===key)||state.watchlist.find(x=>keyOf(x)===key);const saved=state.watchlist.map(resolve).filter(Boolean);const recent=state.history.map(resolve).filter(Boolean);watch.innerHTML=saved.length?saved.map(card).join(""):"Your watchlist is empty. Add a title using the ♡ button.";history.innerHTML=recent.length?recent.map(card).join(""):"No recently viewed titles yet.";}
 async function request(path){const response=await fetch(API+path,{headers:{Accept:"application/json"}});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Catalogue request failed ("+response.status+")");return data;}
 async function loadPersonalRecommendations(){const seeds=[...state.history,...state.watchlist.map(keyOf)].filter((v,i,a)=>a.indexOf(v)===i).slice(0,4);if(!seeds.length){$("#personalGrid").innerHTML='<p class="muted">Open a few titles or add them to My List to build recommendations for you.</p>';return;}const recs=await Promise.all(seeds.map(async key=>{const [kind,id]=key.split(":");if(!["movie","tv"].includes(kind)||!/^\d+$/.test(id||""))return [];try{const d=await request("/"+kind+"/"+id+"/recommendations");return (d.results||[]).map(x=>normalise(x,kind));}catch{return [];}}));const seen=new Set([...state.history,...state.watchlist.map(keyOf)]);const counts=new Map();recs.flat().forEach(x=>{const k=keyOf(x);if(!seen.has(k))counts.set(k,(counts.get(k)||0)+1);});state.personalRecommendations=[...new Map(recs.flat().filter(x=>!seen.has(keyOf(x))).map(x=>[keyOf(x),x])).values()].sort((a,b)=>(counts.get(keyOf(b))||0)-(counts.get(keyOf(a))||0)||((b.vote_average||0)-(a.vote_average||0))).slice(0,12);renderRail("#personalGrid",state.personalRecommendations);}
+async function loadComedyTitles(){
+ try{
+  const data=await request("/discover?type=movie&sort=popularity.desc&region=US&page=1&genre=35");
+  state.catalogue.comedy=(data.results||[]).map(x=>normalise(x,"movie"));
+  renderRail("#comedyGrid",state.catalogue.comedy);
+ }catch(error){
+  const grid=$("#comedyGrid");
+  if(grid)grid.innerHTML='<p class="muted">Comedy titles are temporarily unavailable.</p>';
+ }
+}
+
 async function loadCatalogue(){const status=$("#catalogueStatus");try{const data=await request("/home");state.catalogue.trending=(data.trending||[]).map(x=>normalise(x));state.catalogue.movies=(data.movies||[]).map(x=>normalise(x,"movie"));state.catalogue.shows=(data.tv||[]).map(x=>normalise(x,"tv"));state.catalogue.latest=(data.latest||[]).map(x=>normalise(x));state.catalogue.fans=(data.fans||[]).map(x=>normalise(x));state.catalogue.topRated=(data.topRated||[]).map(x=>normalise(x));status.textContent="Live catalogue";renderAll();await loadPersonalRecommendations();}catch(error){status.textContent="Catalogue not connected";const message='<p class="muted">Live catalogue is not configured yet. Add your TMDB API secret, then redeploy.</p>';["#trendingGrid","#latestGrid","#fansGrid","#personalGrid","#moviesGrid","#showsGrid"].forEach(s=>{if($(s))$(s).innerHTML=message;});}}
 
 
@@ -142,7 +153,7 @@ $("#searchInput").addEventListener("input",event=>{state.query=event.target.valu
 document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{document.querySelector(".filter.active")?.classList.remove("active");button.classList.add("active");state.filter=button.dataset.filter;renderAll();}));
 $("#closeDialog").addEventListener("click",()=>$("#detailDialog").close());
 $("#detailDialog").addEventListener("click",event=>{if(event.target===$("#detailDialog"))$("#detailDialog").close();});
-renderSaved();loadCatalogue();setupDiscovery();
+renderSaved();loadCatalogue();loadComedyTitles();setupDiscovery();
 let featuredTimer=null;function startFeaturedRotation(){if(featuredTimer||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;featuredTimer=setInterval(()=>{if(document.hidden||$("#detailDialog").open||!document.hasFocus())return;const items=[...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows].filter((item,index,all)=>item.backdrop_path&&all.findIndex(x=>keyOf(x)===keyOf(item))===index).slice(0,5);if(items.length<2)return;const index=items.findIndex(x=>keyOf(x)===keyOf(state.featured));state.featured=items[(index+1)%items.length];renderFeatured();},5000);}startFeaturedRotation();
 
 // Keep the bottom navigation and desktop header in sync with the visible section.
