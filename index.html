@@ -3,52 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#a3e635">
-  <meta name="description" content="MovieZone helps you discover movies and TV shows, explore details and save your watchlist.">
-  <meta property="og:title" content="MovieZone — Discover your next favourite">
-  <meta property="og:description" content="Explore movies and TV shows with MovieZone.">
+  <meta name="theme-color" content="#10110f">
+  <meta name="description" content="MovieZone — discover movies and series, explore details and save your watchlist.">
+  <meta property="og:title" content="MovieZone — Movies worth your time">
+  <meta property="og:description" content="Discover your next favourite on MovieZone.">
   <meta property="og:type" content="website">
-  <title>MovieZone — Discover your next favourite</title>
+  <title>MovieZone — Movies worth your time</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="/">
+  <link rel="preconnect" href="https://image.tmdb.org">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#home" aria-label="MovieZone home"><span class="brand-mark">M</span> Movie<span>Zone</span></a>
+    <a class="brand" href="#home" aria-label="MovieZone home">Movie<span>Zone</span><i></i></a>
     <nav aria-label="Main navigation">
-      <a href="#home">Home</a><a href="#movies">Movies</a><a href="#shows">TV Shows</a><a href="#watchlist">Watchlist</a><a href="#history">History</a>
+      <a class="active" href="#home">Home</a><a href="#movies">Movies</a><a href="#shows">Series</a><a href="#watchlist">My List</a>
     </nav>
-    <a class="watchlist-link" href="#watchlist">♡ <span>Watchlist</span></a>
+    <div class="header-tools">
+      <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search titles" aria-label="Search movies and shows"></label>
+      <a class="watchlist-link" href="#history" aria-label="Recently viewed">◷</a>
+    </div>
   </header>
   <main id="home">
-    <section class="hero">
+    <section class="hero" aria-label="Featured title">
+      <div class="hero-backdrop" id="featuredBackdrop"></div>
+      <div class="hero-shade"></div>
       <div class="hero-copy">
-        <p class="eyebrow">YOUR NEXT MOVIE NIGHT STARTS HERE</p>
-        <h1>Find something<br><span>worth watching.</span></h1>
-        <p class="hero-text">Explore movies and series, discover new favourites, and keep your watchlist in one place.</p>
-        <a class="button button-dark" href="#movies">Explore titles <span aria-hidden="true">→</span></a>
+        <p class="eyebrow"><span class="live-dot"></span> FEATURED <b>·</b> MOVIE & SERIES</p>
+        <h1 id="featuredTitle">Stories worth staying in for.</h1>
+        <p class="feature-meta" id="featuredMeta">Discover something new</p>
+        <p class="hero-text" id="featuredOverview">Explore the latest movies and series, find your next favourite, and keep everything you want to watch in one place.</p>
+        <div class="hero-actions">
+          <button class="button button-lime" id="featuredWatch" type="button">▶ <span>View details</span></button>
+          <button class="button button-outline" id="featuredSave" type="button">＋ <span>Add to My List</span></button>
+        </div>
+        <div class="feature-thumbs" id="featuredThumbs" aria-label="Choose featured title"></div>
       </div>
-      <div class="hero-art" aria-hidden="true"><div class="poster poster-one"><span>THE<br>UNKNOWN</span><small>YOUR NEXT STORY</small></div><div class="poster poster-two"><span>BEYOND<br>THE CITY</span><small>DISCOVER MORE</small></div><div class="floating-tag">✦ &nbsp; WHAT'S YOUR NEXT PICK?</div></div>
+      <div class="hero-count" aria-hidden="true"><span>01</span> / <span id="featuredCount">01</span></div>
     </section>
+
     <section class="browse-section" id="movies">
-      <div class="section-heading"><div><p class="eyebrow">FIND YOUR NEXT FAVOURITE</p><h2>Discover movies</h2></div><span class="status-pill" id="catalogueStatus">Connecting to catalogue…</span></div>
+      <div class="section-heading"><div><p class="eyebrow">PICK YOUR NEXT WATCH</p><h2>Explore the collection</h2></div><span class="status-pill" id="catalogueStatus">Connecting to catalogue…</span></div>
       <div class="toolbar">
-        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search movies and shows…" aria-label="Search movies and shows"></label>
-        <div class="filters" role="group" aria-label="Filter titles"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="movie">Movies</button><button class="filter" data-filter="tv">TV Shows</button></div>
+        <div class="filters" role="group" aria-label="Filter titles"><button class="filter active" data-filter="all">For you</button><button class="filter" data-filter="movie">Movies</button><button class="filter" data-filter="tv">Series</button></div>
       </div>
       <div class="content-row" id="searchResultsRow" hidden><h3>Search results</h3><div class="movie-grid" id="searchResultsGrid"></div></div>
-      <div class="content-row"><h3>Trending this week</h3><div class="movie-grid" id="trendingGrid" aria-live="polite"><p class="muted">Loading titles…</p></div></div>
-      <div class="content-row"><h3>Popular movies</h3><div class="movie-grid" id="moviesGrid"><p class="muted">Loading movies…</p></div></div>
-      <div class="content-row" id="shows"><h3>Popular TV shows</h3><div class="movie-grid" id="showsGrid"><p class="muted">Loading TV shows…</p></div></div>
+      <div class="content-row"><div class="row-heading"><h3>Trending now</h3><span>THIS WEEK</span></div><div class="movie-grid" id="trendingGrid" aria-live="polite"><p class="muted">Loading titles…</p></div></div>
+      <div class="content-row"><div class="row-heading"><h3>Popular movies</h3><span>HAND-PICKED FOR YOU</span></div><div class="movie-grid" id="moviesGrid"><p class="muted">Loading movies…</p></div></div>
+      <div class="content-row" id="shows"><div class="row-heading"><h3>Popular series</h3><span>WORTH THE BINGE</span></div><div class="movie-grid" id="showsGrid"><p class="muted">Loading TV shows…</p></div></div>
       <p class="catalogue-note">Movie and TV metadata is provided through TMDB when an API key is configured. MovieZone is not endorsed or certified by TMDB.</p>
     </section>
-    <section class="watchlist-section" id="watchlist"><div><p class="eyebrow">SAVE IT FOR LATER</p><h2>Your watchlist</h2><p>Your saved titles stay in this browser on this device.</p></div><div class="saved-grid" id="watchlistItems">Your watchlist is empty. Add a title using the ♡ button.</div></section>
-    <section class="watchlist-section history-section" id="history"><div><p class="eyebrow">PICK UP YOUR DISCOVERY</p><h2>Recently viewed</h2><p>Titles you have opened recently appear here on this device.</p></div><div class="saved-grid" id="historyItems">No recently viewed titles yet.</div></section>
-    <section class="notice-section"><strong>About availability and playback</strong><p>MovieZone is a discovery guide. Availability information is shown only when the metadata provider supplies it. Playback is not enabled until a permitted provider and its current embed terms are configured.</p></section>
+    <section class="watchlist-section" id="watchlist"><div><p class="eyebrow">KEEP IT CLOSE</p><h2>My List</h2><p>Your saved titles stay in this browser on this device.</p></div><div class="saved-grid" id="watchlistItems">Your watchlist is empty. Add a title using the + button.</div></section>
+    <section class="watchlist-section history-section" id="history"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recently viewed</h2><p>Titles you have opened recently appear here on this device.</p></div><div class="saved-grid" id="historyItems">No recently viewed titles yet.</div></section>
+    <section class="notice-section"><strong>About availability and playback</strong><p>MovieZone is a discovery guide. Availability information is shown only when the metadata provider supplies it. Playback is provided through the configured embedded player where available.</p></section>
   </main>
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a class="selected" href="#home"><span>⌂</span>Home</a><a href="#movies"><span>▣</span>Movies</a><a href="#shows"><span>▤</span>Series</a><a href="#watchlist"><span>♧</span>My List</a><a href="#history"><span>◷</span>History</a>
+  </nav>
   <dialog id="detailDialog" class="detail-dialog"><button class="dialog-close" id="closeDialog" aria-label="Close details">×</button><div id="detailContent"></div></dialog>
-  <footer><a class="brand" href="#home"><span class="brand-mark">M</span> Movie<span>Zone</span></a><p>Discover stories. Find your next favourite.</p><small>MovieZone is an independent discovery project. TMDB metadata and third-party availability are subject to their respective terms. MovieZone does not host films or TV episodes.</small></footer>
+  <footer><a class="brand" href="#home">Movie<span>Zone</span><i></i></a><p>Discover stories. Find your next favourite.</p><small>MovieZone is an independent discovery project. TMDB metadata and third-party availability are subject to their respective terms. MovieZone does not host films or TV episodes.</small></footer>
 </body>
 </html>
