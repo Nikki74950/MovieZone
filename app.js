@@ -1,6 +1,6 @@
 const API = "/api";
 const STORAGE = {watchlist:"moviezone-watchlist-v1",history:"moviezone-history-v1"};
-const state = {filter:"all",query:"",watchlist:readStore(STORAGE.watchlist),history:readStore(STORAGE.history),catalogue:{trending:[],movies:[],shows:[]},featured:null,remoteResults:[] ,searchTimer:null};
+const state = {filter:"all",query:"",watchlist:readStore(STORAGE.watchlist),history:readStore(STORAGE.history),catalogue:{trending:[],movies:[],shows:[]},featured:null,remoteResults:[],detailItems:[],currentDetailId:null,currentDetailKind:"movie",searchTimer:null};
 const $ = (selector) => document.querySelector(selector);
 function readStore(key){try{return JSON.parse(localStorage.getItem(key)||"[]");}catch{return [];}}
 function saveStore(){localStorage.setItem(STORAGE.watchlist,JSON.stringify(state.watchlist));localStorage.setItem(STORAGE.history,JSON.stringify(state.history));}
@@ -36,7 +36,7 @@ function remember(item){const key=keyOf(item);state.history=[key,...state.histor
 function formatRuntime(minutes){if(!minutes)return "";const h=Math.floor(minutes/60),m=minutes%60;return h?(h+"h "+(m?m+"m":"")):m+" min";}
 function youtubeEmbed(key){return "https://www.youtube-nocookie.com/embed/"+encodeURIComponent(key)+"?autoplay=1&rel=0";}
 async function openDetails(key){
- const item=[...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows,...state.watchlist,...state.remoteResults].find(x=>keyOf(x)===key);
+ const item=[...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows,...state.watchlist,...state.remoteResults,...state.detailItems].find(x=>keyOf(x)===key);
  if(!item)return;
  remember(item);
  state.currentDetailId=item.id;state.currentDetailKind=item.media_type==="tv"?"tv":"movie";
@@ -67,7 +67,7 @@ async function openDetails(key){
    '<div class="detail-actions"><button class="button button-outline" id="detailSave">'+(state.watchlist.some(x=>keyOf(x)===key)?"✓ In My List":"＋ Add to My List")+'</button></div></div>';
   $("#detailSave").addEventListener("click",()=>toggleSaved(item));
   const rec=await request("/"+kind+"/"+encodeURIComponent(item.id)+"/recommendations").catch(()=>({results:[]}));
-  const recItems=(rec.results||[]).slice(0,8).map(x=>normalise(x,kind));
+  const recItems=(rec.results||[]).slice(0,8).map(x=>normalise(x,kind));state.detailItems=recItems;
   if(recItems.length)content.insertAdjacentHTML("beforeend",'<section class="detail-recommendations"><div class="detail-section-heading"><h3>Recommended for you</h3></div><div class="movie-grid">'+recItems.map(card).join("")+'</div></section>');
   if(kind==="tv"&&data.seasons&&data.seasons.length){
    const seasons=data.seasons.filter(s=>s.season_number>=0);
