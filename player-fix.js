@@ -41,7 +41,6 @@
     frame.allowFullscreen = true;
     frame.className = "moviezone-player-frame";
     frame.setAttribute("allow", "autoplay; fullscreen; encrypted-media; picture-in-picture");
-    frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation allow-orientation-lock allow-pointer-lock");
     frame.setAttribute("frameborder", "0");
     frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
 
