@@ -72,15 +72,22 @@ async function handleApi(request, env) {
     }
 
     if (parts[0] === "home") {
-      const [trending, movies, tv] = await Promise.all([
+      const [trending, movies, tv, latestMovies, latestTv, topMovies, topTv] = await Promise.all([
         tmdb("/trending/all/week", env),
         tmdb("/movie/popular", env),
-        tmdb("/tv/popular", env)
+        tmdb("/tv/popular", env),
+        tmdb("/movie/now_playing", env),
+        tmdb("/tv/on_the_air", env),
+        tmdb("/movie/top_rated", env),
+        tmdb("/tv/top_rated", env)
       ]);
       return json({
         trending: trending.results || [],
         movies: movies.results || [],
-        tv: tv.results || []
+        tv: tv.results || [],
+        latest: [...(latestMovies.results || []).map(x => ({...x, media_type:"movie"})), ...(latestTv.results || []).map(x => ({...x, media_type:"tv"}))].sort((a,b) => (b.release_date || b.first_air_date || "").localeCompare(a.release_date || a.first_air_date || "")),
+        topRated: [...(topMovies.results || []).map(x => ({...x, media_type:"movie"})), ...(topTv.results || []).map(x => ({...x, media_type:"tv"}))].sort((a,b) => (b.vote_average || 0) - (a.vote_average || 0)),
+        fans: [...(movies.results || []).map(x => ({...x, media_type:"movie"})), ...(tv.results || []).map(x => ({...x, media_type:"tv"}))].sort((a,b) => (b.vote_count || 0) - (a.vote_count || 0))
       });
     }
 
