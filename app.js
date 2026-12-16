@@ -91,3 +91,30 @@ $("#closeDialog").addEventListener("click",()=>$("#detailDialog").close());
 $("#detailDialog").addEventListener("click",event=>{if(event.target===$("#detailDialog"))$("#detailDialog").close();});
 renderSaved();loadCatalogue();
 let featuredTimer=null;function startFeaturedRotation(){if(featuredTimer||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;featuredTimer=setInterval(()=>{if(document.hidden||$("#detailDialog").open)return;const items=[...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows].filter((item,index,all)=>item.backdrop_path&&all.findIndex(x=>keyOf(x)===keyOf(item))===index).slice(0,5);if(items.length<2)return;const index=items.findIndex(x=>keyOf(x)===keyOf(state.featured));state.featured=items[(index+1)%items.length];renderFeatured();},5000);}startFeaturedRotation();
+
+// Keep the bottom navigation and desktop header in sync with the visible section.
+(function setupSectionNavigation(){
+ const bottomLinks=[...document.querySelectorAll(".mobile-nav a")];
+ const headerLinks=[...document.querySelectorAll(".site-header nav a")];
+ const links=[...bottomLinks,...headerLinks];
+ const setActive=(id)=>{
+   links.forEach(link=>{
+     const active=link.getAttribute("href")==="#"+id;
+     link.classList.toggle("selected",active);
+     if(link.closest(".site-header nav"))link.classList.toggle("active",active);
+     if(active)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");
+   });
+ };
+ links.forEach(link=>link.addEventListener("click",()=>{
+   const id=link.getAttribute("href")?.slice(1);
+   if(id)setActive(id);
+ }));
+ const sections=["home","movies","shows","watchlist","history"].map(id=>document.getElementById(id)).filter(Boolean);
+ if("IntersectionObserver" in window){
+   const observer=new IntersectionObserver(entries=>{
+     const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
+     if(visible)setActive(visible.target.id);
+   },{rootMargin:"-18% 0px -58% 0px",threshold:[0,.15,.35,.6]});
+   sections.forEach(section=>observer.observe(section));
+ }
+})();
