@@ -101,7 +101,7 @@ async function handleApi(request, env) {
     const id = parts[1];
 
     if (parts.length === 2) {
-      return json(await tmdb("/" + kind + "/" + id + "?append_to_response=credits", env));
+      return json(await tmdb("/" + kind + "/" + id + "?append_to_response=credits,videos", env));
     }
     if (parts[2] === "recommendations" && parts.length === 3) {
       return json(await tmdb("/" + kind + "/" + id + "/recommendations", env));
