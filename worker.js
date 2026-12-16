@@ -92,6 +92,12 @@ async function handleApi(request, env) {
     }
 
 
+    if (parts[0] === "catalogue" && parts.length === 1) {
+      const type = url.searchParams.get("type") === "tv" ? "tv" : "movie";
+      const page = Math.max(1, Math.min(500, Number(url.searchParams.get("page") || 1)));
+      return json(await tmdb("/" + type + "/popular?page=" + page, env));
+    }
+
     if (parts[0] === "genres" && parts.length === 1) {
       const type = url.searchParams.get("type") === "tv" ? "tv" : "movie";
       return json(await tmdb("/genre/" + type + "/list", env));
