@@ -13,10 +13,17 @@
   <link rel="canonical" href="/">
   <link rel="preconnect" href="https://image.tmdb.org">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    #mz-splash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#000;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+    #mz-splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    #mz-splash .mz-splash-logo{color:#e50914;font-family:Arial,Helvetica,sans-serif;font-size:clamp(38px,11vw,76px);font-weight:900;letter-spacing:-3px;line-height:1;text-transform:uppercase;transform:scaleX(.92);text-shadow:0 1px 0 #85000a}
+    @media(prefers-reduced-motion:reduce){#mz-splash{transition:none}}
+  </style>
   <script src="app.js" defer></script>
   <script src="player-fix.js" defer></script>
 </head>
 <body>
+  <div id="mz-splash" role="status" aria-label="MovieZone loading"><span class="mz-splash-logo">MOVIEZONE</span></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="MovieZone home">Movie<span>Zone</span><i></i></a>
     <nav aria-label="Main navigation">
@@ -83,5 +90,15 @@
     <a href="#watchlist" aria-label="My List"><span aria-hidden="true">♧</span><b>My List</b></a>
     <a href="#history" aria-label="History"><span aria-hidden="true">◷</span><b>History</b></a>
   </nav>
+  <script>
+    (() => {
+      const splash = document.getElementById("mz-splash");
+      if (!splash) return;
+      window.setTimeout(() => {
+        splash.classList.add("is-hidden");
+        window.setTimeout(() => splash.remove(), 500);
+      }, 1500);
+    })();
+  </script>
 </body>
 </html>
