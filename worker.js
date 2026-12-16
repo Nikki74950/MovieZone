@@ -104,17 +104,16 @@ async function handleApi(request, env) {
     }
     if (parts[0] === "providers" && parts.length === 1) {
       const type = url.searchParams.get("type") === "tv" ? "tv" : "movie";
-      const region = (url.searchParams.get("region") || "NG").toUpperCase();
-      if (!/^[A-Z]{2}$/.test(region)) return json({ error: "Invalid region" }, 400);
+      const region = "US";
       const data = await tmdb("/watch/providers/" + type + "?watch_region=" + region, env);
       return json({ results: data.results || [], region });
     }
     if (parts[0] === "discover" && parts.length === 1) {
       const type = url.searchParams.get("type") === "tv" ? "tv" : "movie";
-      const region = (url.searchParams.get("region") || "NG").toUpperCase();
+      const region = "US";
       const sort = url.searchParams.get("sort") || "popularity.desc";
       const allowedSorts = ["popularity.desc","vote_average.desc","primary_release_date.desc","revenue.desc"];
-      if (!/^[A-Z]{2}$/.test(region) || !allowedSorts.includes(sort)) return json({ error: "Invalid discovery filter" }, 400);
+      if (!allowedSorts.includes(sort)) return json({ error: "Invalid discovery filter" }, 400);
       const params = new URLSearchParams({ sort_by: sort, watch_region: region, page: String(Math.max(1, Math.min(500, Number(url.searchParams.get("page") || 1)))) });
       const genre = url.searchParams.get("genre"), provider = url.searchParams.get("provider");
       if (genre && /^\d{1,8}$/.test(genre)) params.set("with_genres", genre);
@@ -150,8 +149,7 @@ async function handleApi(request, env) {
       return json(await tmdb("/tv/" + id + "/season/" + parts[3], env));
     }
     if (parts[2] === "watch-providers" && parts.length === 3) {
-      const region = (url.searchParams.get("region") || "US").toUpperCase();
-      if (!/^[A-Z]{2}$/.test(region)) return json({ error: "Invalid region" }, 400);
+      const region = "US";
       const data = await tmdb("/" + kind + "/" + id + "/watch/providers", env);
       return json({
         results: data.results?.[region] || null,
