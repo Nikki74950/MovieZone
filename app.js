@@ -76,7 +76,18 @@ async function loadDiscoveryOptions(){
 }
 function renderDiscoveryOptions(){
  const genres=$("#genreList"),providers=$("#providerList");
- if(genres)genres.innerHTML=state.availableGenres?.length?state.availableGenres.map(g=>'<button type="button" class="genre-tile '+(String(g.id)===state.browseGenre?"active":"")+'" data-genre="'+g.id+'">'+escapeHtml(g.name)+'<span>Explore →</span></button>').join(""):'<p class="muted">Genres are unavailable.</p>';
+ const featuredGenres=[
+  {label:"Action",match:["action","action & adventure"]},
+  {label:"Comedy",match:["comedy"]},
+  {label:"Horror",match:["horror"]},
+  {label:"Sci-Fi",match:["science fiction","sci-fi","sci-fi & fantasy","science fiction & fantasy"]},
+  {label:"Romance",match:["romance"]},
+  {label:"Animation",match:["animation"]},
+  {label:"Crime",match:["crime"]},
+  {label:"Documentary",match:["documentary"]}
+ ];
+ const genreTiles=featuredGenres.map(item=>{const found=(state.availableGenres||[]).find(g=>item.match.includes(String(g.name).toLowerCase()));return found?'<button type="button" class="genre-tile '+(String(found.id)===state.browseGenre?"active":"")+'" data-genre="'+found.id+'"><span class="genre-name">'+item.label+'</span><span class="genre-action">Explore →</span></button>':"";}).filter(Boolean);
+ if(genres)genres.innerHTML=genreTiles.length?genreTiles.join(""):'<p class="muted">Genres are unavailable.</p>';
  if(providers)providers.innerHTML=state.availableProviders?.length?state.availableProviders.map(p=>'<button type="button" class="provider-tile '+(String(p.provider_id)===state.browseProvider?"active":"")+'" data-provider="'+p.provider_id+'" aria-pressed="'+(String(p.provider_id)===state.browseProvider)+'">'+(p.logo_path?'<img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w92'+p.logo_path+'" alt="">':'')+'<span>'+escapeHtml(p.provider_name)+'</span></button>').join(""):'<p class="muted">No streaming services are listed for this region.</p>';
  const label=$("#providerRegionLabel");if(label)label.textContent="United States catalogue · Streaming services";
 }
