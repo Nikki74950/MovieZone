@@ -49,13 +49,6 @@
     frame.setAttribute("frameborder", "0");
     frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
 
-    const status = document.createElement("p");
-    status.className = "player-load-status";
-    status.style.cssText = "position:absolute;z-index:3;left:10px;right:10px;bottom:10px;margin:0;padding:8px 10px;border-radius:6px;background:rgba(0,0,0,.82);font-size:12px;line-height:1.4;color:#fff;text-align:center;pointer-events:none";
-    status.setAttribute("role", "status");
-    status.setAttribute("aria-live", "polite");
-    status.textContent = "Connecting to the video player…";
-
     const retry = document.createElement("button");
     retry.type = "button";
     retry.className = "button button-outline player-retry";
@@ -68,25 +61,22 @@
 
     activeTimer = window.setTimeout(function () {
       if (attempt !== activeAttempt || !mount.contains(frame)) return;
-      status.textContent = "The player is taking longer than expected. Check your connection or reload it.";
       retry.hidden = false;
     }, 25000);
 
     frame.addEventListener("load", function () {
       if (attempt !== activeAttempt || !mount.contains(frame)) return;
       window.clearTimeout(activeTimer);
-      status.textContent = "Player frame loaded. If the video does not start, try reloading.";
       retry.hidden = false;
     });
 
     frame.addEventListener("error", function () {
       if (attempt !== activeAttempt || !mount.contains(frame)) return;
       window.clearTimeout(activeTimer);
-      status.textContent = "The video player could not be loaded. Please check your connection and try again.";
       retry.hidden = false;
     });
 
-    mount.replaceChildren(frame, status, retry);
+    mount.replaceChildren(frame, retry);
   }
 
   function handlePlaybackClick(event) {
