@@ -50,9 +50,12 @@
         <div class="filters" role="group" aria-label="Filter titles"><button class="filter active" data-filter="all">For you</button><button class="filter" data-filter="movie">Movies</button><button class="filter" data-filter="tv">Series</button></div>
       </div>
       <div class="content-row" id="searchResultsRow" hidden><h3>Search results</h3><div class="movie-grid" id="searchResultsGrid"></div></div>
-      <div class="content-row"><div class="row-heading"><h3>Trending now</h3><span>THIS WEEK</span></div><div class="movie-grid" id="trendingGrid" aria-live="polite"><p class="muted">Loading titles…</p></div></div>
-      <div class="content-row"><div class="row-heading"><h3>Popular movies</h3><span>HAND-PICKED FOR YOU</span></div><div class="movie-grid" id="moviesGrid"><p class="muted">Loading movies…</p></div></div>
-      <div class="content-row" id="shows"><div class="row-heading"><h3>Popular series</h3><span>WORTH THE BINGE</span></div><div class="movie-grid" id="showsGrid"><p class="muted">Loading TV shows…</p></div></div>
+      <div class="content-row rail-section"><div class="row-heading"><h3>Top 10 this week</h3><span>THE MOST TALKED ABOUT</span></div><div class="movie-rail" id="trendingGrid"><p class="muted">Loading titles…</p></div></div>
+      <div class="content-row rail-section"><div class="row-heading"><h3>Latest releases</h3><span>FRESHLY ADDED</span></div><div class="movie-rail" id="latestGrid"><p class="muted">Loading latest releases…</p></div></div>
+      <div class="content-row rail-section"><div class="row-heading"><h3>Fans’ favourites</h3><span>LOVED BY MOVIE FANS</span></div><div class="movie-rail" id="fansGrid"><p class="muted">Loading fan favourites…</p></div></div>
+      <div class="content-row rail-section"><div class="row-heading"><h3>Picked for you</h3><span>BASED ON YOUR WATCH HISTORY</span></div><div class="movie-rail" id="personalGrid"><p class="muted">Building your recommendations…</p></div></div>
+      <div class="content-row rail-section"><div class="row-heading"><h3>Popular movies</h3><span>EXPLORE MOVIES</span></div><div class="movie-rail" id="moviesGrid"><p class="muted">Loading movies…</p></div></div>
+      <div class="content-row rail-section" id="shows"><div class="row-heading"><h3>Popular series</h3><span>WORTH THE BINGE</span></div><div class="movie-rail" id="showsGrid"><p class="muted">Loading TV shows…</p></div></div>
       <p class="catalogue-note">Movie and TV metadata is provided through TMDB when an API key is configured. MovieZone is not endorsed or certified by TMDB.</p>
     </section>
     <section class="watchlist-section" id="watchlist"><div><p class="eyebrow">KEEP IT CLOSE</p><h2>My List</h2><p>Your saved titles stay in this browser on this device.</p></div><div class="saved-grid" id="watchlistItems">Your watchlist is empty. Add a title using the + button.</div></section>
