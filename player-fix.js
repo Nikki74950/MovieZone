@@ -24,6 +24,7 @@
 
     const status = document.createElement("p");
     status.className = "player-load-status";
+    status.style.cssText = "position:absolute;z-index:3;left:10px;right:10px;bottom:10px;margin:0;padding:8px 10px;border-radius:6px;background:rgba(0,0,0,.78);font-size:12px;line-height:1.4;color:#fff;text-align:center;pointer-events:none";
     status.setAttribute("role", "status");
     status.textContent = "Connecting to the video player…";
 
@@ -31,6 +32,7 @@
     retry.type = "button";
     retry.className = "button button-outline player-retry";
     retry.textContent = "Reload player";
+    retry.style.cssText = "position:absolute;z-index:4;right:12px;top:12px;padding:8px 12px;font-size:12px";
     retry.addEventListener("click", function () {
       buildPlayer(mount, kind, id, season, episode);
     });
