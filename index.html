@@ -44,6 +44,20 @@
       <div class="hero-count" aria-hidden="true"><span id="featuredNumber">01</span> / <span id="featuredCount">01</span></div>
     </section>
 
+
+    <section class="discovery-section" id="discover">
+      <div class="discovery-heading"><div><p class="eyebrow">BROWSE BY SERVICE</p><h2>Streaming on</h2></div><span id="providerRegionLabel">Nigeria catalogue · Streaming services</span></div>
+      <div class="discovery-controls">
+        <label>Browse<select id="browseType"><option value="movie">Movies</option><option value="tv">Series</option></select></label>
+        <label>Sort titles<select id="browseSort"><option value="popularity.desc">Most popular</option><option value="vote_average.desc">Highest rated</option><option value="primary_release_date.desc">Newest first</option><option value="revenue.desc">Top earning</option></select></label>
+        <label>Region<select id="browseRegion"><option value="NG" selected>Nigeria</option><option value="US">United States</option><option value="GB">United Kingdom</option><option value="CA">Canada</option><option value="AU">Australia</option></select></label>
+        <p class="discovery-hint">Choose a streaming service to explore its catalogue.</p>
+      </div>
+      <div class="provider-list" id="providerList" aria-label="Streaming providers"><p class="muted">Loading streaming services…</p></div>
+      <div class="genre-heading"><div><p class="eyebrow">FIND YOUR MOOD</p><h2>Pick a genre</h2></div><button class="clear-discovery" id="clearDiscovery" type="button">Clear filters</button></div>
+      <div class="genre-list" id="genreList"><p class="muted">Loading genres…</p></div>
+      <div class="discovery-results" id="discoveryResults" hidden><div class="row-heading"><h3 id="discoveryResultsTitle">Explore titles</h3></div><div class="movie-grid" id="discoveryGrid"></div></div>
+    </section>
     <section class="browse-section" id="movies">
       <div class="section-heading"><div><p class="eyebrow">PICK YOUR NEXT WATCH</p><h2>Explore the collection</h2></div><span class="status-pill" id="catalogueStatus">Connecting to catalogue…</span></div>
       <div class="toolbar">
