@@ -45,8 +45,6 @@
       </div>
       <div class="hero-count" aria-hidden="true"><span id="featuredNumber">01</span> / <span id="featuredCount">01</span></div>
     </section>
-
-
     <section class="discovery-section" id="discover">
       <div class="discovery-heading"><div><p class="eyebrow">BROWSE BY SERVICE</p><h2>Streaming on</h2></div><span id="providerRegionLabel">United States catalogue · Streaming services</span></div>
       <div class="discovery-controls">
@@ -61,9 +59,7 @@
     </section>
     <section class="browse-section" id="movies">
       <div class="section-heading"><div><p class="eyebrow">PICK YOUR NEXT WATCH</p><h2>Explore the collection</h2></div><span class="status-pill" id="catalogueStatus">Connecting to catalogue…</span></div>
-      <div class="toolbar">
-        <div class="filters" role="group" aria-label="Filter titles"><button class="filter active" data-filter="all">For you</button><button class="filter" data-filter="movie">Movies</button><button class="filter" data-filter="tv">Series</button></div>
-      </div>
+      <div class="toolbar"><div class="filters" role="group" aria-label="Filter titles"><button class="filter active" data-filter="all">For you</button><button class="filter" data-filter="movie">Movies</button><button class="filter" data-filter="tv">Series</button></div></div>
       <div class="content-row" id="searchResultsRow" hidden><h3>Search results</h3><div class="movie-grid" id="searchResultsGrid"></div></div>
       <div class="content-row rail-section"><div class="row-heading"><h3>Top 10 this week</h3><span>THE MOST TALKED ABOUT</span></div><div class="movie-rail" id="trendingGrid"><p class="muted">Loading titles…</p></div></div>
       <div class="content-row rail-section"><div class="row-heading"><h3>Latest releases</h3><span>FRESHLY ADDED</span></div><div class="movie-rail" id="latestGrid"><p class="muted">Loading latest releases…</p></div></div>
@@ -79,9 +75,6 @@
     <section class="watchlist-section history-section" id="history"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recently viewed</h2><p>Titles you have opened recently appear here on this device.</p></div><div class="saved-grid" id="historyItems">No recently viewed titles yet.</div></section>
     <section class="notice-section"><strong>About availability and playback</strong><p>MovieZone is a discovery guide. Availability information is shown only when the metadata provider supplies it. Playback is provided through the configured embedded player where available.</p></section>
   </main>
-  <nav class="mobile-nav" aria-label="Primary section navigation">
-    <a class="selected" href="#home"><span>⌂</span>Home</a><a href="#movies"><span>▣</span>Movies</a><a href="#shows"><span>▤</span>Series</a><a href="#genres"><span>▦</span>Genres</a><a href="#watchlist"><span>♧</span>My List</a><a href="#music"><span>♫</span>Music</a><a href="#history"><span>◷</span>History</a>
-  </nav>
   <dialog id="detailDialog" class="detail-dialog"><button class="dialog-close" id="closeDialog" aria-label="Close details">×</button><div id="detailContent"></div></dialog>
   <footer><a class="brand" href="#home">Movie<span>Zone</span><i></i></a><p>Discover stories. Find your next favourite.</p><small>MovieZone is an independent discovery project. TMDB metadata and third-party availability are subject to their respective terms. MovieZone does not host films or TV episodes.</small></footer>
 </body>
