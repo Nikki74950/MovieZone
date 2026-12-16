@@ -185,7 +185,7 @@ let featuredTimer=null;function startFeaturedRotation(){if(featuredTimer||window
    const id=link.getAttribute("href")?.slice(1);
    if(id)setActive(id);
  }));
- const sections=["home","movies","shows","watchlist","history"].map(id=>document.getElementById(id)).filter(Boolean);
+ const sections=["home","movies","shows","genreList","watchlist","music","history"].map(id=>document.getElementById(id)).filter(Boolean);
  if("IntersectionObserver" in window){
    const observer=new IntersectionObserver(entries=>{
      const visible=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
