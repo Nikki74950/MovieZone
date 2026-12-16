@@ -129,3 +129,29 @@
  .player-topbar>b{display:none}
  .detail-recommendations{padding-left:15px;padding-right:15px}
 }
+
+/* Homepage discovery rails: horizontal, touch-friendly and snap-aligned */
+.movie-rail{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 14px;scroll-snap-type:x mandatory;scroll-padding-inline:2px;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x;scrollbar-width:thin;scrollbar-color:#505348 transparent}
+.movie-rail::-webkit-scrollbar{height:5px}
+.movie-rail::-webkit-scrollbar-track{background:transparent}
+.movie-rail::-webkit-scrollbar-thumb{background:#505348;border-radius:99px}
+.movie-rail .movie-card{flex:0 0 clamp(148px,16vw,190px);width:clamp(148px,16vw,190px);scroll-snap-align:start;scroll-snap-stop:normal}
+.movie-rail .poster-button{border-radius:9px}
+.movie-rail .poster-button img{transition:transform .35s ease}
+.movie-rail .movie-card:hover .poster-button img{transform:scale(1.035)}
+.rail-section{margin:36px 0 42px}
+.rail-section .row-heading{margin-bottom:17px}
+.rail-section .row-heading h3{font-size:21px}
+#personalGrid:empty:after{content:"Your recommendations will appear here as you explore MovieZone."}
+@media(max-width:720px){
+ .movie-rail{gap:12px;margin-right:-17px;padding:2px 17px 13px 2px;scroll-padding-left:2px;scrollbar-width:none}
+ .movie-rail::-webkit-scrollbar{display:none}
+ .movie-rail .movie-card{flex:0 0 132px;width:132px}
+ .rail-section{margin:27px 0 34px}
+ .rail-section .row-heading{margin-bottom:13px}
+ .rail-section .row-heading h3{font-size:18px}
+ .movie-rail .card-meta{gap:5px}
+ .movie-rail .card-meta h4{font-size:11px}
+ .movie-rail .save-button{width:26px;height:26px}
+}
+@media(max-width:380px){.movie-rail .movie-card{flex-basis:122px;width:122px}}
