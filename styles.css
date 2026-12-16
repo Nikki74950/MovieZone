@@ -181,3 +181,22 @@
 
 /* Compact TV season and episode selectors */
 .season-panel{margin:24px 0;padding:20px;background:#1d1f1a;border:1px solid var(--line);border-radius:12px}.season-panel h3{margin:0 0 16px;font-size:18px}.episode-controls{display:flex;align-items:end;gap:12px;flex-wrap:wrap}.episode-controls label{display:grid;gap:7px;min-width:150px;flex:1;color:var(--muted);font-size:11px;font-weight:650}.episode-controls select{width:100%;min-width:0;min-height:44px;padding:10px 38px 10px 12px;color:var(--text);background:#292b25;border:1px solid #484b40;border-radius:7px;font:inherit;font-size:13px}.episode-controls select:focus{outline:2px solid var(--lime);outline-offset:2px}.episode-controls button{min-height:44px;white-space:nowrap}.episode-controls button:disabled{opacity:.45;cursor:not-allowed}.episode-summary{margin:13px 0 0;color:var(--muted);font-size:12px;line-height:1.6;max-width:760px}@media(max-width:520px){.season-panel{padding:15px}.episode-controls{display:grid;grid-template-columns:1fr 1fr}.episode-controls label{min-width:0}.episode-controls button{grid-column:1/-1;width:100%}}
+
+
+/* Low-memory / low-end device performance overrides */
+html{scroll-behavior:auto}
+.content-row,.rail-section,.watchlist-section,.history-section{content-visibility:auto;contain-intrinsic-size:auto 420px}
+.movie-card,.poster-button,.poster-button img{contain:layout paint}
+.movie-rail{content-visibility:auto;contain-intrinsic-size:auto 300px;scroll-snap-type:x proximity}
+.movie-rail .poster-button img{transition:none}
+@media (hover:hover) and (pointer:fine){.movie-rail .movie-card:hover .poster-button img{transform:none}}
+.site-header,.mobile-nav,.button,.save-button,.detail-dialog,.detail-dialog::backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.button,.poster-button,.feature-thumb,.save-button{transition:none!important}
+.hero-backdrop{transition:none;background-size:cover}
+img{content-visibility:auto}
+@media(max-width:720px){
+  .mobile-nav{background:#141512!important}
+  .hero{min-height:540px}
+  .movie-rail{scroll-snap-type:x proximity}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
