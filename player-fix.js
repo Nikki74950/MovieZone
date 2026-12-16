@@ -1,21 +1,48 @@
-/* MovieZone playback reliability patch.
-   Keep the configured GetAnimate embed URL; improve loading and recovery on mobile. */
+/* MovieZone playback startup and recovery improvements.
+   Keeps the existing GetAnimate embed URLs and loads the player only after a
+   viewer chooses a title. The external video host still controls stream speed. */
 (function () {
   "use strict";
 
+  const PLAYER_ORIGIN = "https://embed.getanimate.tech";
+  let activeAttempt = 0;
+  let activeTimer = 0;
+
+  function warmPlayerConnection() {
+    if (document.querySelector('link[data-moviezone-player-hint]')) return;
+
+    const dns = document.createElement("link");
+    dns.rel = "dns-prefetch";
+    dns.href = PLAYER_ORIGIN;
+    dns.dataset.moviezonePlayerHint = "dns";
+    document.head.appendChild(dns);
+
+    const connect = document.createElement("link");
+    connect.rel = "preconnect";
+    connect.href = PLAYER_ORIGIN;
+    connect.crossOrigin = "anonymous";
+    connect.dataset.moviezonePlayerHint = "connect";
+    document.head.appendChild(connect);
+  }
+
   function buildPlayer(mount, kind, id, season, episode) {
     if (!mount || !/^\d{1,12}$/.test(String(id))) return;
+
     let path = "/embed/" + kind + "/" + encodeURIComponent(id);
     if (kind === "tv") {
       if (!/^\d{1,3}$/.test(String(season)) || !/^\d{1,3}$/.test(String(episode))) return;
       path += "/" + Number(season) + "/" + Number(episode);
     }
 
-    const source = "https://embed.getanimate.tech" + path;
+    warmPlayerConnection();
+    const attempt = ++activeAttempt;
+    window.clearTimeout(activeTimer);
+
     const frame = document.createElement("iframe");
-    frame.src = source;
+    frame.src = PLAYER_ORIGIN + path;
     frame.title = kind === "movie" ? "Movie player" : "TV episode player";
     frame.loading = "eager";
+    frame.setAttribute("fetchpriority", "high");
     frame.allowFullscreen = true;
     frame.className = "moviezone-player-frame";
     frame.setAttribute("allow", "autoplay; fullscreen; encrypted-media; picture-in-picture");
@@ -24,8 +51,9 @@
 
     const status = document.createElement("p");
     status.className = "player-load-status";
-    status.style.cssText = "position:absolute;z-index:3;left:10px;right:10px;bottom:10px;margin:0;padding:8px 10px;border-radius:6px;background:rgba(0,0,0,.78);font-size:12px;line-height:1.4;color:#fff;text-align:center;pointer-events:none";
+    status.style.cssText = "position:absolute;z-index:3;left:10px;right:10px;bottom:10px;margin:0;padding:8px 10px;border-radius:6px;background:rgba(0,0,0,.82);font-size:12px;line-height:1.4;color:#fff;text-align:center;pointer-events:none";
     status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
     status.textContent = "Connecting to the video player…";
 
     const retry = document.createElement("button");
@@ -36,29 +64,28 @@
     retry.addEventListener("click", function () {
       buildPlayer(mount, kind, id, season, episode);
     });
+    retry.hidden = true;
 
-    let loaded = false;
-    const timer = window.setTimeout(function () {
-      if (!loaded && mount.contains(frame)) {
-        status.textContent = "The player is taking too long to respond. Check your connection or try again.";
-        retry.hidden = false;
-      }
-    }, 18000);
+    activeTimer = window.setTimeout(function () {
+      if (attempt !== activeAttempt || !mount.contains(frame)) return;
+      status.textContent = "The player is taking longer than expected. Check your connection or reload it.";
+      retry.hidden = false;
+    }, 25000);
 
     frame.addEventListener("load", function () {
-      loaded = true;
-      window.clearTimeout(timer);
-      status.textContent = "Player connected. Use the controls inside the video to start playback.";
-      retry.hidden = false;
-    });
-    frame.addEventListener("error", function () {
-      loaded = false;
-      window.clearTimeout(timer);
-      status.textContent = "The video player could not be loaded. Please try again later.";
+      if (attempt !== activeAttempt || !mount.contains(frame)) return;
+      window.clearTimeout(activeTimer);
+      status.textContent = "Player frame loaded. If the video does not start, try reloading.";
       retry.hidden = false;
     });
 
-    retry.hidden = true;
+    frame.addEventListener("error", function () {
+      if (attempt !== activeAttempt || !mount.contains(frame)) return;
+      window.clearTimeout(activeTimer);
+      status.textContent = "The video player could not be loaded. Please check your connection and try again.";
+      retry.hidden = false;
+    });
+
     mount.replaceChildren(frame, status, retry);
   }
 
@@ -66,7 +93,7 @@
     const details = event.target.closest("[data-details]");
     const featured = event.target.closest("#featuredWatch[data-featured]");
     const selected = details ? details.dataset.details : featured ? featured.dataset.featured : "";
-    const selectedMatch = String(selected || "").match(/^(movie|tv):(\\d{1,12})$/);
+    const selectedMatch = String(selected || "").match(/^(movie|tv):(\d{1,12})$/);
     if (selectedMatch) {
       window.MovieZoneCurrentTitleKind = selectedMatch[1];
       window.MovieZoneCurrentTitleId = selectedMatch[2];
@@ -100,9 +127,10 @@
     buildPlayer(document.querySelector("#playerMount"), "movie", movie.dataset.playMovie);
   }
 
+  warmPlayerConnection();
   document.addEventListener("click", handlePlaybackClick, true);
 
-  // The detail view keeps its current selection here for the Play now button.
+  // Keep the current title available to the Play button in the details dialog.
   const originalOpenDetails = window.openDetails;
   if (typeof originalOpenDetails === "function") {
     window.openDetails = function (key) {
