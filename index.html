@@ -15,7 +15,6 @@
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
   <script src="player-fix.js" defer></script>
-  <script src="music.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -70,7 +69,6 @@
       <div class="content-row rail-section" id="shows"><div class="row-heading"><h3>Popular series</h3><span>WORTH THE BINGE</span></div><div class="movie-rail" id="showsGrid"><p class="muted">Loading TV shows…</p></div><button class="load-more-button" id="loadMoreSeries" data-load-more="tv" type="button">Load more series</button></div>
       <p class="catalogue-note">Movie and TV metadata is provided through TMDB when an API key is configured. MovieZone is not endorsed or certified by TMDB.</p>
     </section>
-    <section class="music-section" id="music"><div class="music-heading"><div><p class="eyebrow">TAKE A BREAK</p><h2>Music</h2><p>Listen while you explore MovieZone.</p></div><button class="music-toggle" id="ambientToggle" type="button" aria-pressed="false">▶ Play background music</button></div><div class="music-player"><div class="music-art" aria-hidden="true">♫</div><div class="music-info"><strong id="musicTrackTitle">Your music library</strong><span id="musicTrackStatus">Add an audio track you have permission to use.</span><div class="music-controls"><button id="musicPlay" type="button">▶ Play</button><button id="musicPause" type="button">Ⅱ Pause</button><label>Volume <input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.35"></label></div></div></div><form id="musicAddForm" class="music-add"><label for="musicUrl">Audio file URL</label><input id="musicUrl" type="url" placeholder="https://example.com/your-track.mp3" required><label for="musicName">Track name</label><input id="musicName" type="text" maxlength="80" placeholder="My track"><button type="submit">＋ Add track</button></form><p class="music-note">Use direct audio links to music you own or are licensed to stream. Background ambience starts only when a visitor presses play.</p><div id="musicTrackList" class="music-track-list" aria-live="polite"></div></section>
     <section class="watchlist-section" id="watchlist"><div><p class="eyebrow">KEEP IT CLOSE</p><h2>My List</h2><p>Your saved titles stay in this browser on this device.</p></div><div class="saved-grid" id="watchlistItems">Your watchlist is empty. Add a title using the + button.</div></section>
     <section class="watchlist-section history-section" id="history"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recently viewed</h2><p>Titles you have opened recently appear here on this device.</p></div><div class="saved-grid" id="historyItems">No recently viewed titles yet.</div></section>
     <section class="notice-section"><strong>About availability and playback</strong><p>MovieZone is a discovery guide. Availability information is shown only when the metadata provider supplies it. Playback is provided through the configured embedded player where available.</p></section>
@@ -83,7 +81,6 @@
     <a href="#shows" aria-label="Series"><span aria-hidden="true">▤</span><b>Series</b></a>
     <a href="#genreList" aria-label="Genres"><span aria-hidden="true">▦</span><b>Genres</b></a>
     <a href="#watchlist" aria-label="My List"><span aria-hidden="true">♧</span><b>My List</b></a>
-    <a href="#music" aria-label="Music"><span aria-hidden="true">♫</span><b>Music</b></a>
     <a href="#history" aria-label="History"><span aria-hidden="true">◷</span><b>History</b></a>
   </nav>
 </body>
