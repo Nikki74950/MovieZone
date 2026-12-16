@@ -61,6 +61,16 @@
   }
 
   function handlePlaybackClick(event) {
+    const details = event.target.closest("[data-details]");
+    const featured = event.target.closest("#featuredWatch[data-featured]");
+    const selected = details ? details.dataset.details : featured ? featured.dataset.featured : "";
+    const selectedMatch = String(selected || "").match(/^(movie|tv):(\\d{1,12})$/);
+    if (selectedMatch) {
+      window.MovieZoneCurrentTitleKind = selectedMatch[1];
+      window.MovieZoneCurrentTitleId = selectedMatch[2];
+      return;
+    }
+
     const start = event.target.closest("[data-start-play]");
     const episode = event.target.closest("[data-play-episode]");
     const movie = event.target.closest("[data-play-movie]");
