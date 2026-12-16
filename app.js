@@ -71,7 +71,8 @@ function setupDiscovery(){
  $("#clearDiscovery")?.addEventListener("click",()=>{state.browseGenre="";state.browseProvider="";renderDiscoveryOptions();$("#discoveryResults").hidden=true;});
  loadDiscoveryOptions().catch(()=>{if($("#genreList"))$("#genreList").innerHTML='<p class="muted">Genres are unavailable.</p>';if($("#providerList"))$("#providerList").innerHTML='<p class="muted">Streaming services are unavailable.</p>';});
 }
-\nfunction remember(item){const key=keyOf(item);state.history=[key,...state.history.filter(x=>x!==key)].slice(0,20);saveStore();renderSaved();}
+
+function remember(item){const key=keyOf(item);state.history=[key,...state.history.filter(x=>x!==key)].slice(0,20);saveStore();renderSaved();}
 function formatRuntime(minutes){if(!minutes)return "";const h=Math.floor(minutes/60),m=minutes%60;return h?(h+"h "+(m?m+"m":"")):m+" min";}
 function youtubeEmbed(key){return "https://www.youtube-nocookie.com/embed/"+encodeURIComponent(key)+"?autoplay=1&rel=0";}
 async function openDetails(key){
