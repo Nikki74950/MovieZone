@@ -116,7 +116,8 @@ async function handleApi(request, env) {
       if (type === "movie") params.set("include_adult", "false");
       return json(await tmdb("/discover/" + type + "?" + params.toString(), env));
     }
-\n    if (parts[0] === "search") {
+
+    if (parts[0] === "search") {
       const query = (url.searchParams.get("q") || "").trim().slice(0, 100);
       if (query.length < 2) return json({ page: 1, results: [] });
       const page = Math.max(1, Math.min(500, Number(url.searchParams.get("page") || 1)));
