@@ -200,3 +200,34 @@ img{content-visibility:auto}
   .movie-rail{scroll-snap-type:x proximity}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+
+/* Budget-device scroll stability: avoid per-image content-visibility and
+   expensive paint/compositing work while keeping native lazy image loading. */
+img{content-visibility:visible;contain-intrinsic-size:auto}
+.movie-card,.poster-button,.poster-button img{contain:layout style}
+.movie-rail,.cast-strip{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.movie-rail{scroll-snap-type:x proximity;scrollbar-width:none}
+.movie-rail::-webkit-scrollbar{display:none}
+.movie-rail .poster-button img{transform:none!important;transition:none!important}
+.movie-card:hover .poster-button img{transform:none!important}
+.hero-backdrop,.detail-hero{background-attachment:scroll}
+*{ -webkit-tap-highlight-color:transparent }
+@media(max-width:720px){
+  .content-row,.rail-section,.watchlist-section,.history-section{
+    content-visibility:visible;
+    contain:layout style;
+  }
+  .movie-rail{gap:10px;scroll-padding-inline:8px}
+  .movie-rail .movie-card{flex:0 0 124px;width:124px}
+  .hero{min-height:480px}
+  .hero-backdrop{background-position:center;background-size:cover}
+  .site-header,.mobile-nav{box-shadow:none!important}
+  .detail-dialog{overscroll-behavior:contain}
+}
+@media(max-width:380px){
+  .movie-rail .movie-card{flex-basis:116px;width:116px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
