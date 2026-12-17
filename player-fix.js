@@ -5,7 +5,7 @@
   "use strict";
 
   async function showOfficialOptions(mount, kind, id) {
-    if (!mount || !/^(movie|tv)$/.test(kind) || !/^\\d{1,12}$/.test(String(id))) return;
+    if (!mount || !/^(movie|tv)$/.test(kind) || !/^[0-9]{1,12}$/.test(String(id))) return;
     mount.replaceChildren();
     const status = document.createElement("p");
     status.className = "muted";
@@ -38,7 +38,7 @@
         mount.appendChild(list);
       }
 
-      if (typeof data.link === "string" && /^https:\\/\\//i.test(data.link)) {
+      if (typeof data.link === "string" && data.link.startsWith("https://")) {
         const link = document.createElement("a");
         link.href = data.link;
         link.target = "_blank";
@@ -65,7 +65,7 @@
     const details = event.target.closest("[data-details]");
     const featured = event.target.closest("#featuredWatch[data-featured]");
     const selected = details ? details.dataset.details : featured ? featured.dataset.featured : "";
-    const match = String(selected || "").match(/^(movie|tv):(\\d{1,12})$/);
+    const match = String(selected || "").match(/^(movie|tv):([0-9]{1,12})$/);
     if (match) {
       window.MovieZoneCurrentTitleKind = match[1];
       window.MovieZoneCurrentTitleId = match[2];
