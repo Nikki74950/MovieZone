@@ -2,6 +2,14 @@ const API = "/api";
 const STORAGE = {watchlist:"moviezone-watchlist-v1",history:"moviezone-history-v1"};
 const state = {filter:"all",query:"",watchlist:readStore(STORAGE.watchlist),history:readStore(STORAGE.history),catalogue:{trending:[],movies:[],shows:[],latest:[],fans:[],topRated:[],comedy:[],anime:[],aotMovies:[],year2026:[]},personalRecommendations:[],featured:null,remoteResults:[],detailItems:[],currentDetailId:null,currentDetailKind:"movie",searchTimer:null,browseType:"movie",browseSort:"popularity.desc",browseRegion:"US",browseGenre:"",browseProvider:"",discoveryResults:[],moviePage:1,tvPage:1,movieLoading:false,tvLoading:false};
 const $ = (selector) => document.querySelector(selector);
+
+const COUNTRY_CODES = "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" ");
+function setupCountrySelector(){
+ const select=$("#browseRegion");if(!select)return;
+ const names=new Intl.DisplayNames([navigator.language||"en"],{type:"region"});
+ select.innerHTML=COUNTRY_CODES.map(code=>'<option value="'+code+'">'+escapeHtml(names.of(code)||code)+'</option>').join("");
+ select.value=state.browseRegion||"US";
+}
 function readStore(key){try{return JSON.parse(localStorage.getItem(key)||"[]");}catch{return [];}}
 function saveStore(){localStorage.setItem(STORAGE.watchlist,JSON.stringify(state.watchlist));localStorage.setItem(STORAGE.history,JSON.stringify(state.history));}
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,(char)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
@@ -129,7 +137,7 @@ function renderDiscoveryOptions(){
  ].map(item=>'<button type="button" class="genre-tile genre-special" data-section="'+item.target+'"><span class="genre-name">'+item.icon+' '+item.label+'</span><span class="genre-action">Explore →</span></button>');
  if(genres)genres.innerHTML=genreTiles.length?genreTiles.concat(specialTiles).join(""):specialTiles.join("");
  if(providers)providers.innerHTML=state.availableProviders?.length?state.availableProviders.map(p=>'<button type="button" class="provider-tile '+(String(p.provider_id)===state.browseProvider?"active":"")+'" data-provider="'+p.provider_id+'" aria-pressed="'+(String(p.provider_id)===state.browseProvider)+'">'+(p.logo_path?'<img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w92'+p.logo_path+'" alt="">':'')+'<span>'+escapeHtml(p.provider_name)+'</span></button>').join(""):'<p class="muted">No streaming services are listed for this region.</p>';
- const label=$("#providerRegionLabel");if(label)label.textContent=(state.browseRegion==="GB"?"United Kingdom":state.browseRegion==="NG"?"Nigeria":"United States")+" catalogue · Streaming services";
+ const label=$("#providerRegionLabel");const regionName=new Intl.DisplayNames([navigator.language||"en"],{type:"region"}).of(state.browseRegion)||state.browseRegion;if(label)label.textContent=regionName+" catalogue · Streaming services";
 }
 async function runDiscovery(){
  const params=new URLSearchParams({type:state.browseType,sort:state.browseSort,region:state.browseRegion,page:"1"});
@@ -144,6 +152,7 @@ async function runDiscovery(){
 function setupDiscovery(){
  $("#browseType")?.addEventListener("change",async e=>{state.browseType=e.target.value;state.browseGenre="";state.browseProvider="";await loadDiscoveryOptions();runDiscovery();});
  $("#browseRegion")?.addEventListener("change",async e=>{state.browseRegion=e.target.value;state.browseGenre="";state.browseProvider="";await loadDiscoveryOptions();runDiscovery();});
+ setupCountrySelector();
  $("#browseSort")?.addEventListener("change",e=>{state.browseSort=e.target.value;if(state.browseGenre||state.browseProvider)runDiscovery();});
  $("#genreList")?.addEventListener("click",e=>{const sectionButton=e.target.closest("[data-section]");if(sectionButton){document.getElementById(sectionButton.dataset.section)?.scrollIntoView({behavior:"smooth",block:"start"});return;}const button=e.target.closest("[data-genre]");if(!button)return;state.browseGenre=state.browseGenre===button.dataset.genre?"":button.dataset.genre;renderDiscoveryOptions();runDiscovery();});
  $("#providerList")?.addEventListener("click",e=>{const button=e.target.closest("[data-provider]");if(!button)return;state.browseProvider=state.browseProvider===button.dataset.provider?"":button.dataset.provider;renderDiscoveryOptions();runDiscovery();});
