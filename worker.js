@@ -22,7 +22,7 @@ function safeId(value) {
 
 function safeRegion(value, fallback = "US") {
   const region = String(value || "").toUpperCase();
-  return ["US", "GB", "NG"].includes(region) ? region : fallback;
+  return /^[A-Z]{2}$/.test(region) ? region : fallback;
 }
 
 function getTmdbToken(env) {
