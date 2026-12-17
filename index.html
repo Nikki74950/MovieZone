@@ -107,7 +107,7 @@
       const hideSplash = () => {
         if (dismissed) return;
         dismissed = true;
-        const wait = Math.max(0, 520 - (performance.now() - startedAt));
+        const wait = Math.max(0, 2000 - (performance.now() - startedAt));
         window.setTimeout(() => {
           splash.classList.add("is-hidden");
           window.setTimeout(() => splash.remove(), 260);
@@ -118,7 +118,7 @@
       } else {
         hideSplash();
       }
-      window.setTimeout(hideSplash, 1400);
+      window.setTimeout(hideSplash, 2000);
     })();
   </script>
 </body>
