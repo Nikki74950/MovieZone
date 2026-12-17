@@ -35,7 +35,7 @@
   <header class="site-header">
     <a class="brand" href="#home" aria-label="MovieZone home">Movie<span>Zone</span><i></i></a>
     <nav aria-label="Main navigation">
-      <a class="active" href="#home">Home</a><a href="#movies">Movies</a><a href="#shows">Series</a><a href="#genreList">Genres</a><a href="#watchlist">My List</a>
+      <a class="active" href="#home">Home</a><a href="#movies">Movies</a><a href="#shows">Series</a><a href="#genreList">Genres</a><a href="#watchlist">My List</a><a href="#wrestling">Wrestling</a><a href="#boxing">Boxing</a>
     </nav>
     <div class="header-tools">
       <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search titles" aria-label="Search movies and shows"></label>
@@ -58,6 +58,24 @@
         <div class="feature-thumbs" id="featuredThumbs" aria-label="Choose featured title"></div>
       </div>
       <div class="hero-count" aria-hidden="true"><span id="featuredNumber">01</span> / <span id="featuredCount">01</span></div>
+    </section>
+    <section class="sports-hub" id="sports" aria-label="Wrestling and boxing">
+      <div class="sports-hub-heading"><div><p class="eyebrow">MORE TO WATCH</p><h2>Combat Sports</h2><p>Explore official event schedules, news and highlights.</p></div></div>
+      <div class="sports-feature-grid">
+        <article class="sports-feature wrestling-feature" id="wrestling">
+          <div class="sports-feature-art" aria-hidden="true">🤼</div>
+          <div class="sports-feature-copy"><span class="sports-kicker">WRESTLING</span><h3>Wrestling Zone</h3><p>Catch up on WWE and AEW news, match highlights and upcoming event information.</p>
+            <div class="sports-links"><a href="https://www.wwe.com/" target="_blank" rel="noopener noreferrer">WWE official site ↗</a><a href="https://www.allelitewrestling.com/" target="_blank" rel="noopener noreferrer">AEW official site ↗</a></div>
+          </div>
+        </article>
+        <article class="sports-feature boxing-feature" id="boxing">
+          <div class="sports-feature-art" aria-hidden="true">🥊</div>
+          <div class="sports-feature-copy"><span class="sports-kicker">BOXING</span><h3>Boxing Zone</h3><p>Follow fight announcements, event schedules, results and official fight highlights.</p>
+            <div class="sports-links"><a href="https://www.dazn.com/" target="_blank" rel="noopener noreferrer">DAZN ↗</a><a href="https://www.premierboxingchampions.com/" target="_blank" rel="noopener noreferrer">Premier Boxing Champions ↗</a><a href="https://www.toprank.com/" target="_blank" rel="noopener noreferrer">Top Rank ↗</a></div>
+          </div>
+        </article>
+      </div>
+      <p class="sports-disclaimer">Event listings and video availability are provided by the official sports organizations and broadcasters. MovieZone does not host live sports streams or fight footage.</p>
     </section>
     <section class="discovery-section" id="discover">
       <div class="discovery-heading"><div><p class="eyebrow">BROWSE BY SERVICE</p><h2>Streaming on</h2></div><span id="providerRegionLabel">United States catalogue · Streaming services</span></div>
@@ -97,6 +115,8 @@
     <a href="#genreList" aria-label="Genres"><span aria-hidden="true">▦</span><b>Genres</b></a>
     <a href="#watchlist" aria-label="My List"><span aria-hidden="true">♧</span><b>My List</b></a>
     <a href="#history" aria-label="History"><span aria-hidden="true">◷</span><b>History</b></a>
+    <a href="#wrestling" aria-label="Wrestling"><span aria-hidden="true">🤼</span><b>Wrestling</b></a>
+    <a href="#boxing" aria-label="Boxing"><span aria-hidden="true">🥊</span><b>Boxing</b></a>
   </nav>
   <script>
     (() => {
