@@ -469,4 +469,4 @@ main::before{
 }
 @media(prefers-reduced-motion:reduce){
   main::before{scroll-behavior:auto}
-}\n
+}
