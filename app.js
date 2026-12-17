@@ -110,7 +110,13 @@ function renderDiscoveryOptions(){
   {label:"Documentary",match:["documentary"]}
  ];
  const genreTiles=featuredGenres.map(item=>{const found=(state.availableGenres||[]).find(g=>item.match.includes(String(g.name).toLowerCase()));return found?'<button type="button" class="genre-tile '+(String(found.id)===state.browseGenre?"active":"")+'" data-genre="'+found.id+'"><span class="genre-name">'+item.label+'</span><span class="genre-action">Explore →</span></button>':"";}).filter(Boolean);
- if(genres)genres.innerHTML=genreTiles.length?genreTiles.join(""):'<p class="muted">Genres are unavailable.</p>';
+ const specialTiles=[
+  {label:"Wrestling",icon:"🤼",target:"wrestling"},
+  {label:"Boxing",icon:"🥊",target:"boxing"},
+  {label:"Anime",icon:"🎌",target:"anime"},
+  {label:"Attack on Titan",icon:"⚔️",target:"aot-movies"}
+ ].map(item=>'<button type="button" class="genre-tile genre-special" data-section="'+item.target+'"><span class="genre-name">'+item.icon+' '+item.label+'</span><span class="genre-action">Explore →</span></button>');
+ if(genres)genres.innerHTML=genreTiles.length?genreTiles.concat(specialTiles).join(""):specialTiles.join("");
  if(providers)providers.innerHTML=state.availableProviders?.length?state.availableProviders.map(p=>'<button type="button" class="provider-tile '+(String(p.provider_id)===state.browseProvider?"active":"")+'" data-provider="'+p.provider_id+'" aria-pressed="'+(String(p.provider_id)===state.browseProvider)+'">'+(p.logo_path?'<img loading="lazy" decoding="async" src="https://image.tmdb.org/t/p/w92'+p.logo_path+'" alt="">':'')+'<span>'+escapeHtml(p.provider_name)+'</span></button>').join(""):'<p class="muted">No streaming services are listed for this region.</p>';
  const label=$("#providerRegionLabel");if(label)label.textContent="United States catalogue · Streaming services";
 }
@@ -127,7 +133,7 @@ async function runDiscovery(){
 function setupDiscovery(){
  $("#browseType")?.addEventListener("change",async e=>{state.browseType=e.target.value;state.browseGenre="";state.browseProvider="";await loadDiscoveryOptions();runDiscovery();});
  $("#browseSort")?.addEventListener("change",e=>{state.browseSort=e.target.value;if(state.browseGenre||state.browseProvider)runDiscovery();});
- $("#genreList")?.addEventListener("click",e=>{const button=e.target.closest("[data-genre]");if(!button)return;state.browseGenre=state.browseGenre===button.dataset.genre?"":button.dataset.genre;renderDiscoveryOptions();runDiscovery();});
+ $("#genreList")?.addEventListener("click",e=>{const sectionButton=e.target.closest("[data-section]");if(sectionButton){document.getElementById(sectionButton.dataset.section)?.scrollIntoView({behavior:"smooth",block:"start"});return;}const button=e.target.closest("[data-genre]");if(!button)return;state.browseGenre=state.browseGenre===button.dataset.genre?"":button.dataset.genre;renderDiscoveryOptions();runDiscovery();});
  $("#providerList")?.addEventListener("click",e=>{const button=e.target.closest("[data-provider]");if(!button)return;state.browseProvider=state.browseProvider===button.dataset.provider?"":button.dataset.provider;renderDiscoveryOptions();runDiscovery();});
  $("#clearDiscovery")?.addEventListener("click",()=>{state.browseGenre="";state.browseProvider="";renderDiscoveryOptions();$("#discoveryResults").hidden=true;});
  loadDiscoveryOptions().catch(()=>{if($("#genreList"))$("#genreList").innerHTML='<p class="muted">Genres are unavailable.</p>';if($("#providerList"))$("#providerList").innerHTML='<p class="muted">Streaming services are unavailable.</p>';});
