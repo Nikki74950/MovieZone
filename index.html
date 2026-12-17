@@ -14,16 +14,23 @@
   <link rel="preconnect" href="https://image.tmdb.org">
   <link rel="stylesheet" href="styles.css">
   <style>
-    #mz-splash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:#000;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+    #mz-splash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:#000;opacity:1;visibility:visible;transition:opacity .28s ease,visibility .28s ease}
     #mz-splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-    #mz-splash .mz-splash-logo{color:#ff1024;font-family:Arial,Helvetica,sans-serif;font-size:clamp(38px,11vw,76px);font-weight:900;letter-spacing:-3px;line-height:1;text-transform:uppercase;transform:scaleX(.92);text-shadow:0 1px 0 #99000b,0 0 22px rgba(255,16,36,.22)}
-    @media(prefers-reduced-motion:reduce){#mz-splash{transition:none}}
+    #mz-splash .mz-splash-inner{display:grid;justify-items:center;gap:24px}
+    #mz-splash .mz-splash-logo{color:#ff1024;font-family:Arial,Helvetica,sans-serif;font-size:clamp(38px,11vw,76px);font-weight:900;letter-spacing:-3px;line-height:1;text-transform:uppercase;transform:scaleX(.92);text-shadow:0 1px 0 #99000b,0 0 22px rgba(255,16,36,.32);animation:mz-logo-in .55s cubic-bezier(.2,.8,.2,1) both,mz-logo-glow 1.5s ease-in-out .55s infinite alternate}
+    #mz-splash .mz-loader{width:116px;height:3px;overflow:hidden;border-radius:8px;background:#3b1015}
+    #mz-splash .mz-loader span{display:block;width:42%;height:100%;border-radius:8px;background:#ff1024;box-shadow:0 0 12px #ff1024;animation:mz-loading .85s ease-in-out infinite}
+    #mz-splash .mz-loading-label{margin:0;color:#8d7779;font:700 9px/1 Arial,Helvetica,sans-serif;letter-spacing:3px}
+    @keyframes mz-logo-in{from{opacity:0;transform:translateY(10px) scale(.88)}to{opacity:1;transform:translateY(0) scaleX(.92)}}
+    @keyframes mz-logo-glow{from{text-shadow:0 1px 0 #99000b,0 0 12px rgba(255,16,36,.2)}to{text-shadow:0 1px 0 #99000b,0 0 30px rgba(255,16,36,.55)}}
+    @keyframes mz-loading{0%{transform:translateX(-115%)}100%{transform:translateX(350%)}}
+    @media(prefers-reduced-motion:reduce){#mz-splash,.mz-splash-logo,.mz-loader span{animation:none!important;transition:none!important}}
   </style>
   <script src="app.js" defer></script>
   <script src="player-fix.js" defer></script>
 </head>
 <body>
-  <div id="mz-splash" role="status" aria-label="MovieZone loading"><span class="mz-splash-logo">MOVIEZONE</span></div>
+  <div id="mz-splash" role="status" aria-label="MovieZone loading"><div class="mz-splash-inner"><span class="mz-splash-logo">MOVIEZONE</span><div class="mz-loader" aria-hidden="true"><span></span></div><p class="mz-loading-label">LOADING YOUR EXPERIENCE</p></div></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="MovieZone home">Movie<span>Zone</span><i></i></a>
     <nav aria-label="Main navigation">
@@ -94,10 +101,15 @@
     (() => {
       const splash = document.getElementById("mz-splash");
       if (!splash) return;
-      window.setTimeout(() => {
-        splash.classList.add("is-hidden");
-        window.setTimeout(() => splash.remove(), 500);
-      }, 1500);
+      const hideSplash = () => {
+        window.setTimeout(() => {
+          splash.classList.add("is-hidden");
+          window.setTimeout(() => splash.remove(), 320);
+        }, 650);
+      };
+      if (document.readyState === "complete") hideSplash();
+      else window.addEventListener("load", hideSplash, { once: true });
+      window.setTimeout(hideSplash, 1800);
     })();
   </script>
 </body>
