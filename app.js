@@ -1,6 +1,6 @@
 const API = "/api";
 const STORAGE = {watchlist:"moviezone-watchlist-v1",history:"moviezone-history-v1"};
-const state = {filter:"all",query:"",watchlist:readStore(STORAGE.watchlist),history:readStore(STORAGE.history),catalogue:{trending:[],movies:[],shows:[],latest:[],fans:[],topRated:[],comedy:[],anime:[],aotMovies:[]},personalRecommendations:[],featured:null,remoteResults:[],detailItems:[],currentDetailId:null,currentDetailKind:"movie",searchTimer:null,browseType:"movie",browseSort:"popularity.desc",browseRegion:"US",browseGenre:"",browseProvider:"",discoveryResults:[],moviePage:1,tvPage:1,movieLoading:false,tvLoading:false};
+const state = {filter:"all",query:"",watchlist:readStore(STORAGE.watchlist),history:readStore(STORAGE.history),catalogue:{trending:[],movies:[],shows:[],latest:[],fans:[],topRated:[],comedy:[],anime:[],aotMovies:[],year2026:[]},personalRecommendations:[],featured:null,remoteResults:[],detailItems:[],currentDetailId:null,currentDetailKind:"movie",searchTimer:null,browseType:"movie",browseSort:"popularity.desc",browseRegion:"US",browseGenre:"",browseProvider:"",discoveryResults:[],moviePage:1,tvPage:1,movieLoading:false,tvLoading:false};
 const $ = (selector) => document.querySelector(selector);
 function readStore(key){try{return JSON.parse(localStorage.getItem(key)||"[]");}catch{return [];}}
 function saveStore(){localStorage.setItem(STORAGE.watchlist,JSON.stringify(state.watchlist));localStorage.setItem(STORAGE.history,JSON.stringify(state.history));}
@@ -13,8 +13,8 @@ function normalise(item,type){return {...item,media_type:item.media_type||type||
 function card(item){const title=titleName(item);const saved=state.watchlist.some(x=>keyOf(x)===keyOf(item));const image=posterUrl(item.poster_path);return '<article class="movie-card"><button class="poster-button" data-details="'+escapeHtml(keyOf(item))+'" aria-label="View details for '+escapeHtml(title)+'">'+(image?'<img loading="lazy" decoding="async" fetchpriority="low" src="'+image+'" alt="Poster for '+escapeHtml(title)+'">':'<span class="poster-placeholder">'+escapeHtml(title)+'</span>')+'</button><div class="card-meta"><div><h4>'+escapeHtml(title)+'</h4><small>'+escapeHtml(yearOf(item))+' · '+(item.media_type==="tv"?"TV":"Movie")+'</small></div><button class="save-button '+(saved?"saved":"")+'" data-save="'+escapeHtml(keyOf(item))+'" aria-label="'+(saved?"Remove from":"Add to")+' watchlist">'+(saved?"♥":"♡")+'</button></div></article>';}
 function renderGrid(selector,items){const el=$(selector);if(!el)return;const filtered=items.filter(item=>{const kind=item.media_type==="tv"?"tv":"movie";return (state.filter==="all"||state.filter===kind)&&titleName(item).toLowerCase().includes(state.query);});el.innerHTML=filtered.length?filtered.map(card).join(""):'<p class="muted">No titles match this search.</p>';}
 function renderRail(selector,items,ranked=false){const el=$(selector);if(!el)return;const filtered=(items||[]).filter(item=>(state.filter==="all"||(item.media_type==="tv"?"tv":"movie")===state.filter)&&titleName(item).toLowerCase().includes(state.query)).slice(0,ranked?10:30);el.innerHTML=filtered.length?filtered.map((item,index)=>ranked?'<div class="top-ten-item"><span class="top-ten-number" aria-hidden="true">'+(index+1)+'</span>'+card(item)+'</div>':card(item)).join(""):'<p class="muted">No titles to show yet.</p>';}
-function allCatalogueItems(){return [...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows,...state.catalogue.aotMovies,...state.catalogue.latest,...state.catalogue.fans,...state.catalogue.topRated,...state.personalRecommendations,...state.watchlist,...state.remoteResults,...state.detailItems,...state.discoveryResults];}
-function renderAll(){renderGrid("#searchResultsGrid",state.remoteResults);renderRail("#trendingGrid",state.catalogue.trending.slice(0,10),true);renderRail("#latestGrid",state.catalogue.latest);renderRail("#fansGrid",state.catalogue.fans);renderRail("#personalGrid",state.personalRecommendations);renderRail("#comedyGrid",state.catalogue.comedy||[]);renderRail("#animeGrid",state.catalogue.anime||[]);renderRail("#aotMoviesGrid",state.catalogue.aotMovies||[]);renderRail("#moviesGrid",state.catalogue.movies);renderRail("#showsGrid",state.catalogue.shows);renderSaved();renderFeatured();}
+function allCatalogueItems(){return [...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows,...state.catalogue.aotMovies,...state.catalogue.year2026,...state.catalogue.latest,...state.catalogue.fans,...state.catalogue.topRated,...state.personalRecommendations,...state.watchlist,...state.remoteResults,...state.detailItems,...state.discoveryResults];}
+function renderAll(){renderGrid("#searchResultsGrid",state.remoteResults);renderRail("#trendingGrid",state.catalogue.trending.slice(0,10),true);renderRail("#latestGrid",state.catalogue.latest);renderRail("#fansGrid",state.catalogue.fans);renderRail("#personalGrid",state.personalRecommendations);renderRail("#comedyGrid",state.catalogue.comedy||[]);renderRail("#animeGrid",state.catalogue.anime||[]);renderRail("#aotMoviesGrid",state.catalogue.aotMovies||[]);renderRail("#year2026Grid",state.catalogue.year2026||[]);renderRail("#moviesGrid",state.catalogue.movies);renderRail("#showsGrid",state.catalogue.shows);renderSaved();renderFeatured();}
 function renderFeatured(){
  const items=[...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows].filter((item,index,all)=>item.backdrop_path&&all.findIndex(x=>keyOf(x)===keyOf(item))===index).slice(0,5);
  if(!items.length)return;
@@ -65,6 +65,17 @@ async function loadComedyTitles(){
  }catch(error){
   const grid=$("#comedyGrid");
   if(grid)grid.innerHTML='<p class="muted">Comedy titles are temporarily unavailable.</p>';
+ }
+}
+
+async function load2026Movies(){
+ try{
+  const data=await request("/discover?type=movie&sort=popularity.desc&region=US&page=1&year=2026");
+  state.catalogue.year2026=(data.results||[]).map(x=>normalise(x,"movie"));
+  renderRail("#year2026Grid",state.catalogue.year2026);
+ }catch(error){
+  const grid=$("#year2026Grid");
+  if(grid)grid.innerHTML='<p class="muted">2026 movie listings are temporarily unavailable.</p>';
  }
 }
 
@@ -194,7 +205,7 @@ $("#searchInput").addEventListener("input",event=>{state.query=event.target.valu
 document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{document.querySelector(".filter.active")?.classList.remove("active");button.classList.add("active");state.filter=button.dataset.filter;renderAll();}));
 $("#closeDialog").addEventListener("click",()=>$("#detailDialog").close());
 $("#detailDialog").addEventListener("click",event=>{if(event.target===$("#detailDialog"))$("#detailDialog").close();});
-renderSaved();loadCatalogue();loadComedyTitles();loadAnimeTitles();loadAotMovies();setupDiscovery();
+renderSaved();loadCatalogue();loadComedyTitles();loadAnimeTitles();loadAotMovies();setupDiscovery();load2026Movies();
 let featuredTimer=null;function startFeaturedRotation(){if(featuredTimer||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;featuredTimer=setInterval(()=>{if(document.hidden||$("#detailDialog").open||!document.hasFocus())return;const items=[...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows].filter((item,index,all)=>item.backdrop_path&&all.findIndex(x=>keyOf(x)===keyOf(item))===index).slice(0,5);if(items.length<2)return;const index=items.findIndex(x=>keyOf(x)===keyOf(state.featured));state.featured=items[(index+1)%items.length];renderFeatured();},5000);}startFeaturedRotation();
 
 // Keep the bottom navigation and desktop header in sync with the visible section.
