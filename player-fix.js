@@ -1,61 +1,74 @@
-/* MovieZone playback startup improvements.
-   The embedded GetAnimate player controls its own playback interface. */
+/* MovieZone official streaming availability.
+   Replaces third-party embedded streams with provider links from TMDB.
+   No third-party video iframe or ad-supported player is loaded. */
 (function () {
   "use strict";
 
-  const PLAYER_ORIGIN = "https://embed.getanimate.tech";
+  async function showOfficialOptions(mount, kind, id) {
+    if (!mount || !/^(movie|tv)$/.test(kind) || !/^\\d{1,12}$/.test(String(id))) return;
+    mount.replaceChildren();
+    const status = document.createElement("p");
+    status.className = "muted";
+    status.textContent = "Checking official streaming availability…";
+    mount.appendChild(status);
 
-  function warmPlayerConnection() {
-    if (document.querySelector('link[data-moviezone-player-hint]')) return;
+    try {
+      const response = await fetch("/api/" + kind + "/" + encodeURIComponent(id) + "/watch-providers", {
+        headers: { Accept: "application/json" }
+      });
+      if (!response.ok) throw new Error("Availability is temporarily unavailable.");
+      const data = await response.json();
+      const region = data.results || {};
+      const providers = [...(region.flatrate || []), ...(region.free || []), ...(region.ads || []), ...(region.rent || []), ...(region.buy || [])];
+      const unique = [...new Map(providers.map(provider => [provider.provider_id, provider])).values()];
 
-    const dns = document.createElement("link");
-    dns.rel = "dns-prefetch";
-    dns.href = PLAYER_ORIGIN;
-    dns.dataset.moviezonePlayerHint = "dns";
-    document.head.appendChild(dns);
+      mount.replaceChildren();
+      const heading = document.createElement("p");
+      heading.textContent = unique.length ? "Official services listed for your region:" : "No official streaming services are currently listed for Nigeria.";
+      mount.appendChild(heading);
 
-    const connect = document.createElement("link");
-    connect.rel = "preconnect";
-    connect.href = PLAYER_ORIGIN;
-    connect.crossOrigin = "anonymous";
-    connect.dataset.moviezonePlayerHint = "connect";
-    document.head.appendChild(connect);
-  }
+      if (unique.length) {
+        const list = document.createElement("ul");
+        list.className = "official-provider-list";
+        unique.forEach(provider => {
+          const item = document.createElement("li");
+          item.textContent = provider.provider_name;
+          list.appendChild(item);
+        });
+        mount.appendChild(list);
+      }
 
-  function buildPlayer(mount, kind, id, season, episode) {
-    if (!mount || !/^\d{1,12}$/.test(String(id))) return;
-
-    let path = "/embed/" + kind + "/" + encodeURIComponent(id);
-    if (kind === "tv") {
-      if (!/^\d{1,3}$/.test(String(season)) || !/^\d{1,3}$/.test(String(episode))) return;
-      path += "/" + Number(season) + "/" + Number(episode);
+      if (typeof data.link === "string" && /^https:\\/\\//i.test(data.link)) {
+        const link = document.createElement("a");
+        link.href = data.link;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "button button-lime";
+        link.textContent = "View official watch options ↗";
+        mount.appendChild(link);
+      } else if (!unique.length) {
+        const note = document.createElement("p");
+        note.className = "muted";
+        note.textContent = "Try checking the title again later.";
+        mount.appendChild(note);
+      }
+    } catch (error) {
+      mount.replaceChildren();
+      const message = document.createElement("p");
+      message.className = "muted";
+      message.textContent = "Official streaming availability could not be checked right now. Please try again later.";
+      mount.appendChild(message);
     }
-
-    warmPlayerConnection();
-
-    const frame = document.createElement("iframe");
-    frame.src = PLAYER_ORIGIN + path;
-    frame.title = kind === "movie" ? "Movie player" : "TV episode player";
-    frame.loading = "eager";
-    frame.setAttribute("fetchpriority", "high");
-    frame.allowFullscreen = true;
-    frame.className = "moviezone-player-frame";
-    frame.setAttribute("allow", "autoplay; fullscreen; encrypted-media; picture-in-picture");
-    frame.setAttribute("frameborder", "0");
-    frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-
-    // Do not add a MovieZone reload/status overlay over the embedded player.
-    mount.replaceChildren(frame);
   }
 
   function handlePlaybackClick(event) {
     const details = event.target.closest("[data-details]");
     const featured = event.target.closest("#featuredWatch[data-featured]");
     const selected = details ? details.dataset.details : featured ? featured.dataset.featured : "";
-    const selectedMatch = String(selected || "").match(/^(movie|tv):(\d{1,12})$/);
-    if (selectedMatch) {
-      window.MovieZoneCurrentTitleKind = selectedMatch[1];
-      window.MovieZoneCurrentTitleId = selectedMatch[2];
+    const match = String(selected || "").match(/^(movie|tv):(\\d{1,12})$/);
+    if (match) {
+      window.MovieZoneCurrentTitleKind = match[1];
+      window.MovieZoneCurrentTitleId = match[2];
       return;
     }
 
@@ -66,38 +79,10 @@
 
     event.preventDefault();
     event.stopImmediatePropagation();
-
-    if (start) {
-      const id = window.MovieZoneCurrentTitleId;
-      const kind = window.MovieZoneCurrentTitleKind;
-      if (id && kind) buildPlayer(document.querySelector("#playerMount"), kind, id);
-      return;
-    }
-    if (episode) {
-      buildPlayer(
-        document.querySelector("#playerMount"),
-        "tv",
-        episode.dataset.playEpisode,
-        episode.dataset.season,
-        episode.dataset.episode
-      );
-      return;
-    }
-    buildPlayer(document.querySelector("#playerMount"), "movie", movie.dataset.playMovie);
+    const id = start ? window.MovieZoneCurrentTitleId : episode ? episode.dataset.playEpisode : movie.dataset.playMovie;
+    const kind = start ? window.MovieZoneCurrentTitleKind : episode ? "tv" : "movie";
+    if (id && kind) showOfficialOptions(document.querySelector("#playerMount"), kind, id);
   }
 
-  warmPlayerConnection();
   document.addEventListener("click", handlePlaybackClick, true);
-
-  const originalOpenDetails = window.openDetails;
-  if (typeof originalOpenDetails === "function") {
-    window.openDetails = function (key) {
-      const match = String(key || "").match(/^(movie|tv):(\d{1,12})$/);
-      if (match) {
-        window.MovieZoneCurrentTitleKind = match[1];
-        window.MovieZoneCurrentTitleId = match[2];
-      }
-      return originalOpenDetails.apply(this, arguments);
-    };
-  }
 })();
