@@ -151,7 +151,7 @@ async function handleApi(request, env) {
       return json(await tmdb("/tv/" + id + "/season/" + parts[3], env));
     }
     if (parts[2] === "watch-providers" && parts.length === 3) {
-      const region = "US";
+      const region = "NG";
       const data = await tmdb("/" + kind + "/" + id + "/watch/providers", env);
       return json({
         results: data.results?.[region] || null,
