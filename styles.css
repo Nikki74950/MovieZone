@@ -403,3 +403,34 @@ body{overflow-x:clip;overscroll-behavior-y:auto}
  #trendingGrid .top-ten-number{bottom:9px;font-size:132px;-webkit-text-stroke:1.7px rgba(225,231,245,.34);}
 }
 @media(max-width:380px){#trendingGrid .top-ten-item{flex-basis:143px;width:143px;padding-left:21px;}#trendingGrid .top-ten-number{font-size:124px;}}
+
+
+/* Wrestling and boxing hub */
+.sports-hub{order:2;width:var(--content);max-width:1380px;margin:0 auto;padding:34px 0 22px}
+.sports-hub-heading{margin-bottom:20px}
+.sports-hub-heading h2{margin:0;font-size:clamp(26px,3vw,34px);letter-spacing:-1px}
+.sports-hub-heading p:not(.eyebrow){margin:8px 0 0;color:var(--muted);font-size:13px}
+.sports-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sports-feature{position:relative;display:flex;align-items:center;gap:20px;min-height:230px;padding:25px;overflow:hidden;background:linear-gradient(120deg,#191b23,#111319);border:1px solid #303541;border-radius:18px}
+.sports-feature:after{content:"";position:absolute;width:210px;height:210px;right:-65px;top:-75px;border-radius:50%;background:radial-gradient(circle,#ffffff12,transparent 70%);pointer-events:none}
+.sports-feature-art{flex:0 0 100px;width:100px;height:130px;display:grid;place-items:center;border-radius:14px;background:#242832;font-size:54px}
+.wrestling-feature .sports-feature-art{background:linear-gradient(145deg,#29232a,#171921)}
+.boxing-feature .sports-feature-art{background:linear-gradient(145deg,#302321,#171921)}
+.sports-feature-copy{position:relative;z-index:1;min-width:0}
+.sports-kicker{font-size:10px;font-weight:850;letter-spacing:2px;color:#c7cfdf}
+.sports-feature h3{margin:8px 0;font-size:23px;letter-spacing:-.5px}
+.sports-feature p{margin:0 0 15px;color:#a7adba;font-size:12px;line-height:1.6}
+.sports-links{display:flex;flex-wrap:wrap;gap:8px}
+.sports-links a{display:inline-flex;align-items:center;padding:9px 11px;border:1px solid #454b59;border-radius:20px;color:#f0f2f7;font-size:11px;font-weight:700;text-decoration:none}
+.sports-links a:hover{background:#292e3a;border-color:#8993a7}
+.sports-disclaimer{margin:14px 2px 0;color:var(--muted);font-size:10px;line-height:1.6}
+@media(max-width:720px){
+ .sports-hub{width:calc(100% - 26px);padding:27px 0 15px}
+ .sports-feature-grid{grid-template-columns:1fr;gap:12px}
+ .sports-feature{min-height:190px;padding:17px;gap:14px;border-radius:15px}
+ .sports-feature-art{flex-basis:76px;width:76px;height:105px;font-size:42px}
+ .sports-feature h3{font-size:20px}
+ .sports-feature p{font-size:11px}
+ .sports-links a{padding:8px 9px;font-size:10px}
+}
+@media(max-width:390px){.sports-feature{align-items:flex-start}.sports-feature-art{flex-basis:60px;width:60px;height:82px;font-size:34px}.sports-links{gap:6px}}
