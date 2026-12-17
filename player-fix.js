@@ -85,4 +85,49 @@
   }
 
   document.addEventListener("click", handlePlaybackClick, true);
+  
+  // Keep native HTML5 video controls playback-only where MovieZone embeds
+  // a video directly. This hides the browser's built-in download control;
+  // it does not interfere with provider-hosted players or streaming.
+  function applyPlaybackOnlyControls(root) {
+    if (!root || !root.querySelectorAll) return;
+    const videos = [];
+    if (root.matches && root.matches("video")) videos.push(root);
+    videos.push(...root.querySelectorAll("video"));
+    videos.forEach(video => {
+      video.setAttribute("controlsList", "nodownload");
+      if (video.controlsList && video.controlsList.add) {
+        video.controlsList.add("nodownload");
+      }
+      video.removeAttribute("download");
+    });
+
+    const mediaLinks = [];
+    if (root.matches && root.matches('a[download]')) mediaLinks.push(root);
+    mediaLinks.push(...root.querySelectorAll('a[download]'));
+    mediaLinks.forEach(link => {
+      if (/\\.(mp4|webm|ogg|m4v)(?:$|[?#])/i.test(link.href || "")) {
+        link.removeAttribute("download");
+      }
+    });
+  }
+
+  applyPlaybackOnlyControls(document);
+  const playbackObserver = new MutationObserver(records => {
+    records.forEach(record => {
+      record.addedNodes.forEach(node => {
+        if (node.nodeType === Node.ELEMENT_NODE) applyPlaybackOnlyControls(node);
+      });
+      if (record.type === "attributes" && record.target instanceof HTMLVideoElement) {
+        applyPlaybackOnlyControls(record.target);
+      }
+    });
+  });
+  playbackObserver.observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["controls", "controlslist", "download"]
+  });
+
 })();
