@@ -20,6 +20,11 @@ function safeId(value) {
   return /^\d{1,12}$/.test(value || "");
 }
 
+function safeRegion(value, fallback = "US") {
+  const region = String(value || "").toUpperCase();
+  return ["US", "GB", "NG"].includes(region) ? region : fallback;
+}
+
 function getTmdbToken(env) {
   // Accept the existing Cloudflare secret name; retain backward compatibility.
   return env.TMDB_API_READ_ACCESS_TOKEN || env.TMDB_API_KEY;
@@ -104,13 +109,13 @@ async function handleApi(request, env) {
     }
     if (parts[0] === "providers" && parts.length === 1) {
       const type = url.searchParams.get("type") === "tv" ? "tv" : "movie";
-      const region = "US";
+      const region = safeRegion(url.searchParams.get("region"), "US");
       const data = await tmdb("/watch/providers/" + type + "?watch_region=" + region, env);
       return json({ results: data.results || [], region });
     }
     if (parts[0] === "discover" && parts.length === 1) {
       const type = url.searchParams.get("type") === "tv" ? "tv" : "movie";
-      const region = "US";
+      const region = safeRegion(url.searchParams.get("region"), "US");
       const sort = url.searchParams.get("sort") || "popularity.desc";
       const allowedSorts = ["popularity.desc","vote_average.desc","primary_release_date.desc","revenue.desc"];
       if (!allowedSorts.includes(sort)) return json({ error: "Invalid discovery filter" }, 400);
@@ -151,7 +156,7 @@ async function handleApi(request, env) {
       return json(await tmdb("/tv/" + id + "/season/" + parts[3], env));
     }
     if (parts[2] === "watch-providers" && parts.length === 3) {
-      const region = "NG";
+      const region = safeRegion(url.searchParams.get("region"), "NG");
       const data = await tmdb("/" + kind + "/" + id + "/watch/providers", env);
       return json({
         results: data.results?.[region] || null,
