@@ -1,6 +1,6 @@
 const API = "/api";
 const STORAGE = {watchlist:"moviezone-watchlist-v1",history:"moviezone-history-v1"};
-const state = {filter:"all",query:"",watchlist:readStore(STORAGE.watchlist),history:readStore(STORAGE.history),catalogue:{trending:[],movies:[],shows:[],latest:[],fans:[],topRated:[],comedy:[],anime:[]},personalRecommendations:[],featured:null,remoteResults:[],detailItems:[],currentDetailId:null,currentDetailKind:"movie",searchTimer:null,browseType:"movie",browseSort:"popularity.desc",browseRegion:"US",browseGenre:"",browseProvider:"",discoveryResults:[],moviePage:1,tvPage:1,movieLoading:false,tvLoading:false};
+const state = {filter:"all",query:"",watchlist:readStore(STORAGE.watchlist),history:readStore(STORAGE.history),catalogue:{trending:[],movies:[],shows:[],latest:[],fans:[],topRated:[],comedy:[],anime:[],aotMovies:[]},personalRecommendations:[],featured:null,remoteResults:[],detailItems:[],currentDetailId:null,currentDetailKind:"movie",searchTimer:null,browseType:"movie",browseSort:"popularity.desc",browseRegion:"US",browseGenre:"",browseProvider:"",discoveryResults:[],moviePage:1,tvPage:1,movieLoading:false,tvLoading:false};
 const $ = (selector) => document.querySelector(selector);
 function readStore(key){try{return JSON.parse(localStorage.getItem(key)||"[]");}catch{return [];}}
 function saveStore(){localStorage.setItem(STORAGE.watchlist,JSON.stringify(state.watchlist));localStorage.setItem(STORAGE.history,JSON.stringify(state.history));}
@@ -48,7 +48,7 @@ async function loadAnimeTitles(){
 async function loadAotMovies(){
  try{
   const data=await request("/search?q=Attack%20on%20Titan");
-  const results=(data.results||[]).filter(x=>x.media_type==="movie"&&/attack\\s*on\\s*titan/i.test(titleName(x)));
+  const results=(data.results||[]).filter(x=>x.media_type==="movie"&&/attack\s*on\s*titan/i.test(titleName(x)));
   state.catalogue.aotMovies=results.map(x=>normalise(x,"movie"));
   renderRail("#aotMoviesGrid",state.catalogue.aotMovies);
  }catch(error){
