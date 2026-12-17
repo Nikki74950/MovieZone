@@ -24,7 +24,8 @@
 
       mount.replaceChildren();
       const heading = document.createElement("p");
-      heading.textContent = unique.length ? "Official services listed for your region:" : "No official streaming services are currently listed for Nigeria.";
+      heading.textContent = unique.length ? "Official services listed for your region:" : "This title is not available to stream in Nigeria yet. It may still be in cinemas or awaiting a streaming release.";
+
       mount.appendChild(heading);
 
       if (unique.length) {
@@ -46,11 +47,6 @@
         link.className = "button button-lime";
         link.textContent = "View official watch options ↗";
         mount.appendChild(link);
-      } else if (!unique.length) {
-        const note = document.createElement("p");
-        note.className = "muted";
-        note.textContent = "Try checking the title again later.";
-        mount.appendChild(note);
       }
     } catch (error) {
       mount.replaceChildren();
@@ -86,48 +82,4 @@
 
   document.addEventListener("click", handlePlaybackClick, true);
   
-  // Keep native HTML5 video controls playback-only where MovieZone embeds
-  // a video directly. This hides the browser's built-in download control;
-  // it does not interfere with provider-hosted players or streaming.
-  function applyPlaybackOnlyControls(root) {
-    if (!root || !root.querySelectorAll) return;
-    const videos = [];
-    if (root.matches && root.matches("video")) videos.push(root);
-    videos.push(...root.querySelectorAll("video"));
-    videos.forEach(video => {
-      video.setAttribute("controlsList", "nodownload");
-      if (video.controlsList && video.controlsList.add) {
-        video.controlsList.add("nodownload");
-      }
-      video.removeAttribute("download");
-    });
-
-    const mediaLinks = [];
-    if (root.matches && root.matches('a[download]')) mediaLinks.push(root);
-    mediaLinks.push(...root.querySelectorAll('a[download]'));
-    mediaLinks.forEach(link => {
-      if (/\\.(mp4|webm|ogg|m4v)(?:$|[?#])/i.test(link.href || "")) {
-        link.removeAttribute("download");
-      }
-    });
-  }
-
-  applyPlaybackOnlyControls(document);
-  const playbackObserver = new MutationObserver(records => {
-    records.forEach(record => {
-      record.addedNodes.forEach(node => {
-        if (node.nodeType === Node.ELEMENT_NODE) applyPlaybackOnlyControls(node);
-      });
-      if (record.type === "attributes" && record.target instanceof HTMLVideoElement) {
-        applyPlaybackOnlyControls(record.target);
-      }
-    });
-  });
-  playbackObserver.observe(document.documentElement, {
-    childList: true,
-    subtree: true,
-    attributes: true,
-    attributeFilter: ["controls", "controlslist", "download"]
-  });
-
 })();
