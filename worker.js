@@ -118,7 +118,7 @@ async function handleApi(request, env) {
       const genre = url.searchParams.get("genre"), provider = url.searchParams.get("provider"), language = url.searchParams.get("language"), year = url.searchParams.get("year");
       if (genre && /^\d{1,8}$/.test(genre)) params.set("with_genres", genre);
       if (language && /^[a-z]{2}$/.test(language)) params.set("with_original_language", language);
-      if (type === "movie" && year && /^20\\d{2}$/.test(year)) params.set("primary_release_year", year);
+      if (type === "movie" && year && /^20\d{2}$/.test(year)) params.set("primary_release_year", year);
       if (provider && /^\d{1,8}$/.test(provider)) { params.set("with_watch_providers", provider); params.set("watch_region", region); }
       if (type === "movie") params.set("include_adult", "false");
       return json(await tmdb("/discover/" + type + "?" + params.toString(), env));
