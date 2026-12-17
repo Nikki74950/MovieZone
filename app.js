@@ -14,7 +14,7 @@ function card(item){const title=titleName(item);const saved=state.watchlist.some
 function renderGrid(selector,items){const el=$(selector);if(!el)return;const filtered=items.filter(item=>{const kind=item.media_type==="tv"?"tv":"movie";return (state.filter==="all"||state.filter===kind)&&titleName(item).toLowerCase().includes(state.query);});el.innerHTML=filtered.length?filtered.map(card).join(""):'<p class="muted">No titles match this search.</p>';}
 function renderRail(selector,items,ranked=false){const el=$(selector);if(!el)return;const filtered=(items||[]).filter(item=>(state.filter==="all"||(item.media_type==="tv"?"tv":"movie")===state.filter)&&titleName(item).toLowerCase().includes(state.query)).slice(0,ranked?10:30);el.innerHTML=filtered.length?filtered.map((item,index)=>ranked?'<div class="top-ten-item"><span class="top-ten-number" aria-hidden="true">'+(index+1)+'</span>'+card(item)+'</div>':card(item)).join(""):'<p class="muted">No titles to show yet.</p>';}
 function allCatalogueItems(){return [...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows,...state.catalogue.latest,...state.catalogue.fans,...state.catalogue.topRated,...state.personalRecommendations,...state.watchlist,...state.remoteResults,...state.detailItems,...state.discoveryResults];}
-function renderAll(){renderGrid("#searchResultsGrid",state.remoteResults);renderRail("#trendingGrid",state.catalogue.trending.slice(0,10),true);renderRail("#latestGrid",state.catalogue.latest);renderRail("#fansGrid",state.catalogue.fans);renderRail("#personalGrid",state.personalRecommendations);renderRail("#comedyGrid",state.catalogue.comedy||[]);renderRail("#animeGrid",state.catalogue.anime||[]);renderRail("#moviesGrid",state.catalogue.movies);renderRail("#showsGrid",state.catalogue.shows);renderSaved();renderFeatured();}
+function renderAll(){renderGrid("#searchResultsGrid",state.remoteResults);renderRail("#trendingGrid",state.catalogue.trending.slice(0,10),true);renderRail("#latestGrid",state.catalogue.latest);renderRail("#fansGrid",state.catalogue.fans);renderRail("#personalGrid",state.personalRecommendations);renderRail("#comedyGrid",state.catalogue.comedy||[]);renderRail("#animeGrid",state.catalogue.anime||[]);renderRail("#aotMoviesGrid",state.catalogue.aotMovies||[]);renderRail("#moviesGrid",state.catalogue.movies);renderRail("#showsGrid",state.catalogue.shows);renderSaved();renderFeatured();}
 function renderFeatured(){
  const items=[...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows].filter((item,index,all)=>item.backdrop_path&&all.findIndex(x=>keyOf(x)===keyOf(item))===index).slice(0,5);
  if(!items.length)return;
@@ -42,6 +42,18 @@ async function loadAnimeTitles(){
  }catch(error){
   const grid=$("#animeGrid");
   if(grid)grid.innerHTML='<p class="muted">Anime titles are temporarily unavailable.</p>';
+ }
+}
+
+async function loadAotMovies(){
+ try{
+  const data=await request("/search?q=Attack%20on%20Titan");
+  const results=(data.results||[]).filter(x=>x.media_type==="movie"&&/attack\\s*on\\s*titan/i.test(titleName(x)));
+  state.catalogue.aotMovies=results.map(x=>normalise(x,"movie"));
+  renderRail("#aotMoviesGrid",state.catalogue.aotMovies);
+ }catch(error){
+  const grid=$("#aotMoviesGrid");
+  if(grid)grid.innerHTML='<p class="muted">Attack on Titan movies are temporarily unavailable.</p>';
  }
 }
 
@@ -176,7 +188,7 @@ $("#searchInput").addEventListener("input",event=>{state.query=event.target.valu
 document.querySelectorAll("[data-filter]").forEach(button=>button.addEventListener("click",()=>{document.querySelector(".filter.active")?.classList.remove("active");button.classList.add("active");state.filter=button.dataset.filter;renderAll();}));
 $("#closeDialog").addEventListener("click",()=>$("#detailDialog").close());
 $("#detailDialog").addEventListener("click",event=>{if(event.target===$("#detailDialog"))$("#detailDialog").close();});
-renderSaved();loadCatalogue();loadComedyTitles();loadAnimeTitles();setupDiscovery();
+renderSaved();loadCatalogue();loadComedyTitles();loadAnimeTitles();loadAotMovies();setupDiscovery();
 let featuredTimer=null;function startFeaturedRotation(){if(featuredTimer||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;featuredTimer=setInterval(()=>{if(document.hidden||$("#detailDialog").open||!document.hasFocus())return;const items=[...state.catalogue.trending,...state.catalogue.movies,...state.catalogue.shows].filter((item,index,all)=>item.backdrop_path&&all.findIndex(x=>keyOf(x)===keyOf(item))===index).slice(0,5);if(items.length<2)return;const index=items.findIndex(x=>keyOf(x)===keyOf(state.featured));state.featured=items[(index+1)%items.length];renderFeatured();},5000);}startFeaturedRotation();
 
 // Keep the bottom navigation and desktop header in sync with the visible section.
