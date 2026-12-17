@@ -35,7 +35,7 @@
   <header class="site-header">
     <a class="brand" href="#home" aria-label="MovieZone home">Movie<span>Zone</span><i></i></a>
     <nav aria-label="Main navigation">
-      <a class="active" href="#home">Home</a><a href="#movies">Movies</a><a href="#shows">Series</a><a href="#genreList">Genres</a><a href="#watchlist">My List</a><a href="#wrestling">Wrestling</a><a href="#boxing">Boxing</a>
+      <a class="active" href="#home">Home</a><a href="#movies">Movies</a><a href="#shows">Series</a><a href="#genreList">Genres</a><a href="#watchlist">My List</a><a href="#wrestling">Wrestling</a><a href="#boxing">Boxing</a><a href="#anime">Anime</a>
     </nav>
     <div class="header-tools">
       <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search titles" aria-label="Search movies and shows"></label>
@@ -102,6 +102,7 @@
       <div class="content-row rail-section" id="shows"><div class="row-heading"><h3>Popular series</h3><span>WORTH THE BINGE</span></div><div class="movie-rail" id="showsGrid"><p class="muted">Loading TV shows…</p></div><button class="load-more-button" id="loadMoreSeries" data-load-more="tv" type="button">Load more series</button></div>
       <p class="catalogue-note">Movie and TV metadata is provided through TMDB when an API key is configured. MovieZone is not endorsed or certified by TMDB.</p>
     </section>
+    <section class="browse-section anime-section" id="anime"><div class="section-heading"><div><p class="eyebrow">JAPANESE ANIMATION</p><h2>Anime Zone</h2><p>Explore popular anime series from Japan.</p></div><span class="status-pill">ANIME COLLECTION</span></div><div class="content-row rail-section"><div class="movie-rail" id="animeGrid"><p class="muted">Loading anime…</p></div></div></section>
     <section class="watchlist-section" id="watchlist"><div><p class="eyebrow">KEEP IT CLOSE</p><h2>My List</h2><p>Your saved titles stay in this browser on this device.</p></div><div class="saved-grid" id="watchlistItems">Your watchlist is empty. Add a title using the + button.</div></section>
     <section class="watchlist-section history-section" id="history"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recently viewed</h2><p>Titles you have opened recently appear here on this device.</p></div><div class="saved-grid" id="historyItems">No recently viewed titles yet.</div></section>
     <section class="notice-section"><strong>About availability and playback</strong><p>MovieZone is a discovery guide. Availability information is shown only when the metadata provider supplies it. Playback is provided through the configured embedded player where available.</p></section>
@@ -117,6 +118,7 @@
     <a href="#history" aria-label="History"><span aria-hidden="true">◷</span><b>History</b></a>
     <a href="#wrestling" aria-label="Wrestling"><span aria-hidden="true">🤼</span><b>Wrestling</b></a>
     <a href="#boxing" aria-label="Boxing"><span aria-hidden="true">🥊</span><b>Boxing</b></a>
+    <a href="#anime" aria-label="Anime"><span aria-hidden="true">🎌</span><b>Anime</b></a>
   </nav>
   <script>
     (() => {
