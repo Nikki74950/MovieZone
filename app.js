@@ -1,15 +1,9 @@
 const API = "/api";
 const STORAGE = {watchlist:"moviezone-watchlist-v1",history:"moviezone-history-v1"};
-const state = {filter:"all",query:"",watchlist:readStore(STORAGE.watchlist),history:readStore(STORAGE.history),catalogue:{trending:[],movies:[],shows:[],latest:[],fans:[],topRated:[],comedy:[],anime:[],aotMovies:[],year2026:[]},personalRecommendations:[],featured:null,remoteResults:[],detailItems:[],currentDetailId:null,currentDetailKind:"movie",searchTimer:null,browseType:"movie",browseSort:"popularity.desc",browseRegion:"NG",browseGenre:"",browseProvider:"",discoveryResults:[],moviePage:1,tvPage:1,movieLoading:false,tvLoading:false};
+const state = {filter:"all",query:"",watchlist:readStore(STORAGE.watchlist),history:readStore(STORAGE.history),catalogue:{trending:[],movies:[],shows:[],latest:[],fans:[],topRated:[],comedy:[],anime:[],aotMovies:[],year2026:[]},personalRecommendations:[],featured:null,remoteResults:[],detailItems:[],currentDetailId:null,currentDetailKind:"movie",searchTimer:null,browseType:"movie",browseSort:"popularity.desc",browseRegion:"US",browseGenre:"",browseProvider:"",discoveryResults:[],moviePage:1,tvPage:1,movieLoading:false,tvLoading:false};
 const $ = (selector) => document.querySelector(selector);
 
-const COUNTRY_CODES = "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" ");
-function setupCountrySelector(){
- const select=$("#browseRegion");if(!select)return;
- const names=new Intl.DisplayNames([navigator.language||"en"],{type:"region"});
- select.innerHTML=COUNTRY_CODES.map(code=>'<option value="'+code+'">'+escapeHtml(names.of(code)||code)+'</option>').join("");
- select.value=state.browseRegion||"US";
-}
+
 function readStore(key){try{return JSON.parse(localStorage.getItem(key)||"[]");}catch{return [];}}
 function saveStore(){localStorage.setItem(STORAGE.watchlist,JSON.stringify(state.watchlist));localStorage.setItem(STORAGE.history,JSON.stringify(state.history));}
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,(char)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
@@ -149,8 +143,6 @@ async function runDiscovery(){
 }
 function setupDiscovery(){
  $("#browseType")?.addEventListener("change",async e=>{state.browseType=e.target.value;state.browseGenre="";state.browseProvider="";await loadDiscoveryOptions();runDiscovery();});
- $("#browseRegion")?.addEventListener("change",async e=>{state.browseRegion=e.target.value;state.browseGenre="";state.browseProvider="";await loadDiscoveryOptions();runDiscovery();});
- setupCountrySelector();
  $("#browseSort")?.addEventListener("change",e=>{state.browseSort=e.target.value;if(state.browseGenre||state.browseProvider)runDiscovery();});
  $("#genreList")?.addEventListener("click",e=>{const sectionButton=e.target.closest("[data-section]");if(sectionButton){document.getElementById(sectionButton.dataset.section)?.scrollIntoView({behavior:"smooth",block:"start"});return;}const button=e.target.closest("[data-genre]");if(!button)return;state.browseGenre=state.browseGenre===button.dataset.genre?"":button.dataset.genre;renderDiscoveryOptions();runDiscovery();});
  $("#providerList")?.addEventListener("click",e=>{const button=e.target.closest("[data-provider]");if(!button)return;state.browseProvider=state.browseProvider===button.dataset.provider?"":button.dataset.provider;renderDiscoveryOptions();runDiscovery();});
@@ -256,13 +248,13 @@ async function openOfficialPlayback(kind,id,button){
   const tab=window.open("about:blank","_blank");
   if(button){button.disabled=true;button.textContent="Opening…";}
   try{
-    const region=state.browseRegion||"NG";
+    const region="US";
     const data=await request("/"+kind+"/"+encodeURIComponent(id)+"/watch-providers?region="+encodeURIComponent(region));
     const link=typeof data.link==="string"&&data.link.startsWith("https://")?data.link:null;
     if(link&&tab){tab.location.href=link;}
     else{
       if(tab)tab.close();
-      alert("No official watch link is currently available for this title in "+(region==="NG"?"Nigeria":region)+".");
+      alert("No official watch link is currently available for this title in "+"the United States"+".");
     }
   }catch(error){
     if(tab)tab.close();
