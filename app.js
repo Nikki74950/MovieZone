@@ -253,7 +253,7 @@ async function openOfficialPlayback(kind,id,button){
     if(tab)tab.close();
     alert("Official watch options are temporarily unavailable. Please try again.");
   }finally{
-    if(button){button.disabled=false;button.textContent="▶ Watch now";}
+    if(button){button.disabled=false;button.textContent="↗ Find where to watch";}
   }
 }
 document.addEventListener("click",event=>{
