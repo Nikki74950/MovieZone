@@ -501,3 +501,15 @@ main::before{
 .episode-genres{margin:22px 0 18px;color:#b9bdc8;font-size:clamp(13px,1.7vw,17px);line-height:1.6}
 .episode-watch-section .player-mount{margin-top:12px}
 @media(max-width:600px){.episode-action-row{gap:10px;margin-bottom:18px}.episode-watch-button,.episode-list-button{min-height:66px;padding:12px 9px;border-radius:14px;font-size:clamp(14px,4vw,18px);gap:8px}.episode-select-row{gap:10px}.episode-select-row select{min-height:62px;padding:10px 35px 10px 13px;border-radius:19px;font-size:14px;background-position:right 10px center}.episode-genres{margin:18px 0 15px;font-size:13px}}
+
+
+/* Landscape playback control */
+.player-toolbar{display:flex;justify-content:flex-end;align-items:center;margin:0 0 10px}
+.landscape-button{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 17px;border:1px solid #3d4553;border-radius:10px;background:#202633;color:#f4f6fb;font:700 14px/1 inherit;cursor:pointer}
+.landscape-button:hover{background:#2b3443;border-color:#68758a}
+.landscape-button:focus-visible{outline:3px solid #b8d6a0;outline-offset:3px}
+.player-mount:fullscreen{width:100vw;height:100vh;margin:0;padding:0;background:#000;display:grid;place-items:center}
+.player-mount:fullscreen iframe{width:100%;height:100%;max-width:100vw;max-height:100vh;border:0;aspect-ratio:auto}
+.player-mount:-webkit-full-screen{width:100vw;height:100vh;margin:0;padding:0;background:#000;display:grid;place-items:center}
+.player-mount:-webkit-full-screen iframe{width:100%;height:100%;max-width:100vw;max-height:100vh;border:0}
+@media(max-width:600px){.landscape-button{min-height:46px;padding:0 15px;font-size:13px}}
