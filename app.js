@@ -191,7 +191,7 @@ async function openDetails(key){
    '<div class="detail-body"><p class="detail-overview">'+escapeHtml(data.overview||"No synopsis is available.")+'</p>'+
    (trailer?'<section class="detail-section"><div class="detail-section-heading"><h3>Trailer</h3><span>TRAILER · '+(trailer.official?"OFFICIAL":"VIDEO")+'</span></div><button class="trailer-card" type="button" data-trailer="'+escapeHtml(trailer.key)+'"><span class="trailer-play">▶</span><b>Watch trailer</b></button></section>':"")+
    (cast.length?'<section class="detail-section"><div class="detail-section-heading"><h3>Cast</h3><span>TAP A PERSON TO EXPLORE</span></div><div class="cast-strip">'+cast.map(person=>'<article class="cast-person"><img loading="lazy" src="'+(person.profile_path?"https://image.tmdb.org/t/p/w185"+person.profile_path:"")+'" alt="'+escapeHtml(person.name)+'" onerror="this.style.visibility=\'hidden\'"><b>'+escapeHtml(person.name)+'</b><small>'+escapeHtml(person.character||"")+'</small></article>').join("")+'</div></section>':"")+
-   '<section class="detail-section watch-player-section"><div class="detail-section-heading"><h3>Watch</h3><span>'+ (unreleased?"COMING SOON":"MOVIEZONE PLAYER")+'</span></div><div class="player-shell"><div class="player-topbar"><span class="now-playing-dot"></span><b>OFFICIAL STREAMING OPTIONS</b><span class="player-title">'+escapeHtml(title)+'</span><button class="landscape-button" type="button" data-landscape>▣ <span>Landscape</span></button></div><div id="playerMount" class="player-mount">'+(unreleased?'<div class="release-message"><b>'+escapeHtml(title)+'</b><span>is not out until '+escapeHtml(releaseLabel)+'</span></div>' :kind==="movie"?'<div class="player-placeholder"><p>Ready when you are</p><button class="button button-lime" type="button" data-start-play>▶ Play now</button></div>':'<div class="player-placeholder"><p>Select an episode below to start watching.</p></div>')+'</div><p class="player-caption">MovieZone links to official streaming availability. Playback and any subscription are handled by the provider.</p></div></section>'+
+   '<section class="detail-section watch-player-section"><div class="detail-section-heading"><h3>Watch</h3><span>'+ (unreleased?"COMING SOON":"MOVIEZONE PLAYER")+'</span></div><div class="player-shell"><div class="player-topbar"><span class="now-playing-dot"></span><b>OFFICIAL STREAMING OPTIONS</b><span class="player-title">'+escapeHtml(title)+'</span><button class="landscape-button" type="button" data-landscape>▣ <span>Landscape</span></button></div><div id="playerMount" class="player-mount">'+(unreleased?'<div class="release-message"><b>'+escapeHtml(title)+'</b><span>is not out until '+escapeHtml(releaseLabel)+'</span></div>' :kind==="movie"?'<div class="player-placeholder"><p>Ready when you are</p><button class="button button-lime" type="button" data-start-play data-play-movie="'+escapeHtml(item.id)+'" >▶ Find where to watch</button></div>':'<div class="player-placeholder"><p>Select an episode below to start watching.</p></div>')+'</div><p class="player-caption">MovieZone links to official streaming availability. Playback and any subscription are handled by the provider.</p></div></section>'+
    '<div class="detail-actions"><button class="button button-outline" id="detailSave">'+(state.watchlist.some(x=>keyOf(x)===key)?"✓ In My List":"＋ Add to My List")+'</button></div></div>';
   $("#detailSave").addEventListener("click",()=>toggleSaved(item));
   const rec=await request("/"+kind+"/"+encodeURIComponent(item.id)+"/recommendations").catch(()=>({results:[]}));
@@ -200,7 +200,7 @@ async function openDetails(key){
   if(kind==="tv"&&data.seasons&&data.seasons.length){
    const seasons=data.seasons.filter(s=>s.season_number>=0);
    const options=seasons.map(s=>'<option value="'+s.season_number+'">'+escapeHtml(s.name)+'</option>').join("");
-   content.querySelector(".watch-player-section").insertAdjacentHTML("beforebegin",'<section class="season-panel"><h3>Seasons and episodes</h3><div class="episode-controls"><label for="seasonSelect">Season<select id="seasonSelect">'+options+'</select></label><label for="episodeSelect">Episode<select id="episodeSelect" disabled><option>Loading episodes…</option></select></label><button class="button button-lime" id="playSelectedEpisode" type="button" disabled>▶ Play episode</button></div><p id="episodeSummary" class="episode-summary">Choose an episode to see its details.</p></section>');
+   content.querySelector(".watch-player-section").insertAdjacentHTML("beforebegin",'<section class="season-panel"><h3>Seasons and episodes</h3><div class="episode-controls"><label for="seasonSelect">Season<select id="seasonSelect">'+options+'</select></label><label for="episodeSelect">Episode<select id="episodeSelect" disabled><option>Loading episodes…</option></select></label><button class="button button-lime" id="playSelectedEpisode" type="button" disabled>▶ Find where to watch</button></div><p id="episodeSummary" class="episode-summary">Choose an episode to see its details.</p></section>');
    const seasonSelect=$("#seasonSelect");
    const episodeSelect=$("#episodeSelect");const playSelected=$("#playSelectedEpisode");const episodeSummary=$("#episodeSummary");const loadSeason=async()=>{episodeSelect.disabled=true;playSelected.disabled=true;episodeSelect.innerHTML="<option>Loading episodes…</option>";try{const season=await request("/tv/"+encodeURIComponent(item.id)+"/season/"+seasonSelect.value);const episodes=season.episodes||[];episodeSelect.innerHTML=episodes.map(ep=>'<option value="'+Number(ep.episode_number)+'" data-overview="'+escapeHtml(ep.overview||"No episode description available.").replace(/"/g,"&quot;")+'">'+("Episode "+Number(ep.episode_number)+" · "+escapeHtml(ep.name||"Untitled episode"))+'</option>').join("")||'<option value="">No episodes available</option>';episodeSelect.disabled=!episodes.length;playSelected.disabled=!episodes.length;const syncEpisode=()=>{const ep=episodes.find(x=>Number(x.episode_number)===Number(episodeSelect.value));if(!ep)return;playSelected.dataset.playEpisode=String(item.id);playSelected.dataset.season=String(season.season_number);playSelected.dataset.episode=String(ep.episode_number);episodeSummary.textContent=ep.overview||"No episode description available.";};episodeSelect.onchange=syncEpisode;if(episodes.length)syncEpisode();else episodeSummary.textContent="No episode information found.";}catch(error){episodeSelect.innerHTML='<option value="">Episodes unavailable</option>';episodeSummary.textContent="Could not load episodes. Please try again.";}};
    seasonSelect.addEventListener("change",loadSeason);await loadSeason();
@@ -242,3 +242,53 @@ let featuredTimer=null;function startFeaturedRotation(){if(featuredTimer||window
    sections.forEach(section=>observer.observe(section));
  }
 })();
+
+
+// Resolve playback actions to authorised streaming providers for the selected region.
+async function showOfficialProviders(kind,id,mount){
+ if(!mount)return;
+ mount.innerHTML='<p class="muted">Checking official streaming options…</p>';
+ try{
+  const region=state.browseRegion||"US";
+  const data=await request("/"+kind+"/"+encodeURIComponent(id)+"/watch-providers?region="+encodeURIComponent(region));
+  const results=data.results||{};
+  const groups=["flatrate","free","ads","rent","buy"];
+  const providers=groups.flatMap(group=>(results[group]||[]).map(provider=>({...provider,availability:group})));
+  const unique=[...new Map(providers.map(provider=>[provider.provider_id,provider])).values()];
+  const link=typeof data.link==="string"&&/^https:\/\//i.test(data.link)?data.link:null;
+  mount.replaceChildren();
+  const heading=document.createElement("p");
+  heading.className="muted";
+  heading.textContent=unique.length?"Available through these listed services:": "No streaming services are currently listed for this region.";
+  mount.append(heading);
+  if(link){
+   const anchor=document.createElement("a");
+   anchor.className="button button-lime";
+   anchor.href=link;anchor.target="_blank";anchor.rel="noopener noreferrer";
+   anchor.textContent="Open official availability";
+   mount.append(anchor);
+  }
+  if(unique.length){
+   const list=document.createElement("div");list.className="official-provider-list";
+   unique.forEach(provider=>{
+    const item=document.createElement("span");item.className="provider-chip";
+    item.textContent=provider.provider_name+" · "+provider.availability;
+    list.append(item);
+   });
+   mount.append(list);
+  }
+ }catch(error){
+  mount.innerHTML='<p class="muted">Official availability could not be checked right now. Please try again later.</p>';
+ }
+}
+document.addEventListener("click",event=>{
+ const movieButton=event.target.closest("[data-play-movie]");
+ if(movieButton){
+  showOfficialProviders("movie",movieButton.dataset.playMovie,$("#playerMount"));
+  return;
+ }
+ const episodeButton=event.target.closest("#playSelectedEpisode");
+ if(episodeButton&&!episodeButton.disabled){
+  showOfficialProviders("tv",episodeButton.dataset.playEpisode,$("#playerMount"));
+ }
+});
