@@ -36,7 +36,7 @@ The `.assetsignore` file keeps Worker source, Wrangler configuration, documentat
 
 ## Playback, advertising and privacy
 
-Playback is intentionally not activated. No stream scraping, DRM/paywall bypass or unauthorized hosting is included. Add only provider integrations that are documented and permitted.
+MovieZone is a discovery guide and does not host or directly stream full movies or TV episodes. The title details page can open the metadata provider’s official regional watch-options link when one is listed. A direct embedded player requires a separate licensed provider agreement, supported playback API/SDK, and credentials supplied by the site owner. No stream scraping, DRM/paywall bypass or unauthorized hosting is included.
 
 Ad placements are not hard-coded; add only owner-supplied, approved ad snippets after reviewing the ad network's policies.
 
