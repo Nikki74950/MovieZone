@@ -482,3 +482,5 @@ main::before{
 .mz-availability-panel .button{margin-top:2px}
 .mz-availability-disclaimer{max-width:700px;color:#858d84;font-size:11px;line-height:1.55}
 @media(max-width:720px){.mz-availability-panel{padding:18px 14px;gap:12px}.mz-region-control{align-items:flex-start;flex-direction:column;gap:7px}.mz-region-select{width:100%}.mz-provider-results{gap:7px}.mz-provider-results li{font-size:12px}}
+
+.detail-player-actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 14px}.detail-player-actions .button{min-height:48px}.watch-player-section{margin-top:24px}.watch-player-section .player-shell{margin-top:10px}.watch-player-section .player-mount{background-color:#050505;background-repeat:no-repeat}
