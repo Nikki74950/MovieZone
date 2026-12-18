@@ -32,7 +32,7 @@
     @keyframes mz-loading{0%{transform:translateX(-110%)}100%{transform:translateX(380%)}}
     @media(prefers-reduced-motion:reduce){#mz-splash,.mz-splash-logo,.mz-loader span{animation:none!important;transition:none!important}}
   </style>
-  <script src="app.js?v=moviezone-player-layout-3" defer></script>
+  <script src="app.js?v=moviezone-watch-links-4" defer></script>
   <script src="tv-mode.js" defer></script>
 </head>
 <body>
@@ -86,7 +86,7 @@
       <div class="discovery-heading"><div><p class="eyebrow">BROWSE BY SERVICE</p><h2>Streaming on</h2></div><span id="providerRegionLabel">United States catalogue · Streaming services</span></div>
       <div class="discovery-controls">
         <label>Browse<select id="browseType"><option value="movie">Movies</option><option value="tv">Series</option></select></label>
-        <label>Region<select id="browseRegion" aria-label="Choose streaming availability region"><option value="US" selected>United States</option><option value="GB">United Kingdom</option><option value="NG">Nigeria</option></select></label>
+        <label>Region<select id="browseRegion" aria-label="Choose streaming availability region"><option value="US">United States</option><option value="GB">United Kingdom</option><option value="NG" selected>Nigeria</option></select></label>
         <label>Sort titles<select id="browseSort"><option value="popularity.desc">Most popular</option><option value="vote_average.desc">Highest rated</option><option value="primary_release_date.desc">Newest first</option><option value="revenue.desc">Top earning</option></select></label>
         <p class="discovery-hint">Choose a streaming service to explore its catalogue.</p>
       </div>
@@ -113,7 +113,7 @@
     <section class="browse-section" id="movies-2026"><div class="section-heading"><div><p class="eyebrow">NEW RELEASES · ALL GENRES</p><h2>2026 Movies</h2><p>Browse 2026 films across action, comedy, drama, animation, science fiction, romance, horror and more.</p></div><span class="status-pill">2026 COLLECTION</span></div><div class="content-row rail-section"><div class="movie-rail" id="year2026Grid"><p class="muted">Loading 2026 movies…</p></div></div><p class="catalogue-note">Release dates and availability can vary by country. Upcoming films appear in listings before release; playback is only available through authorised providers.</p></section>
     <section class="watchlist-section" id="watchlist"><div><p class="eyebrow">KEEP IT CLOSE</p><h2>My List</h2><p>Your saved titles stay in this browser on this device.</p></div><div class="saved-grid" id="watchlistItems">Your watchlist is empty. Add a title using the + button.</div></section>
     <section class="watchlist-section history-section" id="history"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recently viewed</h2><p>Titles you have opened recently appear here on this device.</p></div><div class="saved-grid" id="historyItems">No recently viewed titles yet.</div></section>
-    <section class="notice-section"><strong>About availability and playback</strong><p>MovieZone is a discovery guide. Availability information is shown only when the metadata provider supplies it. Playback is provided through the configured embedded player where available.</p></section>
+    <section class="notice-section"><strong>About availability and playback</strong><p>MovieZone is a discovery guide. Availability information is shown only when the metadata provider supplies it. MovieZone does not host or directly stream full movies or TV episodes. Use the official provider link shown for your selected country; availability varies by title and region.</p></section>
   </main>
   <dialog id="detailDialog" class="detail-dialog"><button class="dialog-close" id="closeDialog" aria-label="Close details">×</button><div id="detailContent"></div></dialog>
   <footer><a class="brand" href="#home">Movie<span>Zone</span><i></i></a><p>Discover stories. Find your next favourite.</p><small>MovieZone is an independent discovery project. TMDB metadata and third-party availability are subject to their respective terms. MovieZone does not host films or TV episodes.</small></footer>
