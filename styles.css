@@ -470,3 +470,15 @@ main::before{
 @media(prefers-reduced-motion:reduce){
   main::before{scroll-behavior:auto}
 }
+
+/* Clear, accessible official-availability panel */
+.mz-availability-panel{width:100%;min-height:100%;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px;background:linear-gradient(145deg,#171a19,#0b0d0c);color:#f4f5f1;text-align:left}
+.mz-availability-title{font-size:clamp(18px,2.5vw,24px);line-height:1.25}
+.mz-availability-panel .muted{max-width:650px;font-size:clamp(14px,1.8vw,17px);line-height:1.6;margin:0;color:#c2c8c0}
+.mz-region-control{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:#c2c8c0;font-size:13px;font-weight:650}
+.mz-region-select{min-width:170px;min-height:42px;padding:8px 34px 8px 12px;border:1px solid #555d50;border-radius:9px;background:#20251f;color:#fff;font:inherit}
+.mz-provider-results{display:flex;flex-wrap:wrap;gap:9px;list-style:none;padding:0;margin:0}
+.mz-provider-results li{padding:9px 12px;border:1px solid #3d493c;border-radius:999px;background:#202a21;color:#dcebd9;font-size:13px}
+.mz-availability-panel .button{margin-top:2px}
+.mz-availability-disclaimer{max-width:700px;color:#858d84;font-size:11px;line-height:1.55}
+@media(max-width:720px){.mz-availability-panel{padding:18px 14px;gap:12px}.mz-region-control{align-items:flex-start;flex-direction:column;gap:7px}.mz-region-select{width:100%}.mz-provider-results{gap:7px}.mz-provider-results li{font-size:12px}}
