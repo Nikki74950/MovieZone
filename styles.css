@@ -591,3 +591,110 @@ main::before{
   .player-topbar .landscape-button{min-height:46px;padding:0 10px;gap:6px;font-size:12px}
   .landscape-icon{font-size:19px}
 }
+
+
+/* MovieZone mobile home refresh — reference layout, original brand palette retained */
+@media(max-width:720px){
+  body{padding-bottom:88px}
+  .site-header{
+    height:78px!important;padding:0 16px!important;gap:12px!important;
+    display:flex;align-items:center;justify-content:space-between;
+    background:var(--bg)!important;border-bottom:1px solid var(--line)!important;
+  }
+  .site-header .brand{
+    position:relative;display:flex;align-items:center;gap:10px;
+    padding-left:53px;min-height:54px;font-size:21px;letter-spacing:1px;
+    font-weight:900;text-transform:uppercase;line-height:1;
+  }
+  .site-header .brand:before{
+    content:"MZ";position:absolute;left:0;top:50%;transform:translateY(-50%);
+    width:42px;height:42px;display:grid;place-items:center;
+    border:1px solid var(--lime);border-radius:13px;
+    background:var(--panel-2);color:var(--lime);font-size:13px;letter-spacing:0;
+    box-shadow:inset 0 1px 0 #ffffff24;
+  }
+  .site-header .brand:after{
+    content:"CINEMA CLUB";position:absolute;left:53px;bottom:3px;
+    color:var(--muted);font-size:8px;font-weight:800;letter-spacing:2px;
+  }
+  .site-header .brand i{display:none!important}
+  .header-tools{margin-left:auto!important;gap:0!important}
+  .search-box{
+    width:48px!important;height:48px!important;padding:0!important;
+    display:grid!important;place-items:center;border-radius:50%!important;
+    background:var(--panel-2)!important;border:1px solid var(--line)!important;
+  }
+  .search-box>span{font-size:27px;line-height:1;color:var(--text)}
+  .search-box input{position:absolute;width:1px!important;height:1px!important;opacity:0;pointer-events:none}
+  .language-picker{display:none!important}
+  main::before{display:none!important}
+  .hero{
+    width:100%;min-height:0!important;height:auto;max-height:none!important;
+    display:flex;align-items:flex-end;overflow:hidden;
+    background:var(--bg);border-bottom:0;
+  }
+  .hero-backdrop{inset:0;background-position:center 28%!important;background-size:cover!important}
+  .hero-shade{
+    background:linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 94%,transparent) 14%,color-mix(in srgb,var(--bg) 55%,transparent) 42%,transparent 78%)!important;
+  }
+  .hero-copy{
+    width:100%!important;max-width:none!important;margin:0!important;
+    padding:clamp(340px,100vw,520px) 18px 26px!important;
+  }
+  .hero .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;margin-bottom:14px;
+    padding:9px 13px;border:1px solid var(--line);border-radius:999px;
+    background:color-mix(in srgb,var(--panel) 88%,transparent);
+    font-size:10px;letter-spacing:1.6px;
+  }
+  .hero h1{
+    max-width:100%;font-size:clamp(32px,8.6vw,46px)!important;
+    line-height:1.04;letter-spacing:-1.3px!important;margin:0 0 13px;
+  }
+  .feature-meta{font-size:12px!important;line-height:1.6;margin:0 0 14px!important}
+  .hero-text{
+    max-width:100%;font-size:14px!important;line-height:1.55!important;
+    margin:0 0 22px!important;-webkit-line-clamp:3;
+  }
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hero-actions .button{
+    min-height:54px;padding:12px 10px;border-radius:17px!important;
+    font-size:14px;white-space:nowrap;
+  }
+  .feature-thumbs{
+    justify-content:center;gap:9px;margin-top:26px!important;
+  }
+  .feature-thumb{width:10px!important;height:10px!important;border-radius:50%!important;
+    border:0!important;background:var(--muted)!important;opacity:.55}
+  .feature-thumb img{display:none!important}
+  .feature-thumb.active{width:38px!important;height:8px!important;border-radius:99px!important;
+    background:var(--lime)!important;opacity:1}
+  .hero-count{display:none!important}
+  .discovery-section,.browse-section{width:calc(100% - 36px)!important}
+  .row-heading{border-left-color:var(--lime)!important}
+  .mobile-nav{
+    position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+    width:100%!important;height:82px!important;transform:none!important;
+    display:flex!important;justify-content:space-around!important;align-items:center!important;
+    padding:8px 8px calc(8px + env(safe-area-inset-bottom))!important;
+    border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;
+    background:var(--bg)!important;box-shadow:0 -8px 24px #0004!important;
+    gap:0!important;backdrop-filter:none!important;
+  }
+  .mobile-nav a{display:flex!important;flex:1;min-width:0!important;height:58px!important;
+    align-items:center;justify-content:center;gap:4px;padding:4px 2px!important;
+    border-radius:12px!important;color:var(--muted)!important;font-size:10px!important}
+  .mobile-nav a span{font-size:22px!important;line-height:1.1}
+  .mobile-nav a b{font-size:10px!important}
+  .mobile-nav a.selected,.mobile-nav a:hover{color:var(--lime)!important;background:transparent!important}
+  .mobile-nav a:nth-child(2),.mobile-nav a:nth-child(4),
+  .mobile-nav a:nth-child(6),.mobile-nav a:nth-child(7),
+  .mobile-nav a:nth-child(8){display:none!important}
+  .mobile-nav a:nth-child(3){order:2}
+  .mobile-nav a:nth-child(5){order:4}
+  .mobile-nav a.upcoming-nav{display:flex!important;order:3}
+}
+@media(max-width:390px){
+  .hero-copy{padding-top:clamp(320px,100vw,450px)!important}
+  .hero-actions .button{font-size:12px}
+}
