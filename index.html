@@ -53,14 +53,14 @@
     </div>
   </header>
   <main id="home">
-    <section class="hero" aria-label="Featured title">
+    <section class="hero" aria-label="Spotlight title">
       <div class="hero-backdrop" id="featuredBackdrop"></div>
       <div class="hero-shade"></div>
       <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> FEATURED <b>·</b> MOVIE & SERIES</p>
+        <p class="eyebrow"><span class="live-dot"></span> MOVIE & SERIES</p>
         <h1 id="featuredTitle">Stories worth staying in for.</h1>
         <p class="feature-meta" id="featuredMeta">Discover something new</p>
-        <p class="hero-text" id="featuredOverview">Explore the latest movies and series, find your next favourite, and keep everything you want to watch in one place.</p>
+        
         <div class="hero-actions">
           <button class="button button-lime" id="featuredWatch" type="button">▶ <span>Watch now</span></button>
           <button class="button button-outline" id="featuredSave" type="button">＋ <span>Add to My List</span></button>
@@ -76,16 +76,16 @@
         <label>Browse<select id="browseType"><option value="movie">Movies</option><option value="tv">Series</option></select></label>
         <label>Streaming region<select id="browseRegion" aria-label="Streaming availability region fixed to United States" disabled><option value="US" selected>United States (USA)</option></select></label>
         <label>Sort titles<select id="browseSort"><option value="popularity.desc">Most popular</option><option value="vote_average.desc">Highest rated</option><option value="primary_release_date.desc">Newest first</option><option value="revenue.desc">Top earning</option></select></label>
-        <p class="discovery-hint">Choose a streaming service to explore its catalogue.</p>
+        
       </div>
       <div class="provider-list" id="providerList" aria-label="Streaming providers"><p class="muted">Loading streaming services…</p></div>
-      <div class="genre-heading" id="genres"><div><p class="eyebrow">FIND YOUR MOOD</p><h2>Pick a genre</h2></div><button class="clear-discovery" id="clearDiscovery" type="button">Clear filters</button></div>
+      <div class="genre-heading" id="genres"><div><h2>Genres</h2></div><button class="clear-discovery" id="clearDiscovery" type="button">Clear filters</button></div>
       <div class="genre-list" id="genreList"><p class="muted">Loading genres…</p></div>
       <div class="discovery-results" id="discoveryResults" hidden><div class="row-heading"><h3 id="discoveryResultsTitle">Explore titles</h3></div><div class="movie-grid" id="discoveryGrid"></div></div>
     </section>
     <div class="mz-ad-slot" aria-label="Advertisement"><script async fetchpriority="high" data-cfasync="false" src="https://bancadeltempoidea.org/21/eb1c74db568fac678fad257af53c6b92"></script><div id="container-eb1c74db568fac678fad257af53c6b92"></div></div>
         <section class="browse-section" id="movies">
-      <div class="section-heading"><div><p class="eyebrow">PICK YOUR NEXT WATCH</p><h2>Explore the collection</h2></div><span class="status-pill" id="catalogueStatus">Connecting to catalogue…</span></div>
+      <div class="section-heading"><div><h2>Explore</h2></div><span class="status-pill" id="catalogueStatus">Connecting to catalogue…</span></div>
       <div class="toolbar"><div class="filters" role="group" aria-label="Filter titles"><button class="filter active" data-filter="all">For you</button><button class="filter" data-filter="movie">Movies</button><button class="filter" data-filter="tv">Series</button></div></div>
       <div class="content-row" id="searchResultsRow" hidden><h3>Search results</h3><div class="movie-grid" id="searchResultsGrid"></div></div>
       <div class="content-row rail-section"><div class="row-heading"><h3>Top 10 this week</h3><span>THE MOST TALKED ABOUT</span></div><div class="movie-rail" id="trendingGrid"><p class="muted">Loading titles…</p></div></div>
@@ -98,16 +98,16 @@
       <p class="catalogue-note">Movie and TV metadata is provided through TMDB when an API key is configured. MovieZone is not endorsed or certified by TMDB.</p>
     </section>
     <div class="mz-ad-slot" aria-label="Advertisement"><script async fetchpriority="high" data-cfasync="false" src="https://bancadeltempoidea.org/21/eb1c74db568fac678fad257af53c6b92"></script><div id="container-eb1c74db568fac678fad257af53c6b92"></div></div>
-        <section class="browse-section anime-section" id="anime"><div class="section-heading"><div><p class="eyebrow">JAPANESE ANIMATION</p><h2>Anime Zone</h2><p>Explore popular anime series from Japan.</p></div><span class="status-pill">ANIME COLLECTION</span></div><div class="content-row rail-section"><div class="movie-rail" id="animeGrid"><p class="muted">Loading anime…</p></div></div></section>
-    <section class="browse-section anime-section" id="aot-movies"><div class="section-heading"><div><p class="eyebrow">ATTACK ON TITAN</p><h2>Attack on Titan Movies</h2><p>Explore the official film releases and compilation movies.</p></div><span class="status-pill">AOT COLLECTION</span></div><div class="content-row rail-section"><div class="movie-rail" id="aotMoviesGrid"><p class="muted">Loading Attack on Titan movies…</p></div></div></section>
-    <section class="browse-section" id="movies-2026"><div class="section-heading"><div><p class="eyebrow">NEW RELEASES · ALL GENRES</p><h2>2026 Movies</h2><p>Browse 2026 films across action, comedy, drama, animation, science fiction, romance, horror and more.</p></div><span class="status-pill">2026 COLLECTION</span></div><div class="content-row rail-section"><div class="movie-rail" id="year2026Grid"><p class="muted">Loading 2026 movies…</p></div></div><p class="catalogue-note">Release dates and availability can vary by country. Upcoming films appear in listings before release; playback is only available through authorised providers.</p></section>
-    <section class="watchlist-section" id="watchlist"><div><p class="eyebrow">KEEP IT CLOSE</p><h2>My List</h2><p>Your saved titles stay in this browser on this device.</p></div><div class="saved-grid" id="watchlistItems">Your watchlist is empty. Add a title using the + button.</div></section>
-    <section class="watchlist-section history-section" id="history"><div><p class="eyebrow">PICK UP WHERE YOU LEFT OFF</p><h2>Recently viewed</h2><p>Titles you have opened recently appear here on this device.</p></div><div class="saved-grid" id="historyItems">No recently viewed titles yet.</div></section>
+        <section class="browse-section anime-section" id="anime"><div class="section-heading"><div><h2>Anime</h2></div><span class="status-pill">ANIME COLLECTION</span></div><div class="content-row rail-section"><div class="movie-rail" id="animeGrid"><p class="muted">Loading anime…</p></div></div></section>
+    <section class="browse-section anime-section" id="aot-movies"><div class="section-heading"><div><h2>Attack on Titan Movies</h2></div><span class="status-pill">AOT COLLECTION</span></div><div class="content-row rail-section"><div class="movie-rail" id="aotMoviesGrid"><p class="muted">Loading Attack on Titan movies…</p></div></div></section>
+    <section class="browse-section" id="movies-2026"><div class="section-heading"><div><h2>2026 Movies</h2></div><span class="status-pill">2026 COLLECTION</span></div><div class="content-row rail-section"><div class="movie-rail" id="year2026Grid"><p class="muted">Loading 2026 movies…</p></div></div><p class="catalogue-note">Release dates and availability can vary by country. Upcoming films appear in listings before release; playback is only available through authorised providers.</p></section>
+    <section class="watchlist-section" id="watchlist"><div><h2>My List</h2></div><div class="saved-grid" id="watchlistItems">Your watchlist is empty. Add a title using the + button.</div></section>
+    <section class="watchlist-section history-section" id="history"><div><h2>Recently viewed</h2></div><div class="saved-grid" id="historyItems">No recently viewed titles yet.</div></section>
     <div class="mz-ad-slot" aria-label="Advertisement"><script async fetchpriority="high" data-cfasync="false" src="https://bancadeltempoidea.org/21/eb1c74db568fac678fad257af53c6b92"></script><div id="container-eb1c74db568fac678fad257af53c6b92"></div></div>
         <section class="notice-section"><strong>About availability and playback</strong><p>MovieZone is a discovery guide. Availability information is shown only when the metadata provider supplies it. MovieZone does not host or directly stream full movies or TV episodes. Use the official provider link shown for your selected country; availability varies by title and region.</p></section>
   </main>
   <dialog id="detailDialog" class="detail-dialog"><button class="dialog-close" id="closeDialog" aria-label="Close details">×</button><div id="detailContent"></div></dialog>
-  <footer><a class="brand" href="#home">Movie<span>Zone</span><i></i></a><p>Discover stories. Find your next favourite.</p><small>MovieZone is an independent discovery project. TMDB metadata and third-party availability are subject to their respective terms. MovieZone does not host films or TV episodes.</small></footer>
+  <footer><a class="brand" href="#home">Movie<span>Zone</span><i></i></a><small>MovieZone is an independent discovery project. TMDB metadata and third-party availability are subject to their respective terms. MovieZone does not host films or TV episodes.</small></footer>
   <nav class="mobile-nav" aria-label="Quick navigation">
     <a href="#home" class="selected" aria-label="Home"><span aria-hidden="true">⌂</span><b>Home</b></a>
     <a href="#movies" aria-label="Movies"><span aria-hidden="true">▣</span><b>Movies</b></a>
