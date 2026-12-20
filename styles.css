@@ -698,3 +698,38 @@ main::before{
   .hero-copy{padding-top:clamp(320px,100vw,450px)!important}
   .hero-actions .button{font-size:12px}
 }
+
+
+/* Floating six-item mobile navigation matching the supplied reference */
+@media(max-width:720px){
+  body{padding-bottom:118px!important}
+  .mobile-nav{
+    left:12px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;
+    width:auto!important;height:86px!important;padding:8px 7px!important;
+    display:flex!important;justify-content:space-around!important;align-items:center!important;
+    gap:0!important;border:1px solid rgba(255,255,255,.22)!important;
+    border-radius:28px!important;background:rgba(35,37,43,.94)!important;
+    box-shadow:0 10px 30px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12)!important;
+    backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;
+  }
+  .mobile-nav a,.mobile-nav a:nth-child(n){
+    display:flex!important;order:initial!important;flex:1 1 0!important;min-width:0!important;
+    height:68px!important;padding:5px 1px!important;gap:6px!important;
+    align-items:center!important;justify-content:center!important;flex-direction:column!important;
+    color:#d0d1d5!important;background:transparent!important;border-radius:14px!important;
+    font-size:10px!important;font-weight:650!important;
+  }
+  .mobile-nav a svg{display:block!important;width:28px!important;height:28px!important;
+    fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+    stroke-linecap:round!important;stroke-linejoin:round!important;flex:0 0 auto}
+  .mobile-nav a b{display:block!important;font-size:10px!important;line-height:1.1!important;
+    white-space:nowrap!important;font-weight:650!important}
+  .mobile-nav a.selected,.mobile-nav a:focus-visible{color:var(--lime)!important}
+  .mobile-nav a:focus-visible{outline:2px solid var(--lime)!important;outline-offset:1px}
+}
+@media(max-width:370px){
+  .mobile-nav{left:6px!important;right:6px!important;padding-left:3px!important;padding-right:3px!important}
+  .mobile-nav a{gap:5px!important}
+  .mobile-nav a svg{width:25px!important;height:25px!important}
+  .mobile-nav a b{font-size:9px!important}
+}
