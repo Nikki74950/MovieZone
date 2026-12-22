@@ -247,34 +247,22 @@ let featuredTimer=null;function startFeaturedRotation(){if(featuredTimer||window
 })();
 
 
-// Open the official provider page directly; MovieZone does not host movie files.
-async function openOfficialPlayback(kind,id,button){
-  if(!/^(movie|tv)$/.test(kind)||!/^[0-9]{1,12}$/.test(String(id)))return;
-  const tab=window.open("about:blank","_blank");
-  if(button){button.disabled=true;button.textContent="Opening…";}
-  try{
-    const region="US";
-    const data=await request("/"+kind+"/"+encodeURIComponent(id)+"/watch-providers?region="+encodeURIComponent(region));
-    const link=typeof data.link==="string"&&data.link.startsWith("https://")?data.link:null;
-    if(link&&tab){tab.location.href=link;}
-    else{
-      if(tab)tab.close();
-      alert("No official watch link is currently available for this title in "+"the United States"+".");
-    }
-  }catch(error){
-    if(tab)tab.close();
-    alert("Official watch options are temporarily unavailable. Please try again.");
-  }finally{
-    if(button){button.disabled=false;button.textContent="↗ Find where to watch";}
+// Keep playback actions inside the MovieZone detail player.
+// Never open a separate provider page or a blank tab from a Watch button.
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-play-title], [data-play-movie], #playSelectedEpisode");
+  if (!button) return;
+  const mount = document.querySelector("#playerMount");
+  const frame = document.querySelector("#getAnimateFrame");
+  if (!mount || !frame) return;
+  const kind = button.dataset.playTitle || (button.id === "playSelectedEpisode" ? "tv" : "movie");
+  const id = button.dataset.titleId || button.dataset.playMovie || button.dataset.playEpisode;
+  if (id && /^[0-9]{1,12}$/.test(String(id))) {
+    frame.dataset.src = kind === "tv"
+      ? "https://embed.getanimate.tech/embed/tv/" + encodeURIComponent(id) + "/1/1"
+      : "https://embed.getanimate.tech/embed/movie/" + encodeURIComponent(id);
   }
-}
-document.addEventListener("click",event=>{
-  const titleButton=event.target.closest("[data-play-title]");
-  if(titleButton){openOfficialPlayback(titleButton.dataset.playTitle,titleButton.dataset.titleId,titleButton);return;}
-  const movieButton=event.target.closest("[data-play-movie]");
-  if(movieButton){openOfficialPlayback("movie",movieButton.dataset.playMovie,movieButton);return;}
-  const episodeButton=event.target.closest("#playSelectedEpisode");
-  if(episodeButton&&!episodeButton.disabled)openOfficialPlayback("tv",episodeButton.dataset.playEpisode,episodeButton);
+  startGetAnimatePlayback(frame, mount);
 });
 
 // Restore the player controls without claiming a stream is available.
