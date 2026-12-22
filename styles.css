@@ -733,3 +733,11 @@ main::before{
   .mobile-nav a svg{width:25px!important;height:25px!important}
   .mobile-nav a b{font-size:9px!important}
 }
+
+
+/* MovieZone Adsterra diagnostic containers: visible even when no ad is returned. */
+.mz-ad-slot{box-sizing:border-box;width:min(100% - 36px,1180px);min-height:104px;margin:22px auto;padding:18px 20px;display:flex;flex-direction:column;justify-content:center;gap:8px;border:1px dashed #667064;border-radius:12px;background:rgba(255,255,255,.035);color:var(--text,#f4f4f4);text-align:center;}
+.mz-ad-slot-label{font-size:10px;font-weight:800;letter-spacing:1.8px;color:var(--muted,#9ba39a);}
+.mz-ad-slot-status{margin:0;font-size:13px;line-height:1.5;color:var(--text,#f4f4f4);}
+.mz-ad-slot:empty{display:flex;}
+@media(max-width:600px){.mz-ad-slot{width:calc(100% - 28px);min-height:92px;margin:16px auto;padding:14px;border-radius:10px}.mz-ad-slot-status{font-size:12px}}
