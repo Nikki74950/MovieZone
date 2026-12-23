@@ -118,8 +118,11 @@ async function handleApi(request, env) {
     if (parts[0] === "discover" && parts.length === 1) {
       const type = url.searchParams.get("type") === "tv" ? "tv" : "movie";
       const region = "US";
-      const sort = url.searchParams.get("sort") || "popularity.desc";
-      const allowedSorts = ["popularity.desc","vote_average.desc","primary_release_date.desc","revenue.desc"];
+      let sort = url.searchParams.get("sort") || "popularity.desc";
+      const allowedSorts = type === "tv"
+        ? ["popularity.desc","vote_average.desc","first_air_date.desc","primary_release_date.desc"]
+        : ["popularity.desc","vote_average.desc","primary_release_date.desc","revenue.desc"];
+      if (type === "tv" && sort === "primary_release_date.desc") sort = "first_air_date.desc";
       if (!allowedSorts.includes(sort)) return json({ error: "Invalid discovery filter" }, 400);
       const params = new URLSearchParams({ sort_by: sort, watch_region: region, page: String(Math.max(1, Math.min(500, Number(url.searchParams.get("page") || 1)))) });
       const genre = url.searchParams.get("genre"), provider = url.searchParams.get("provider"), language = url.searchParams.get("language"), year = url.searchParams.get("year");
