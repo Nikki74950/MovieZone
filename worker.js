@@ -111,7 +111,9 @@ async function handleApi(request, env) {
       const type = url.searchParams.get("type") === "tv" ? "tv" : "movie";
       const region = "US";
       const data = await tmdb("/watch/providers/" + type + "?watch_region=" + region, env);
-      return json({ results: data.results || [], region });
+      const allowedProviderIds = new Set([8, 9, 15, 337]); // Netflix, Prime Video, Hulu, Disney+
+      const results = (data.results || []).filter(provider => allowedProviderIds.has(Number(provider.provider_id)));
+      return json({ results, region });
     }
     if (parts[0] === "discover" && parts.length === 1) {
       const type = url.searchParams.get("type") === "tv" ? "tv" : "movie";
@@ -124,7 +126,9 @@ async function handleApi(request, env) {
       if (genre && /^\d{1,8}$/.test(genre)) params.set("with_genres", genre);
       if (language && /^[a-z]{2}$/.test(language)) params.set("with_original_language", language);
       if (type === "movie" && year && /^20\d{2}$/.test(year)) params.set("primary_release_year", year);
-      if (provider && /^\d{1,8}$/.test(provider)) { params.set("with_watch_providers", provider); params.set("watch_region", region); }
+      const allowedProviderIds = new Set(["8", "9", "15", "337"]); // Netflix, Prime Video, Hulu, Disney+
+      if (provider && allowedProviderIds.has(provider)) { params.set("with_watch_providers", provider); params.set("watch_region", region); }
+      else if (provider) return json({ error: "Unsupported streaming provider" }, 400);
       if (type === "movie") params.set("include_adult", "false");
       return json(await tmdb("/discover/" + type + "?" + params.toString(), env));
     }
