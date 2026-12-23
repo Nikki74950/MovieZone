@@ -107,7 +107,8 @@ async function loadDiscoveryOptions(){
   request("/providers?type="+type+"&region="+region)
  ]);
  state.availableGenres=genres.genres||[];
- state.availableProviders=providers.results||[];
+ const allowedProviderIds = new Set(["8","9","15","337"]);
+ state.availableProviders=(providers.results||[]).filter(p=>allowedProviderIds.has(String(p.provider_id)));
  renderDiscoveryOptions();
 }
 function renderDiscoveryOptions(){
