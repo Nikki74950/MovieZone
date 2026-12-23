@@ -1,6 +1,7 @@
-/* MovieZone Adsterra 320x50 banner.
- * Configuration copied from the publisher-provided dashboard snippet.
- * Keep the publisher key, format, dimensions, params and script URL unchanged.
+/* MovieZone Adsterra 320x50 banner loader.
+ * Uses the single publisher-provided zone code in the four existing placements.
+ * Requests are serialized so the global atOptions object cannot be overwritten
+ * while another copy of the publisher script is initializing.
  */
 (function () {
   "use strict";
@@ -13,96 +14,101 @@
     params: {},
     scriptUrl: "https://bancadeltempoidea.org/22/fec7cb5e33864582cd456d736a4855a7"
   };
-
-  var diagnostics = {
-    status: "pending",
-    scriptUrl: config.scriptUrl,
-    startedAt: null,
-    loadedAt: null,
-    error: null
-  };
+  var slotIds = ["mz-ad-slot-1", "mz-ad-slot-2", "mz-ad-slot-3", "mz-ad-slot-4"];
+  var diagnostics = { status: "pending", scriptUrl: config.scriptUrl, slots: [] };
   window.MOVIEZONE_ADSTERRA = diagnostics;
 
-  function report(status, error) {
+  function report(status, slotId, error) {
     diagnostics.status = status;
-    if (error) diagnostics.error = String(error.message || error);
+    diagnostics.slots.push({
+      id: slotId || null,
+      status: status,
+      error: error ? String(error.message || error) : null,
+      time: new Date().toISOString()
+    });
     window.dispatchEvent(new CustomEvent("moviezone:adsterra-status", {
-      detail: Object.assign({}, diagnostics)
+      detail: { status: status, slotId: slotId || null, error: error ? String(error.message || error) : null }
     }));
   }
 
-  function loadBanner() {
-    var slot = document.getElementById("mz-ad-slot");
-    if (!slot || slot.dataset.loaded === "true") return;
+  function loadSlot(slotId) {
+    return new Promise(function (resolve) {
+      var slot = document.getElementById(slotId);
+      if (!slot) {
+        report("slot-not-found", slotId);
+        resolve();
+        return;
+      }
+      slot.hidden = false;
+      slot.dataset.loaded = "true";
+      slot.setAttribute("aria-label", "Advertisement");
+      slot.replaceChildren();
 
-    slot.hidden = false;
-    slot.dataset.loaded = "true";
-    slot.setAttribute("aria-label", "Advertisement");
-    slot.replaceChildren();
+      var label = document.createElement("span");
+      label.className = "mz-ad-slot-label";
+      label.textContent = "Advertisement";
+      slot.appendChild(label);
 
-    var label = document.createElement("span");
-    label.className = "mz-ad-slot-label";
-    label.textContent = "Advertisement";
-    slot.appendChild(label);
+      // Adsterra's supplied snippet reads this global when its script executes.
+      window.atOptions = {
+        key: config.key,
+        format: config.format,
+        height: config.height,
+        width: config.width,
+        params: {}
+      };
 
-    // This is the same atOptions configuration supplied by the dashboard.
-    window.atOptions = {
-      key: config.key,
-      format: config.format,
-      height: config.height,
-      width: config.width,
-      params: config.params
-    };
-
-    var script = document.createElement("script");
-    script.setAttribute("data-cfasync", "false");
-    script.src = config.scriptUrl;
-    diagnostics.startedAt = new Date().toISOString();
-
-    script.onload = function () {
-      diagnostics.loadedAt = new Date().toISOString();
-      report("script-loaded");
+      var script = document.createElement("script");
+      script.async = false;
+      script.setAttribute("data-cfasync", "false");
+      script.src = config.scriptUrl;
+      var settled = false;
+      var finish = function (status, error) {
+        if (settled) return;
+        settled = true;
+        report(status, slotId, error);
+        resolve();
+      };
+      script.onload = function () {
+        window.setTimeout(function () {
+          var frame = slot.querySelector("iframe");
+          if (frame) {
+            frame.title = "Advertisement";
+            frame.setAttribute("loading", "lazy");
+            finish("iframe-created");
+          } else {
+            finish("script-loaded-no-iframe");
+          }
+        }, 1200);
+      };
+      script.onerror = function (event) {
+        finish("script-load-error", event);
+      };
+      slot.appendChild(script);
+      report("script-requested", slotId);
       window.setTimeout(function () {
-        var frame = slot.querySelector("iframe");
-        if (frame) {
-          frame.title = "Advertisement";
-          frame.setAttribute("loading", "lazy");
-          report("iframe-created");
-        } else {
-          report("script-loaded-no-iframe-yet");
-          window.setTimeout(function () {
-            if (slot.querySelector("iframe")) {
-              slot.querySelector("iframe").title = "Advertisement";
-              report("iframe-created");
-            } else {
-              report("no-iframe-created");
-              console.warn("MovieZone Adsterra: script loaded, but no banner iframe was created.");
-            }
-          }, 5000);
-        }
-      }, 1000);
-    };
-
-    script.onerror = function (event) {
-      slot.dataset.loaded = "error";
-      report("script-load-error", event);
-      console.error("MovieZone Adsterra: dashboard script failed to load.", event);
-    };
-
-    slot.appendChild(script);
-    report("script-requested");
+        finish("script-timeout");
+      }, 12000);
+    });
   }
 
   window.addEventListener("securitypolicyviolation", function (event) {
     if (event.blockedURI && event.blockedURI.indexOf(new URL(config.scriptUrl).hostname) !== -1) {
-      report("blocked-by-csp", event.effectiveDirective + ": " + event.blockedURI);
-      console.error("MovieZone Adsterra: browser CSP blocked the dashboard script.", event);
+      report("blocked-by-csp", null, event.effectiveDirective + ": " + event.blockedURI);
     }
   });
 
+  function start() {
+    slotIds.reduce(function (chain, id) {
+      return chain.then(function () { return loadSlot(id); });
+    }, Promise.resolve()).then(function () {
+      report("all-slots-processed");
+    });
+  }
+
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", loadBanner, { once: true });
+    document.addEventListener("DOMContentLoaded", start, { once: true });
   } else {
-    loadBanner();
+    start();
   }
 })();
