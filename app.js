@@ -143,8 +143,8 @@ async function runDiscovery(){
  catch(error){if(grid)grid.innerHTML='<p class="muted">Could not load titles. Please try again.</p>';}
 }
 function setupDiscovery(){
- $("#browseType")?.addEventListener("change",async e=>{state.browseType=e.target.value;state.browseGenre="";state.browseProvider="";await loadDiscoveryOptions();runDiscovery();});
- $("#browseSort")?.addEventListener("change",e=>{state.browseSort=e.target.value;runDiscovery();});
+ $("#browseType")?.addEventListener("change",async e=>{state.browseType=e.currentTarget.value;state.browseGenre="";state.browseProvider="";const revenue=$("#browseSort")?.querySelector('option[value="revenue.desc"]');if(revenue)revenue.disabled=state.browseType==="tv";if(state.browseType==="tv"&&state.browseSort==="revenue.desc"){state.browseSort="popularity.desc";$("#browseSort").value=state.browseSort;}await loadDiscoveryOptions();runDiscovery();});
+ $("#browseSort")?.addEventListener("change",e=>{state.browseSort=e.currentTarget.value;runDiscovery();});
  $("#genreList")?.addEventListener("click",e=>{const sectionButton=e.target.closest("[data-section]");if(sectionButton){document.getElementById(sectionButton.dataset.section)?.scrollIntoView({behavior:"smooth",block:"start"});return;}const button=e.target.closest("[data-genre]");if(!button)return;state.browseGenre=state.browseGenre===button.dataset.genre?"":button.dataset.genre;renderDiscoveryOptions();runDiscovery();});
  $("#providerList")?.addEventListener("click",e=>{const button=e.target.closest("[data-provider]");if(!button)return;state.browseProvider=state.browseProvider===button.dataset.provider?"":button.dataset.provider;renderDiscoveryOptions();runDiscovery();});
  $("#clearDiscovery")?.addEventListener("click",()=>{state.browseGenre="";state.browseProvider="";renderDiscoveryOptions();$("#discoveryResults").hidden=true;});
