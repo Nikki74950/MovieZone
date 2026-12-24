@@ -35,7 +35,30 @@ function renderFeatured(){
 }
 function renderSaved(){const watch=$("#watchlistItems"),history=$("#historyItems");if(!watch||!history)return;const all=allCatalogueItems();const resolve=(key)=>all.find(x=>keyOf(x)===key)||state.watchlist.find(x=>keyOf(x)===key);const saved=state.watchlist.map(resolve).filter(Boolean);const recent=state.history.map(resolve).filter(Boolean);watch.innerHTML=saved.length?saved.map(card).join(""):"Your watchlist is empty. Add a title using the ♡ button.";history.innerHTML=recent.length?recent.map(card).join(""):"No recently viewed titles yet.";}
 async function request(path){const response=await fetch(API+path,{headers:{Accept:"application/json"}});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"Catalogue request failed ("+response.status+")");return data;}
-async function loadPersonalRecommendations(){const seeds=[...state.history,...state.watchlist.map(item=>keyOf(item))].filter((v,i,a)=>a.indexOf(v)===i).slice(0,4);if(!seeds.length){$("#personalGrid").innerHTML='<p class="muted">Open a few titles or add them to My List to build recommendations for you.</p>';return;}const recs=await Promise.all(seeds.map(async key=>{const [kind,id]=key.split(":");if(!["movie","tv"].includes(kind)||!/^\d+$/.test(id||""))return [];try{const d=await request("/"+kind+"/"+id+"/recommendations");return (d.results||[]).map(x=>normalise(x,kind));}catch{return [];}}));const seen=new Set([...state.history,...state.watchlist.map(keyOf)]);const counts=new Map();recs.flat().forEach(x=>{const k=keyOf(x);if(!seen.has(k))counts.set(k,(counts.get(k)||0)+1);});state.personalRecommendations=[...new Map(recs.flat().filter(x=>!seen.has(keyOf(x))).map(x=>[keyOf(x),x])).values()].sort((a,b)=>(counts.get(keyOf(b))||0)-(counts.get(keyOf(a))||0)||((b.vote_average||0)-(a.vote_average||0))).slice(0,12);renderRail("#personalGrid",state.personalRecommendations);}
+function recommendationKey(value){
+ if(typeof value==="string"){const [kind,id]=value.split(":");return ["movie","tv"].includes(kind)&&/^\\d+$/.test(id||"")?kind+":"+id:null;}
+ if(!value||typeof value!=="object"||!value.id)return null;
+ const kind=value.media_type||value.type||"movie";
+ return ["movie","tv"].includes(kind)?kind+":"+String(value.id):null;
+}
+async function loadPersonalRecommendations(){
+ const watchlistKeys=state.watchlist.map(recommendationKey).filter(Boolean);
+ const historyKeys=state.history.map(recommendationKey).filter(Boolean);
+ // Include both sources so a long watch history cannot crowd out My List titles.
+ const seeds=[...new Set([...watchlistKeys.slice(0,4),...historyKeys.slice(0,4)])];
+ if(!seeds.length){$("#personalGrid").innerHTML='<p class="muted">Open a few titles or add them to My List to build recommendations for you.</p>';return;}
+ const recs=await Promise.all(seeds.map(async key=>{
+  const [kind,id]=key.split(":");
+  try{const d=await request("/"+kind+"/"+id+"/recommendations");return (d.results||[]).map(x=>normalise(x,kind));}
+  catch{return [];}
+ }));
+ const seen=new Set([...watchlistKeys,...historyKeys]);
+ const counts=new Map();
+ recs.flat().forEach(item=>{const key=keyOf(item);if(!seen.has(key))counts.set(key,(counts.get(key)||0)+1);});
+ state.personalRecommendations=[...new Map(recs.flat().filter(item=>!seen.has(keyOf(item))).map(item=>[keyOf(item),item])).values()]
+  .sort((a,b)=>(counts.get(keyOf(b))||0)-(counts.get(keyOf(a))||0)||((b.vote_average||0)-(a.vote_average||0))).slice(0,12);
+ renderRail("#personalGrid",state.personalRecommendations);
+}
 async function loadAnimeTitles(){
  try{
   const data=await request("/discover?type=tv&sort=popularity.desc&region=US&page=1&genre=16&language=ja");
