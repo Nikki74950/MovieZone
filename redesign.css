@@ -140,3 +140,14 @@ footer{background:#070708;border-top-color:rgba(255,255,255,.08)}
 @media(prefers-reduced-motion:reduce){
  .poster-button img,.button,.feature-thumb{transition:none!important}
 }
+
+/* Landscape player mode */
+.landscape-button{flex:0 0 auto;white-space:nowrap;transition:background .18s,border-color .18s,color .18s}
+.landscape-button .landscape-icon{font-size:17px;line-height:1}
+.landscape-button:hover,.landscape-button.is-active{border-color:var(--lime,#b7e445);background:rgba(183,228,69,.12);color:var(--lime,#b7e445)}
+.player-mount:fullscreen,.player-mount:-webkit-full-screen{position:fixed;inset:0;z-index:99999;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;aspect-ratio:auto;margin:0;padding:0;border:0;border-radius:0;background:#000;overflow:hidden}
+.player-mount:fullscreen iframe,.player-mount:-webkit-full-screen iframe{position:absolute;inset:0;width:100%;height:100%;min-height:0;object-fit:contain}
+.player-mount.landscape-fallback{position:fixed;inset:0;z-index:99999;width:100vw;height:100dvh;max-width:none;max-height:none;aspect-ratio:auto;margin:0;border-radius:0;background:#000;transform:none}
+.player-mount.landscape-fallback iframe{width:100%;height:100%;min-height:0}
+@media(orientation:landscape) and (max-width:900px){.player-mount:fullscreen iframe,.player-mount:-webkit-full-screen iframe{object-fit:contain}}
+@media(max-width:520px){.player-topbar{gap:7px;padding:7px}.landscape-button{min-height:38px;padding:0 9px;font-size:11px}.landscape-button .landscape-icon{font-size:16px}}
