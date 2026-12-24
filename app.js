@@ -180,20 +180,33 @@ function remember(item){const key=keyOf(item);state.history=[key,...state.histor
 function formatRuntime(minutes){if(!minutes)return "";const h=Math.floor(minutes/60),m=minutes%60;return h?(h+"h "+(m?m+"m":"")):m+" min";}
 function youtubeEmbed(key){return "https://www.youtube-nocookie.com/embed/"+encodeURIComponent(key)+"?autoplay=1&rel=0";}
 function startGetAnimatePlayback(frame,mount){
- if(!frame)return;
+ if(!frame||!mount)return;
  const host="https://embed.getanimate.tech";
  if(!document.querySelector('link[data-mz-player-preconnect]')){
-  const preconnect=document.createElement("link");
-  preconnect.rel="preconnect";preconnect.href=host;preconnect.crossOrigin="anonymous";preconnect.dataset.mzPlayerPreconnect="true";
-  document.head.appendChild(preconnect);
+  const preconnect=document.createElement("link");preconnect.rel="preconnect";preconnect.href=host;preconnect.crossOrigin="anonymous";preconnect.dataset.mzPlayerPreconnect="true";document.head.appendChild(preconnect);
   const dns=document.createElement("link");dns.rel="dns-prefetch";dns.href=host;document.head.appendChild(dns);
  }
  const source=frame.dataset.src||"";
  if(!source)return;
- frame.loading="eager";
- frame.dataset.started="true";
- if(frame.getAttribute("src")!==source)frame.src=source;
- mount?.scrollIntoView({behavior:"smooth",block:"center"});
+ let status=mount.querySelector(".player-connection-status");
+ if(!status){
+  status=document.createElement("div");status.className="player-connection-status";status.setAttribute("role","status");status.setAttribute("aria-live","polite");
+  const message=document.createElement("span");message.className="player-connection-message";message.textContent="Connecting to the player…";
+  const retry=document.createElement("button");retry.type="button";retry.className="player-retry-button";retry.textContent="Retry";retry.hidden=true;
+  retry.addEventListener("click",()=>{retry.hidden=true;message.textContent="Reconnecting to the player…";frame.removeAttribute("src");window.clearTimeout(frame._mzLoadTimer);frame.src=frame.dataset.src||source;frame._mzLoadTimer=window.setTimeout(()=>{message.textContent="The player is taking longer than expected. The provider may be unavailable.";retry.hidden=false;},18000);});
+  status.append(message,retry);mount.appendChild(status);
+  frame.addEventListener("load",()=>{window.clearTimeout(frame._mzLoadTimer);message.textContent="Player page opened. If the video does not start, the provider may be having trouble.";retry.hidden=false;});
+  frame.addEventListener("error",()=>{window.clearTimeout(frame._mzLoadTimer);message.textContent="Could not connect to the player. Please try again.";retry.hidden=false;});
+ }
+ frame.loading="eager";frame.dataset.started="true";
+ status.querySelector(".player-connection-message").textContent="Connecting to the player…";
+ status.querySelector(".player-retry-button").hidden=true;
+ if(frame.getAttribute("src")!==source){
+  frame.src=source;
+  window.clearTimeout(frame._mzLoadTimer);
+  frame._mzLoadTimer=window.setTimeout(()=>{status.querySelector(".player-connection-message").textContent="The player is taking longer than expected. The provider may be unavailable.";status.querySelector(".player-retry-button").hidden=false;},18000);
+ }
+ mount.scrollIntoView({behavior:"smooth",block:"center"});
 }
 async function openDetails(key){
  const item=allCatalogueItems().find(x=>keyOf(x)===key);
@@ -227,6 +240,20 @@ async function openDetails(key){
   $("#detailSave").addEventListener("click",()=>toggleSaved(item));
   const frame=$("#getAnimateFrame"),playerMount=$("#playerMount");
   if(kind==="tv"){
+   const seasonSelect=$("#getAnimateSeason"),episodeSelect=$("#getAnimateEpisode");
+   const refreshEpisodes=async()=>{
+    const season=Number(seasonSelect?.value||1);
+    const selectedEpisode=Number(episodeSelect?.value||1);
+    const seasonInfo=(data.seasons||[]).find(s=>Number(s.season_number)===season);
+    let count=Math.max(1,Number(seasonInfo?.episode_count||1));
+    try{const seasonData=await request("/tv/"+encodeURIComponent(data.id)+"/season/"+season);if(Array.isArray(seasonData.episodes)&&seasonData.episodes.length)count=seasonData.episodes.length;}catch{}
+    if(!episodeSelect)return;
+    episodeSelect.innerHTML=Array.from({length:count},(_,i)=>'<option value="'+(i+1)+'">Episode '+(i+1)+'</option>').join("");
+    episodeSelect.value=String(Math.min(selectedEpisode,count));
+    frame.dataset.src="https://embed.getanimate.tech/embed/tv/"+encodeURIComponent(data.id)+"/"+season+"/"+episodeSelect.value;
+   };
+   seasonSelect?.addEventListener("change",refreshEpisodes);
+   episodeSelect?.addEventListener("change",()=>{frame.dataset.src="https://embed.getanimate.tech/embed/tv/"+encodeURIComponent(data.id)+"/"+Number(seasonSelect?.value||1)+"/"+Number(episodeSelect.value||1);});
    $("#watchSelectedEpisode")?.addEventListener("click",()=>startGetAnimatePlayback(frame,playerMount));
   }else{
    $("#watchMovieNow")?.addEventListener("click",()=>startGetAnimatePlayback(frame,playerMount));
