@@ -789,3 +789,72 @@ main::before{
     margin:16px auto;
   }
 }
+
+
+/* MovieZone refreshed monochrome streaming theme — adapted to the existing app markup.
+   Keeps the current catalogue, playback, search, watchlist and navigation components intact. */
+:root{
+  --lime:#fff;--lime-strong:#e8e8e8;--bg:#050505;--panel:#111;--panel-2:#191919;
+  --text:#fff;--muted:#aaa;--line:#292929;--content:min(1440px,calc(100% - 8vw));
+}
+html{background:#050505;color-scheme:dark}
+body{background:#050505;color:#fff}
+.site-header{background:rgba(0,0,0,.88);border-bottom:1px solid rgba(255,255,255,.10);backdrop-filter:blur(16px)}
+.brand>span{color:#fff}
+.brand i,.live-dot{background:#fff}
+.site-header nav{color:rgba(255,255,255,.68)}
+.site-header nav a.active:after{background:#fff}
+.search-box{background:#111;border-color:#333;border-radius:8px}
+.search-box:focus-within{border-color:#888}
+.search-box input{color:#fff}
+.hero{background:#000}
+.hero-shade{background:linear-gradient(90deg,rgba(0,0,0,.94) 0%,rgba(0,0,0,.72) 38%,rgba(0,0,0,.16) 78%),linear-gradient(0deg,#050505 0%,transparent 42%)}
+.eyebrow{color:#fff}
+.button{border-radius:8px}
+.button-lime{background:#fff;color:#000}
+.button-lime:hover{background:#ddd}
+.button-outline{border-color:rgba(255,255,255,.58);background:rgba(0,0,0,.16)}
+.button-outline:hover{background:rgba(255,255,255,.14)}
+.feature-thumb{border-radius:8px;background:#171717}
+.feature-thumb.active,.feature-thumb:hover{border-color:#fff}
+.hero-count span:first-child{color:#fff}
+.status-pill{color:#eee;background:#171717;border-color:#333;border-radius:6px}
+.filter{border-color:#383838;border-radius:8px;color:#bbb}
+.filter.active,.filter:hover{background:#fff;border-color:#fff;color:#000}
+.content-row h3,.section-heading h2,.watchlist-section h2{color:#fff}
+.row-heading>span{color:#888}
+.poster-button{border-radius:8px;background:#171717}
+.poster-button:hover img{transform:scale(1.035)}
+.save-button{background:#171717;border-color:#444;border-radius:8px}
+.save-button.saved{background:#fff;border-color:#fff;color:#000}
+.watchlist-section{background:#101010;border-color:#292929}
+.history-section{background:#080808}
+.notice-section{background:#050505;border-color:#292929}
+footer{background:#000;border-color:#292929}
+.detail-dialog{background:#101010;border-color:#383838;border-radius:12px}
+.detail-dialog::backdrop{background:rgba(0,0,0,.86)}
+.dialog-close{background:#1a1a1a;border-color:#444;border-radius:8px}
+.playback-note,.playback-panel{background:#151515;border-color:#333;border-left-color:#fff;border-radius:8px}
+.player-mount{background:#000;border-radius:8px}
+.episode-item{background:#171717;border-color:#333;border-radius:8px}
+.mobile-nav{background:rgba(12,12,12,.94);border-color:#383838;border-radius:22px;backdrop-filter:blur(18px)}
+.mobile-nav a.selected,.mobile-nav a:hover{color:#fff}
+.mobile-nav a:focus-visible{outline-color:#fff}
+.mz-ad-slot{background:transparent}
+.load-more-button{border:1px solid #444;border-radius:8px;background:#111;color:#fff}
+.load-more-button:hover{background:#fff;color:#000}
+.discovery-section{background:#080808}
+.discovery-controls label,.discovery-heading span{color:#aaa}
+.discovery-controls select{background-color:#111;color:#fff;border-color:#383838}
+.provider-list button,.genre-list button{background:#111;border-color:#333;color:#eee;border-radius:8px}
+.provider-list button.active,.genre-list button.active{background:#fff;color:#000;border-color:#fff}
+@media(max-width:720px){
+  :root{--content:calc(100% - 34px)}
+  .site-header{background:rgba(0,0,0,.94)}
+  .hero-shade{background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.16)),linear-gradient(0deg,#050505 0%,rgba(0,0,0,.76) 15%,transparent 78%)}
+  .mobile-nav{background:rgba(12,12,12,.96);border-color:#414141}
+  .watchlist-section{background:#101010}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
