@@ -1,0 +1,61 @@
+/* MovieZone layout stabilisation: remove accidental horizontal offset/overflow. */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html, body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow-x: hidden;
+}
+body { position: relative; }
+main { width: 100%; min-width: 0; margin: 0 auto; }
+.site-header, footer { width: 100%; min-width: 0; }
+.hero { width: 100%; min-width: 0; }
+.hero-copy {
+  width: min(100% - 2 * clamp(16px, 3.2vw, 48px), 1440px);
+  max-width: 1440px;
+  margin-inline: auto;
+}
+.discovery-section, .browse-section {
+  width: min(100%, 1440px);
+  max-width: 1440px;
+  margin-inline: auto;
+  min-width: 0;
+}
+.discovery-section { border-radius: 8px; }
+.movie-rail, .movie-grid, .saved-grid,
+.discovery-controls, .provider-list, .genre-list {
+  min-width: 0;
+  max-width: 100%;
+}
+.movie-rail {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.watchlist-section, .history-section {
+  width: 100%;
+  min-width: 0;
+}
+img, iframe, video { max-width: 100%; }
+@media (max-width: 720px) {
+  body { padding-left: 0 !important; padding-right: 0 !important; }
+  .site-header { padding-left: 16px; padding-right: 16px; }
+  .hero-copy { width: 100%; padding-left: 16px; padding-right: 16px; }
+  .discovery-section, .browse-section {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 16px;
+    padding-right: 16px;
+    border-radius: 0;
+  }
+  .watchlist-section, .history-section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .movie-rail { margin-right: -16px; padding-right: 16px; }
+  .mobile-nav { left: 10px; right: 10px; max-width: calc(100% - 20px); }
+}
