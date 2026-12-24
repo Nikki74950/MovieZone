@@ -67,26 +67,33 @@ async function handleApi(request, env) {
     }
 
     if (parts[0] === "health" && parts.length === 1) {
-      const configured = Boolean(getTmdbToken(env));
-      if (!configured) return json({
+      if (!getTmdbToken(env)) return json({
         ok: false, service: "moviezone-api", cloudflare: "ok",
         tmdb: "not_configured",
         error: "Add TMDB_API_READ_ACCESS_TOKEN as a Cloudflare Worker secret."
       }, 503);
       const started = Date.now();
-      try {
-        await tmdb("/configuration", env);
-        return json({
-          ok: true, service: "moviezone-api", cloudflare: "ok",
-          tmdb: "connected", latencyMs: Date.now() - started
-        });
-      } catch (error) {
-        return json({
-          ok: false, service: "moviezone-api", cloudflare: "ok",
-          tmdb: "error", latencyMs: Date.now() - started,
-          error: error?.message || "TMDB connection failed."
-        }, 502);
-      }
+      const checks = await Promise.allSettled([
+        tmdb("/movie/popular?page=1", env),
+        tmdb("/tv/popular?page=1", env)
+      ]);
+      const movieOk = checks[0].status === "fulfilled";
+      const tvOk = checks[1].status === "fulfilled";
+      const failures = checks.flatMap((result, index) => result.status === "rejected"
+        ? [{ catalogue: index === 0 ? "movies" : "tv", error: result.reason?.message || "TMDB request failed." }]
+        : []);
+      const ok = movieOk && tvOk;
+      return json({
+        ok, service: "moviezone-api", cloudflare: "ok",
+        tmdb: ok ? "connected" : "degraded",
+        catalogues: { movies: movieOk ? "connected" : "error", tv: tvOk ? "connected" : "error" },
+        sampleCounts: {
+          movies: movieOk ? (checks[0].value.results || []).length : 0,
+          tv: tvOk ? (checks[1].value.results || []).length : 0
+        },
+        failedChecks: failures,
+        latencyMs: Date.now() - started
+      }, ok ? 200 : 502);
     }
 
     if (!getTmdbToken(env)) {
@@ -112,6 +119,14 @@ async function handleApi(request, env) {
       ]));
       const results = name => payloads[name].results || [];
       const failed = names.filter((name, index) => requests[index].status === "rejected");
+      if (failed.length === names.length) {
+        const firstError = requests.find(result => result.status === "rejected")?.reason;
+        return json({
+          error: firstError?.message || "TMDB could not return catalogue data.",
+          code: "TMDB_CATALOGUE_UNAVAILABLE",
+          failedSections: failed
+        }, 502);
+      }
       return json({
         trending: results("trending"),
         movies: results("movies"),
