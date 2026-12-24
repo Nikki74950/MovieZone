@@ -20,9 +20,9 @@ function safeId(value) {
   return /^\d{1,12}$/.test(value || "");
 }
 
-function safeRegion(value, fallback = "US") {
-  const region = String(value || "").toUpperCase();
-  return /^[A-Z]{2}$/.test(region) ? region : fallback;
+function safePage(value) {
+  const page = Number.parseInt(value || "1", 10);
+  return Number.isFinite(page) ? Math.max(1, Math.min(500, page)) : 1;
 }
 
 function getTmdbToken(env) {
@@ -77,7 +77,7 @@ async function handleApi(request, env) {
     }
 
     if (parts[0] === "home") {
-      const [trending, movies, tv, latestMovies, latestTv, topMovies, topTv] = await Promise.all([
+      const requests = await Promise.allSettled([
         tmdb("/trending/all/week", env),
         tmdb("/movie/popular", env),
         tmdb("/tv/popular", env),
@@ -86,20 +86,29 @@ async function handleApi(request, env) {
         tmdb("/movie/top_rated", env),
         tmdb("/tv/top_rated", env)
       ]);
+      const names = ["trending", "movies", "tv", "latestMovies", "latestTv", "topMovies", "topTv"];
+      const payloads = Object.fromEntries(names.map((name, index) => [
+        name,
+        requests[index].status === "fulfilled" ? requests[index].value : { results: [] }
+      ]));
+      const results = name => payloads[name].results || [];
+      const failed = names.filter((name, index) => requests[index].status === "rejected");
       return json({
-        trending: trending.results || [],
-        movies: movies.results || [],
-        tv: tv.results || [],
-        latest: [...(latestMovies.results || []).map(x => ({...x, media_type:"movie"})), ...(latestTv.results || []).map(x => ({...x, media_type:"tv"}))].sort((a,b) => (b.release_date || b.first_air_date || "").localeCompare(a.release_date || a.first_air_date || "")),
-        topRated: [...(topMovies.results || []).map(x => ({...x, media_type:"movie"})), ...(topTv.results || []).map(x => ({...x, media_type:"tv"}))].sort((a,b) => (b.vote_average || 0) - (a.vote_average || 0)),
-        fans: [...(movies.results || []).map(x => ({...x, media_type:"movie"})), ...(tv.results || []).map(x => ({...x, media_type:"tv"}))].sort((a,b) => (b.vote_count || 0) - (a.vote_count || 0))
+        trending: results("trending"),
+        movies: results("movies"),
+        tv: results("tv"),
+        latest: [...results("latestMovies").map(x => ({...x, media_type:"movie"})), ...results("latestTv").map(x => ({...x, media_type:"tv"}))].sort((a,b) => (b.release_date || b.first_air_date || "").localeCompare(a.release_date || a.first_air_date || "")),
+        topRated: [...results("topMovies").map(x => ({...x, media_type:"movie"})), ...results("topTv").map(x => ({...x, media_type:"tv"}))].sort((a,b) => (b.vote_average || 0) - (a.vote_average || 0)),
+        fans: [...results("movies").map(x => ({...x, media_type:"movie"})), ...results("tv").map(x => ({...x, media_type:"tv"}))].sort((a,b) => (b.vote_count || 0) - (a.vote_count || 0)),
+        partial: failed.length > 0,
+        failedSections: failed
       });
     }
 
 
     if (parts[0] === "catalogue" && parts.length === 1) {
       const type = url.searchParams.get("type") === "tv" ? "tv" : "movie";
-      const page = Math.max(1, Math.min(500, Number(url.searchParams.get("page") || 1)));
+      const page = safePage(url.searchParams.get("page"));
       return json(await tmdb("/" + type + "/popular?page=" + page, env));
     }
 
@@ -124,7 +133,7 @@ async function handleApi(request, env) {
         : ["popularity.desc","vote_average.desc","primary_release_date.desc","revenue.desc"];
       if (type === "tv" && sort === "primary_release_date.desc") sort = "first_air_date.desc";
       if (!allowedSorts.includes(sort)) return json({ error: "Invalid discovery filter" }, 400);
-      const params = new URLSearchParams({ sort_by: sort, watch_region: region, page: String(Math.max(1, Math.min(500, Number(url.searchParams.get("page") || 1)))) });
+      const params = new URLSearchParams({ sort_by: sort, watch_region: region, page: String(safePage(url.searchParams.get("page"))) });
       const genre = url.searchParams.get("genre"), provider = url.searchParams.get("provider"), language = url.searchParams.get("language"), year = url.searchParams.get("year");
       if (genre && /^\d{1,8}$/.test(genre)) params.set("with_genres", genre);
       if (language && /^[a-z]{2}$/.test(language)) params.set("with_original_language", language);
@@ -139,7 +148,7 @@ async function handleApi(request, env) {
     if (parts[0] === "search") {
       const query = (url.searchParams.get("q") || "").trim().slice(0, 100);
       if (query.length < 2) return json({ page: 1, results: [] });
-      const page = Math.max(1, Math.min(500, Number(url.searchParams.get("page") || 1)));
+      const page = safePage(url.searchParams.get("page"));
       return json(await tmdb(
         "/search/multi?query=" + encodeURIComponent(query) +
         "&page=" + page + "&include_adult=false", env
