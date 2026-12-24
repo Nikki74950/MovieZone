@@ -131,3 +131,41 @@ footer{padding:30px clamp(16px,5vw,76px);background:#0c0e0f;border-top:1px solid
  .discovery-results .movie-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 }
 @media(max-width:380px){.discovery-results .movie-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Full-width layout: remove the unwanted empty gutters at the sides. */
+html,body{width:100%;max-width:100%;margin:0;overflow-x:clip}
+main{width:100%;max-width:none}
+.discovery-section,.browse-section{
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  margin-inline:0;
+  padding-inline:clamp(14px,2.5vw,36px);
+}
+.watchlist-section{
+  box-sizing:border-box;
+  width:100%;
+  padding-inline:clamp(14px,2.5vw,36px);
+}
+.hero{width:100%;max-width:none}
+.hero-copy{
+  box-sizing:border-box;
+  width:100%;
+  max-width:none;
+  padding-inline:clamp(14px,2.5vw,36px);
+}
+.mz-ad-slot{width:100%;max-width:100%;margin-inline:0}
+.movie-rail{max-width:100%;min-width:0}
+@media(max-width:650px){
+  .discovery-section{
+    width:100%;
+    max-width:none;
+    margin:20px 0 30px;
+    padding:17px 14px;
+    border-radius:0;
+  }
+  .browse-section{padding-inline:14px}
+  .watchlist-section{padding-inline:14px}
+  .hero-copy{padding-inline:14px}
+}
