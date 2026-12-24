@@ -35,12 +35,16 @@ async function tmdb(path, env) {
   if (!token) throw new Error("TMDB_API_READ_ACCESS_TOKEN is not configured");
   const url = new URL(API_ORIGIN + path);
   const response = await fetch(url, {
-    headers: {
-      Authorization: "Bearer " + token,
-      Accept: "application/json"
-    }
+    headers: { Authorization: "Bearer " + token, Accept: "application/json" },
+    signal: AbortSignal.timeout(10000)
   });
-  if (!response.ok) throw new Error("Metadata provider returned " + response.status);
+  if (!response.ok) {
+    const status = response.status;
+    const message = status === 401 || status === 403
+      ? "TMDB rejected the API credential. Check the Cloudflare TMDB secret."
+      : "TMDB request failed (" + status + ").";
+    throw new Error(message);
+  }
   return response.json();
 }
 
@@ -62,12 +66,27 @@ async function handleApi(request, env) {
       return json({ error: "Invalid URL encoding" }, 400);
     }
 
-    if (parts[0] === "health") {
-      return json({
-        ok: true,
-        service: "moviezone-api",
-        metadataConfigured: Boolean(getTmdbToken(env))
-      });
+    if (parts[0] === "health" && parts.length === 1) {
+      const configured = Boolean(getTmdbToken(env));
+      if (!configured) return json({
+        ok: false, service: "moviezone-api", cloudflare: "ok",
+        tmdb: "not_configured",
+        error: "Add TMDB_API_READ_ACCESS_TOKEN as a Cloudflare Worker secret."
+      }, 503);
+      const started = Date.now();
+      try {
+        await tmdb("/configuration", env);
+        return json({
+          ok: true, service: "moviezone-api", cloudflare: "ok",
+          tmdb: "connected", latencyMs: Date.now() - started
+        });
+      } catch (error) {
+        return json({
+          ok: false, service: "moviezone-api", cloudflare: "ok",
+          tmdb: "error", latencyMs: Date.now() - started,
+          error: error?.message || "TMDB connection failed."
+        }, 502);
+      }
     }
 
     if (!getTmdbToken(env)) {
