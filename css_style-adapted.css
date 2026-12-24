@@ -1,0 +1,65 @@
+/* MovieZone adaptation of the supplied monochrome CSS design.
+   Scoped to the existing MovieZone markup so app.js interactions remain intact. */
+:root{
+  --mz-mono-bg:#000;
+  --mz-mono-panel:#171717;
+  --mz-mono-line:rgba(255,255,255,.16);
+  --mz-mono-soft:rgba(255,255,255,.72);
+  --mz-mono-dim:rgba(255,255,255,.55);
+  --mz-mono-side:clamp(14px,3vw,32px);
+}
+html,body{background:var(--mz-mono-bg)}
+body{color:#fff}
+.site-header{background:rgba(0,0,0,.96);border-bottom:1px solid var(--mz-mono-line)}
+.site-header nav{color:var(--mz-mono-soft)}
+.site-header nav a:hover,.site-header nav a.active{color:#fff}
+.site-header nav a.active:after{background:#fff}
+.brand>span{color:rgba(255,255,255,.62)}
+.brand i,.live-dot{background:#fff}
+.search-box,.language-picker select,.discovery-controls select{
+  background:#111;border:1px solid var(--mz-mono-line);border-radius:7px;color:#fff
+}
+.search-box input{color:#fff}
+.hero{background:#000}
+.hero-shade{background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.58) 45%,rgba(0,0,0,.08)),linear-gradient(0deg,#000 0%,transparent 48%)}
+.eyebrow,.feature-meta,.section-heading>span,.row-heading>span,.discovery-heading>span{color:var(--mz-mono-dim)}
+.button,.load-more-button,.clear-discovery{
+  border-radius:7px;border:1px solid var(--mz-mono-line);background:#1b1b1b;color:#fff
+}
+.button-lime{background:#fff;color:#000;border-color:#fff}
+.button-lime:hover{background:#dedede;color:#000}
+.button-outline{background:rgba(0,0,0,.42);color:#fff}
+.button-outline:hover{background:#252525}
+.discovery-section,.browse-section,.watchlist-section{color:#fff}
+.discovery-section{background:#080808;border-top:1px solid var(--mz-mono-line);border-bottom:1px solid var(--mz-mono-line)}
+.provider-list button,.genre-list button,.filter{
+  background:#141414;border:1px solid var(--mz-mono-line);color:#fff;border-radius:7px
+}
+.provider-list button:hover,.genre-list button:hover,.filter:hover,
+.provider-list button.active,.genre-list button.active,.filter.active{
+  background:#fff;color:#000;border-color:#fff
+}
+.movie-card,.movie-tile,.saved-grid>*{border-radius:7px}
+.movie-card img,.movie-tile img{border-radius:7px}
+.row-heading h3,.section-heading h2,.discovery-heading h2,.watchlist-section h2{color:#fff}
+.status-pill{border-color:var(--mz-mono-line);color:var(--mz-mono-soft);background:#111}
+.mz-ad-slot{background:transparent}
+.detail-dialog{background:#101010;color:#fff;border:1px solid var(--mz-mono-line);border-radius:10px}
+.dialog-close{color:#fff}
+.mobile-nav{background:rgba(0,0,0,.97);border-top:1px solid var(--mz-mono-line)}
+.mobile-nav a{color:var(--mz-mono-dim)}
+.mobile-nav a.selected,.mobile-nav a:hover{color:#fff}
+footer{background:#000;border-top:1px solid var(--mz-mono-line);color:var(--mz-mono-dim)}
+footer .brand{color:#fff}
+@media(max-width:760px){
+  .site-header{padding-inline:14px;min-height:60px}
+  .header-tools{gap:7px}
+  .search-box{width:min(44vw,190px)}
+  .hero{min-height:520px}
+  .hero-copy{padding-inline:14px}
+  .discovery-section,.browse-section,.watchlist-section{scroll-margin-top:66px}
+  .movie-rail{scrollbar-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .site-header,.button,.movie-card img,.movie-tile img{transition:none!important}
+}
