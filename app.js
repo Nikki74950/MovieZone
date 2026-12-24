@@ -4,8 +4,8 @@ const state = {filter:"all",query:"",watchlist:readStore(STORAGE.watchlist),hist
 const $ = (selector) => document.querySelector(selector);
 
 
-function readStore(key){try{return JSON.parse(localStorage.getItem(key)||"[]");}catch{return [];}}
-function saveStore(){localStorage.setItem(STORAGE.watchlist,JSON.stringify(state.watchlist));localStorage.setItem(STORAGE.history,JSON.stringify(state.history));}
+function readStore(key){try{const value=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(value)?value:[];}catch{return [];}}
+function saveStore(){try{localStorage.setItem(STORAGE.watchlist,JSON.stringify(state.watchlist));localStorage.setItem(STORAGE.history,JSON.stringify(state.history));}catch(error){console.warn("MovieZone could not save local lists in this browser.",error);}}
 function escapeHtml(value){return String(value??"").replace(/[&<>"']/g,(char)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));}
 function posterUrl(path){return path?"https://image.tmdb.org/t/p/w342"+path:"";}
 function titleName(item){return item.title||item.name||"Untitled";}
