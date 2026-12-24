@@ -104,6 +104,7 @@ async function handleApi(request, env) {
 
     if (parts[0] === "home") {
       const requests = await Promise.allSettled([
+        tmdb("/trending/all/day", env),
         tmdb("/trending/all/week", env),
         tmdb("/movie/popular", env),
         tmdb("/tv/popular", env),
@@ -112,7 +113,7 @@ async function handleApi(request, env) {
         tmdb("/movie/top_rated", env),
         tmdb("/tv/top_rated", env)
       ]);
-      const names = ["trending", "movies", "tv", "latestMovies", "latestTv", "topMovies", "topTv"];
+      const names = ["trendingToday", "trendingWeek", "movies", "tv", "latestMovies", "latestTv", "topMovies", "topTv"];
       const payloads = Object.fromEntries(names.map((name, index) => [
         name,
         requests[index].status === "fulfilled" ? requests[index].value : { results: [] }
@@ -128,11 +129,14 @@ async function handleApi(request, env) {
         }, 502);
       }
       return json({
-        trending: results("trending"),
+        trendingToday: results("trendingToday"),
+        trendingWeek: results("trendingWeek"),
+        trending: results("trendingWeek"),
         movies: results("movies"),
         tv: results("tv"),
         latest: [...results("latestMovies").map(x => ({...x, media_type:"movie"})), ...results("latestTv").map(x => ({...x, media_type:"tv"}))].sort((a,b) => (b.release_date || b.first_air_date || "").localeCompare(a.release_date || a.first_air_date || "")),
         topRated: [...results("topMovies").map(x => ({...x, media_type:"movie"})), ...results("topTv").map(x => ({...x, media_type:"tv"}))].sort((a,b) => (b.vote_average || 0) - (a.vote_average || 0)),
+        topRatedMovies: results("topMovies").map(x => ({...x, media_type:"movie"})).sort((a,b) => (b.vote_average || 0) - (a.vote_average || 0)),
         fans: [...results("movies").map(x => ({...x, media_type:"movie"})), ...results("tv").map(x => ({...x, media_type:"tv"}))].sort((a,b) => (b.vote_count || 0) - (a.vote_count || 0)),
         partial: failed.length > 0,
         failedSections: failed
