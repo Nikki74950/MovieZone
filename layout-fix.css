@@ -1,61 +1,124 @@
-/* MovieZone layout stabilisation: remove accidental horizontal offset/overflow. */
-*,
-*::before,
-*::after { box-sizing: border-box; }
-html, body {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  overflow-x: hidden;
+/* MovieZone responsive layout and touch-scroll stabilisation. */
+*,*::before,*::after{box-sizing:border-box}
+html{
+  width:100%;
+  max-width:100%;
+  min-height:100%;
+  margin:0;
+  overflow-x:clip;
+  scroll-behavior:smooth;
+  -webkit-text-size-adjust:100%;
 }
-body { position: relative; }
-main { width: 100%; min-width: 0; margin: 0 auto; }
-.site-header, footer { width: 100%; min-width: 0; }
-.hero { width: 100%; min-width: 0; }
-.hero-copy {
-  width: min(100% - 2 * clamp(16px, 3.2vw, 48px), 1440px);
-  max-width: 1440px;
-  margin-inline: auto;
+body{
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  min-height:100%;
+  margin:0;
+  position:relative;
+  overflow-x:clip;
+  overscroll-behavior-y:auto;
+  -webkit-overflow-scrolling:touch;
 }
-.discovery-section, .browse-section {
-  width: min(100%, 1440px);
-  max-width: 1440px;
-  margin-inline: auto;
-  min-width: 0;
+main,#home{width:100%;max-width:none;min-width:0;margin-inline:auto}
+.site-header,footer,.hero{width:100%;max-width:100%;min-width:0}
+img,iframe,video{max-width:100%}
+.discovery-section,.browse-section,.watchlist-section,.history-section{
+  box-sizing:border-box;
+  min-width:0;
 }
-.discovery-section { border-radius: 8px; }
-.movie-rail, .movie-grid, .saved-grid,
-.discovery-controls, .provider-list, .genre-list {
-  min-width: 0;
-  max-width: 100%;
+.movie-rail{
+  min-width:0;
+  max-width:100%;
+  overflow-x:auto;
+  overflow-y:hidden;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-x pan-y;
+  scrollbar-width:none;
 }
-.movie-rail {
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  -webkit-overflow-scrolling: touch;
-}
-.watchlist-section, .history-section {
-  width: 100%;
-  min-width: 0;
-}
-img, iframe, video { max-width: 100%; }
-@media (max-width: 720px) {
-  body { padding-left: 0 !important; padding-right: 0 !important; }
-  .site-header { padding-left: 16px; padding-right: 16px; }
-  .hero-copy { width: 100%; padding-left: 16px; padding-right: 16px; }
-  .discovery-section, .browse-section {
-    width: 100%;
-    max-width: none;
-    margin-left: 0;
-    margin-right: 0;
-    padding-left: 16px;
-    padding-right: 16px;
-    border-radius: 0;
+.movie-rail::-webkit-scrollbar{display:none}
+.movie-grid,.saved-grid,.provider-list,.genre-list,.discovery-controls{min-width:0;max-width:100%}
+.mz-ad-slot{width:100%;max-width:100%;min-width:0;overflow:hidden}
+@media(max-width:760px){
+  html,body{width:100%;max-width:100%;overflow-x:clip}
+  body{padding-left:0!important;padding-right:0!important;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+  main,#home{width:100%!important;max-width:none!important;margin-inline:0!important}
+  .site-header{
+    width:100%;max-width:100%;min-width:0;
+    padding-left:16px!important;padding-right:16px!important;
   }
-  .watchlist-section, .history-section {
-    padding-left: 16px;
-    padding-right: 16px;
+  .header-tools{min-width:0;max-width:55%;margin-left:auto}
+  .search-box{min-width:0;max-width:100%}
+  .hero{width:100%;max-width:100%;min-width:0;overflow:hidden}
+  .hero-copy{
+    position:relative!important;
+    left:auto!important;right:auto!important;
+    bottom:auto!important;transform:none!important;
+    width:100%!important;max-width:none!important;
+    margin:0!important;
+    padding:clamp(150px,28vh,220px) 16px 30px!important;
   }
-  .movie-rail { margin-right: -16px; padding-right: 16px; }
-  .mobile-nav { left: 10px; right: 10px; max-width: calc(100% - 20px); }
+  .hero-count{right:16px}
+  .mz-whatsapp-cta{
+    box-sizing:border-box!important;
+    width:calc(100% - 32px)!important;
+    max-width:none!important;
+    margin:18px 16px!important;
+    padding:16px!important;
+  }
+  .discovery-section,.browse-section{
+    box-sizing:border-box!important;
+    width:100%!important;max-width:none!important;min-width:0!important;
+    margin-left:0!important;margin-right:0!important;
+    padding-left:16px!important;padding-right:16px!important;
+  }
+  .discovery-section{border-radius:0!important}
+  .watchlist-section,.history-section{
+    box-sizing:border-box!important;width:100%!important;max-width:none!important;
+    margin:0!important;padding-left:16px!important;padding-right:16px!important;
+  }
+  .content-row,.row-heading,.section-heading{min-width:0;max-width:100%}
+  .row-heading{align-items:flex-start;flex-wrap:wrap}
+  .row-heading>span{max-width:100%;margin-left:0}
+  .movie-rail{
+    width:calc(100% + 16px);
+    max-width:none;
+    margin-right:-16px;
+    padding:4px 16px 12px 0;
+  }
+  .movie-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+  .discovery-controls{grid-template-columns:minmax(0,1fr);gap:10px}
+  .discovery-controls label,.discovery-controls select{width:100%;min-width:0}
+  .provider-list,.genre-list{width:100%;min-width:0}
+  .player-shell,.player-mount{width:100%;max-width:100%;min-width:0}
+  .player-mount{aspect-ratio:16/9;min-height:0}
+  .player-mount iframe{width:100%;height:100%;min-height:0}
+  .detail-dialog{
+    box-sizing:border-box;
+    width:100%;max-width:100%;height:100dvh;max-height:100dvh;
+    margin:0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px));
+    overflow-x:hidden;overflow-y:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+  }
+  .mobile-nav{
+    left:10px!important;right:10px!important;
+    bottom:calc(9px + env(safe-area-inset-bottom,0px))!important;
+    width:auto!important;max-width:calc(100% - 20px)!important;
+  }
+  .mz-whatsapp-float{right:12px!important;max-width:calc(100vw - 24px)}
+  footer{box-sizing:border-box;width:100%;max-width:100%;padding-left:16px;padding-right:16px}
+}
+@media(max-width:390px){
+  .site-header{padding-inline:12px!important}
+  .brand{font-size:20px}
+  .search-box{width:min(43vw,160px)!important}
+  .hero-copy{padding-left:14px!important;padding-right:14px!important}
+  .discovery-section,.browse-section,.watchlist-section,.history-section{padding-left:14px!important;padding-right:14px!important}
+  .movie-rail{width:calc(100% + 14px);margin-right:-14px;padding-right:14px}
+  .mobile-nav{left:8px!important;right:8px!important;max-width:calc(100% - 16px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
 }
