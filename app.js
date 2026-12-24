@@ -102,10 +102,12 @@ async function loadMoreTitles(type){
 
 async function loadDiscoveryOptions(){
  const type=state.browseType,region=state.browseRegion;
- const [genres,providers]=await Promise.all([
+ const [genresResult,providersResult]=await Promise.allSettled([
   request("/genres?type="+type),
   request("/providers?type="+type+"&region="+region)
  ]);
+ const genres=genresResult.status==="fulfilled"?genresResult.value:{genres:[]};
+ const providers=providersResult.status==="fulfilled"?providersResult.value:{results:[]};
  state.availableGenres=genres.genres||[];
  const allowedProviderIds = new Set(["8","9","15","337"]);
  state.availableProviders=(providers.results||[]).filter(p=>allowedProviderIds.has(String(p.provider_id)));
