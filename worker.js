@@ -156,7 +156,8 @@ async function handleApi(request, env) {
     }
     if (parts[0] === "providers" && parts.length === 1) {
       const type = url.searchParams.get("type") === "tv" ? "tv" : "movie";
-      const region = "US";
+      const requestedRegion = (url.searchParams.get("region") || "NG").toUpperCase();
+      const region = /^[A-Z]{2}$/.test(requestedRegion) ? requestedRegion : "NG";
       const data = await tmdb("/watch/providers/" + type + "?watch_region=" + region, env);
       const allowedProviderIds = new Set([8, 9, 15, 337]); // Netflix, Prime Video, Hulu, Disney+
       const results = (data.results || []).filter(provider => allowedProviderIds.has(Number(provider.provider_id)));
