@@ -1,179 +1,40 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="google-site-verification" content="-0pu3t_9kpsCeO_4uoexPvBTbO-esoEttUnmIQHr5ts">
-  <meta name="theme-color" content="#000000">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="Explore movies, TV shows, anime, trending titles, ratings, genres and entertainment discoveries on MovieZone. Find your next favourite film or series.">
-  <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta property="og:url" content="https://movie-zone.site/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:site_name" content="MovieZone">
-  <meta property="og:title" content="MovieZone — Discover Movies, TV Shows & Anime">
-  <meta property="og:description" content="Explore movies, TV shows, anime, trending titles, ratings and entertainment discoveries on MovieZone.">
-  <meta name="twitter:title" content="MovieZone — Discover Movies, TV Shows & Anime">
-  <meta name="twitter:description" content="Explore movies, TV shows, anime, trending titles, ratings and entertainment discoveries on MovieZone.">
-  <meta property="og:type" content="website">
-  <title>MovieZone – Discover Movies, TV Shows &amp; Anime</title>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "MovieZone",
-    "url": "https://movie-zone.site/",
-    "description": "Explore movies, TV shows, anime, ratings, genres and entertainment discoveries.",
-    "inLanguage": "en"
-  }
-  </script>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="canonical" href="https://movie-zone.site/">
-  <link rel="preconnect" href="https://image.tmdb.org">
-
-  <link rel="dns-prefetch" href="//embed.getanimate.tech">
-  <link rel="preconnect" href="https://embed.getanimate.tech">
-  <link rel="stylesheet" href="css_style.css">
-  <link rel="stylesheet" href="moviezone-design.css?v=1">
-  <link rel="stylesheet" href="download-feature.css?v=1">
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080a0d"><meta name="description" content="MovieZone — discover movies, series and anime.">
+<title>MovieZone — Discover your next favourite</title>
+<link rel="preconnect" href="https://image.tmdb.org"><link rel="preconnect" href="https://api.themoviedb.org">
+<style>
+:root{--bg:#080a0d;--panel:#11151b;--panel2:#171d25;--text:#f4f6f8;--muted:#9aa5b2;--lime:#c6f36b;--line:#27303a}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.topbar{height:76px;display:flex;align-items:center;gap:34px;padding:0 5vw;border-bottom:1px solid #ffffff12;position:sticky;top:0;z-index:20;background:#080a0dee;backdrop-filter:blur(18px)}.logo{font-size:25px;font-weight:950;letter-spacing:-1.5px;text-decoration:none;color:white;white-space:nowrap}.logo span{color:var(--lime)}nav{display:flex;gap:25px}nav a{color:#aeb7c2;text-decoration:none;font-weight:650}nav a:hover,nav a.active{color:white}.search{margin-left:auto;display:flex;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:0 15px;width:min(280px,32vw)}.search input{width:100%;background:none;border:0;outline:0;color:white;padding:11px 8px}.pill{border:1px solid var(--line);background:var(--panel);color:white;border-radius:999px;padding:10px 16px}.hero{min-height:570px;position:relative;display:flex;align-items:flex-end;padding:70px 7vw 55px;overflow:hidden;background:#151a20}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080a0d 0%,#080a0ddd 36%,#080a0d55 75%),linear-gradient(0deg,#080a0d 0%,transparent 65%),var(--backdrop);background-size:cover;background-position:center;opacity:.95}.hero-copy{position:relative;z-index:1;max-width:640px}.eyebrow{color:var(--lime);font-size:11px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.02;letter-spacing:-3px;margin:12px 0}.hero p{color:#c1c8d0;max-width:550px}.actions{display:flex;gap:12px;margin-top:25px}.primary{background:var(--lime);color:#10150a;border:0;border-radius:8px;padding:13px 22px;font-weight:900}.secondary{background:#ffffff16;color:white;border:1px solid #ffffff55;border-radius:8px;padding:12px 20px;font-weight:750}.wrap{padding:38px 5vw}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:18px}.section-head h2{font-size:25px;margin:0;letter-spacing:-.7px}.section-head small,.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}.card{min-width:0;cursor:pointer}.poster{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;background:var(--panel2);display:block;transition:transform .2s}.card:hover .poster{transform:translateY(-5px)}.card h3{font-size:14px;margin:9px 0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.card p{font-size:12px;color:var(--muted);margin:0}.rating{color:var(--lime)}.empty{color:var(--muted);padding:30px;background:var(--panel);border-radius:12px;grid-column:1/-1}.genres{display:flex;gap:9px;flex-wrap:wrap}.genre{padding:9px 16px;border:1px solid var(--line);background:var(--panel);color:#dce2e8;border-radius:999px}.genre.active{background:var(--lime);color:#10150a;border-color:var(--lime)}footer{border-top:1px solid var(--line);padding:30px 5vw;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.modal{border:1px solid var(--line);border-radius:16px;background:#10151c;color:white;width:min(760px,92vw);padding:0;max-height:88vh;overflow:auto}.modal::backdrop{background:#000c;backdrop-filter:blur(6px)}.modal-inner{padding:26px}.modal-top{display:flex;justify-content:space-between;gap:20px}.close{border:0;background:#ffffff18;color:white;border-radius:50%;width:38px;height:38px;font-size:24px}.detail{display:grid;grid-template-columns:180px 1fr;gap:24px;margin-top:15px}.detail img{width:100%;border-radius:10px}.detail h2{margin:0;font-size:30px}.detail p{color:#b8c1cb}.notice{padding:12px 15px;border:1px solid #d2a64b55;background:#d2a64b12;color:#f2d69b;border-radius:9px;font-size:13px;margin-top:18px}.settings{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.settings input{flex:1;min-width:220px;background:#0a0d11;border:1px solid var(--line);border-radius:8px;padding:12px;color:white}.mobile{display:none}
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.topbar{gap:18px}nav{gap:14px}}@media(max-width:620px){.topbar{height:64px;padding:0 4vw;gap:12px}.topbar nav{display:none}.search{width:auto;flex:1}.topbar>.pill{padding:9px 11px}.hero{min-height:510px;padding:50px 6vw 38px}.hero h1{letter-spacing:-1.8px}.wrap{padding:28px 4vw}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.section-head h2{font-size:21px}.detail{grid-template-columns:105px 1fr;gap:14px}.detail h2{font-size:22px}.mobile{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0b0e13f5;border-top:1px solid var(--line);z-index:18;justify-content:space-around;padding:10px 4px calc(10px + env(safe-area-inset-bottom))}.mobile a{color:#b9c2cc;text-decoration:none;font-size:11px;text-align:center}.mobile a span{display:block;font-size:18px}footer{padding-bottom:90px}}
+</style></head>
 <body>
-  <div id="mz-splash" role="status" aria-label="MovieZone loading"><div class="mz-splash-inner"><span class="mz-splash-logo">MOVIEZONE</span><div class="mz-loader" aria-hidden="true"><span></span></div><p class="mz-loading-label">LOADING YOUR EXPERIENCE</p></div></div>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="MovieZone home">Movie<span>Zone</span><i></i></a>
-    <nav aria-label="Main navigation">
-      <a class="active" href="#home">Home</a><a href="#movies">Movies</a><a href="#shows">Series</a><a href="#genreList">Genres</a><a href="#watchlist">My List</a><a href="#anime">Anime</a><a href="#aot-movies">AOT Movies</a>
-    </nav>
-    <div class="header-tools">
-      <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search titles" aria-label="Search movies and shows"></label>
-      <label class="language-picker"><span class="sr-only">Language</span><select aria-label="Language"><option>English</option></select></label>
-      <button class="header-icon" id="downloadShortcut" type="button" aria-label="Download options" title="Download options">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 17v3h16v-3"/></svg>
-      </button>
-      <button class="header-icon" id="notificationShortcut" type="button" aria-label="Notifications" title="Notifications">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i class="notification-dot"></i>
-      </button>
-    </div>
-  </header>
-  <main id="home">
-    <section class="hero" aria-label="Spotlight title">
-      <div class="hero-backdrop" id="featuredBackdrop"></div>
-      <div class="hero-shade"></div>
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> MOVIE & SERIES</p>
-        <h1 id="featuredTitle">Stories worth staying in for.</h1>
-        <p class="feature-meta" id="featuredMeta">Discover something new</p>
-        
-        <div class="hero-actions">
-          <button class="button button-lime" id="featuredWatch" type="button">▶ <span>Watch now</span></button>
-          <button class="button button-outline" id="featuredSave" type="button">＋ <span>Add to My List</span></button>
-        </div>
-        <div class="feature-thumbs" id="featuredThumbs" aria-label="Choose featured title"></div>
-      </div>
-      <div class="hero-count" aria-hidden="true"><span id="featuredNumber">01</span> / <span id="featuredCount">01</span></div>
-    </section>
-    <section class="mz-whatsapp-cta" aria-label="MovieZone WhatsApp channel" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:22px auto;padding:18px 22px;max-width:1200px;border:1px solid rgba(37,211,102,.35);border-radius:16px;background:rgba(37,211,102,.07)">
-      <div><p class="eyebrow" style="margin:0 0 6px;color:#25d366">MOVIEZONE COMMUNITY</p><h2 style="margin:0;font-size:clamp(18px,3vw,24px)">Get MovieZone updates on WhatsApp</h2><p style="margin:6px 0 0;opacity:.75">Follow our channel for news, new releases and announcements.</p></div>
-      <a href="https://whatsapp.com/channel/0029VbCzwOJKmCPTZMtG183C" target="_blank" rel="noopener noreferrer" aria-label="Follow MovieZone channel on WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:#25d366;color:#07130b;text-decoration:none;font-weight:800;white-space:nowrap">◉ Follow on WhatsApp</a>
-    </section>
-    <aside class="mz-ad-slot" id="mz-ad-slot-1" aria-label="Advertisement">
-
-    </aside>
-      
-    <section class="discovery-section" id="discover">
-      <div class="discovery-heading"><div><p class="eyebrow">BROWSE BY SERVICE</p><h2>Streaming on</h2></div><span id="providerRegionLabel">United States catalogue · Streaming services</span></div>
-      <div class="discovery-controls">
-        <label>Browse<select id="browseType"><option value="movie">Movies</option><option value="tv">Series</option></select></label>
-        <label>Streaming region<select id="browseRegion" aria-label="Streaming availability region"><option value="NG" selected>Nigeria</option></select></label>
-        <label>Sort titles<select id="browseSort"><option value="popularity.desc">Most popular</option><option value="vote_average.desc">Highest rated</option><option value="primary_release_date.desc">Newest first</option><option value="revenue.desc">Top earning</option></select></label>
-        
-      </div>
-      <div class="provider-list" id="providerList" aria-label="Streaming providers"><p class="muted">Loading streaming services…</p></div>
-      <div class="genre-heading" id="genres"><div><h2>Genres</h2></div><button class="clear-discovery" id="clearDiscovery" type="button">Clear filters</button></div>
-      <div class="genre-list" id="genreList"><p class="muted">Loading genres…</p></div>
-      <div class="discovery-results" id="discoveryResults" hidden><div class="row-heading"><h3 id="discoveryResultsTitle">Explore titles</h3></div><div class="movie-grid" id="discoveryGrid"></div></div>
-    </section>
-          
-    <section class="browse-section" id="movies">
-      <div class="section-heading"><div><h2>Explore</h2></div><span class="status-pill" id="catalogueStatus">Connecting to catalogue…</span></div>
-      <div class="toolbar"><div class="filters" role="group" aria-label="Filter titles"><button class="filter active" data-filter="all">For you</button><button class="filter" data-filter="movie">Movies</button><button class="filter" data-filter="tv">Series</button></div></div>
-      <div class="content-row" id="searchResultsRow" hidden><h3>Search results</h3><div class="movie-grid" id="searchResultsGrid"></div></div>
-      <div class="content-row rail-section"><div class="row-heading"><h3>Trending Today</h3><span>WHAT’S HOT RIGHT NOW</span></div><div class="movie-rail" id="trendingTodayGrid"><p class="muted">Loading today’s trends…</p></div></div>
-      <div class="content-row rail-section"><div class="row-heading"><h3>Popular This Week</h3><span>TOP PICKS THIS WEEK</span></div><div class="movie-rail" id="trendingGrid"><p class="muted">Loading weekly favourites…</p></div></div>
-      <div class="content-row rail-section"><div class="row-heading"><h3>Latest Releases</h3><span>FRESHLY ADDED</span></div><div class="movie-rail" id="latestGrid"><p class="muted">Loading latest releases…</p></div></div>
-      <div class="content-row rail-section"><div class="row-heading"><h3>Top-Rated Movies</h3><span>HIGHEST-RATED FILMS</span></div><div class="movie-rail" id="topRatedMoviesGrid"><p class="muted">Loading top-rated movies…</p></div></div>
-      <div class="content-row rail-section"><div class="row-heading"><h3>Fans’ favourites</h3><span>LOVED BY MOVIE FANS</span></div><div class="movie-rail" id="fansGrid"><p class="muted">Loading fan favourites…</p></div></div>
-      <div class="content-row rail-section"><div class="row-heading"><h3>Comedy</h3><span>LIGHTEN THE MOOD</span></div><div class="movie-rail" id="comedyGrid"><p class="muted">Loading comedy movies…</p></div></div>
-      <div class="content-row rail-section"><aside class="mz-ad-slot" id="mz-ad-slot-2" aria-label="Advertisement">
-
-    </aside>
-      <div class="row-heading"><h3>Picked for you</h3><span>BASED ON YOUR WATCH HISTORY</span></div><div class="movie-rail" id="personalGrid"><p class="muted">Building your recommendations…</p></div></div>
-      <div class="content-row rail-section"><div class="row-heading"><h3>Popular movies</h3><span>EXPLORE MOVIES</span></div><div class="movie-rail" id="moviesGrid"><p class="muted">Loading movies…</p></div><button class="load-more-button" id="loadMoreMovies" data-load-more="movie" type="button">Load more movies</button></div>
-      <div class="content-row rail-section" id="shows"><div class="row-heading"><h3>Popular series</h3><span>WORTH THE BINGE</span></div><div class="movie-rail" id="showsGrid"><p class="muted">Loading TV shows…</p></div><button class="load-more-button" id="loadMoreSeries" data-load-more="tv" type="button">Load more series</button></div>
-      
-    </section>
-          
-    <aside class="mz-ad-slot" id="mz-ad-slot-3" aria-label="Advertisement">
-
-    </aside>
-    <section class="browse-section anime-section" id="anime"><div class="section-heading"><div><h2>Anime</h2></div><span class="status-pill">ANIME COLLECTION</span></div><div class="content-row rail-section"><div class="movie-rail" id="animeGrid"><p class="muted">Loading anime…</p></div></div></section>
-    <section class="browse-section anime-section" id="aot-movies"><div class="section-heading"><div><h2>Attack on Titan Movies</h2></div><span class="status-pill">AOT COLLECTION</span></div><div class="content-row rail-section"><div class="movie-rail" id="aotMoviesGrid"><p class="muted">Loading Attack on Titan movies…</p></div></div></section>
-    <section class="browse-section" id="movies-2026"><div class="section-heading"><div><h2>2026 Movies</h2></div><span class="status-pill">2026 COLLECTION</span></div><div class="content-row rail-section"><div class="movie-rail" id="year2026Grid"><p class="muted">Loading 2026 movies…</p></div></div><p class="catalogue-note">Release dates and availability can vary by country. Upcoming films appear in listings before release; playback is only available through authorised providers.</p></section>
-      
-
-    <aside class="mz-ad-slot" id="mz-ad-slot-4" aria-label="Advertisement">
-
-    </aside>
-    <section class="watchlist-section" id="watchlist"><div><h2>My List</h2></div><div class="saved-grid" id="watchlistItems">Your watchlist is empty. Add a title using the + button.</div></section>
-    <section class="watchlist-section history-section" id="history"><div><h2>Recently viewed</h2></div><div class="saved-grid" id="historyItems">No recently viewed titles yet.</div></section>
-  </main>
-  <dialog id="detailDialog" class="detail-dialog"><button class="dialog-close" id="closeDialog" aria-label="Close details">×</button><div id="detailContent"></div></dialog>
-  <footer style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
-    <a class="brand" href="#home">Movie<span>Zone</span><i></i></a>
-    <div class="mz-social-links" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-      <a href="https://whatsapp.com/channel/0029VbCzwOJKmCPTZMtG183C" target="_blank" rel="noopener noreferrer" aria-label="Follow MovieZone on WhatsApp" style="display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:1px solid rgba(37,211,102,.55);border-radius:999px;color:#25d366;text-decoration:none;font-weight:700">◉ WhatsApp Channel</a>
-      <a href="https://x.com/RobinHarril7vd" target="_blank" rel="noopener noreferrer" aria-label="Follow MovieZone on X" style="display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:inherit;text-decoration:none;font-weight:700">𝕏&nbsp; Follow us</a>
-      <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmovie-zone.site%2F&text=Discover%20movies%20and%20series%20on%20MovieZone" target="_blank" rel="noopener noreferrer" aria-label="Share MovieZone on X" style="display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:1px solid rgba(255,255,255,.18);border-radius:999px;color:inherit;text-decoration:none;font-weight:700">Share on 𝕏</a>
-    </div>
-  </footer>
-  <nav class="mobile-nav" aria-label="Quick navigation">
-    <a href="#home" class="selected" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><b>Home</b></a>
-    <a href="#movies" aria-label="Movies"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><b>Movies</b></a>
-    <a href="#shows" aria-label="Series"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/></svg><b>Series</b></a>
-    <a href="#genreList" aria-label="Genres"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><b>Genres</b></a>
-    <a href="#watchlist" aria-label="My List"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h12v17l-6-4-6 4z"/></svg><b>My List</b></a>
-    <a href="#history" aria-label="History"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><b>History</b></a>
-  </nav>
-  <a class="mz-whatsapp-float" href="https://whatsapp.com/channel/0029VbCzwOJKmCPTZMtG183C" target="_blank" rel="noopener noreferrer" aria-label="Join the MovieZone WhatsApp channel" title="Join MovieZone on WhatsApp" style="position:fixed;right:18px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:1000;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 17px;border-radius:999px;background:#25d366;color:#07130b;text-decoration:none;font:800 14px/1 Arial,sans-serif;box-shadow:0 5px 22px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.22)"><span aria-hidden="true" style="font-size:20px">◉</span><span>Join our channel</span></a>
-  <style>
-    @media(min-width:700px){.mz-whatsapp-float{bottom:22px!important;right:24px!important}}
-    @media(max-width:380px){.mz-whatsapp-float{right:10px!important;min-height:44px!important;padding:0 13px!important;font-size:12px!important}}
-  </style>
-  <script>
-    (() => {
-      const splash = document.getElementById("mz-splash");
-      if (!splash) return;
-      let dismissed = false;
-      const startedAt = performance.now();
-      const hideSplash = () => {
-        if (dismissed) return;
-        dismissed = true;
-        const wait = Math.max(0, 2000 - (performance.now() - startedAt));
-        window.setTimeout(() => {
-          splash.classList.add("is-hidden");
-          window.setTimeout(() => splash.remove(), 260);
-        }, wait);
-      };
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", hideSplash, { once: true });
-      } else {
-        hideSplash();
-      }
-      window.setTimeout(hideSplash, 2000);
-    })();
-  </script>
-  <script src="app.js?v=moviezone-catalogue-fix-1" defer></script>
-  <script src="download-feature.js?v=1" defer></script>
-  <script src="notification-feature.js?v=1" defer></script>
-</body>
-</html>
+<header class="topbar"><a class="logo" href="#">MOVIE<span>ZONE</span></a><nav><a class="active" href="#home">Home</a><a href="#movies">Movies</a><a href="#series">Series</a><a href="#genres">Genres</a><a href="#my-list">My List</a></nav><label class="search">⌕ <input id="search" type="search" placeholder="Search movies..." aria-label="Search titles"></label><button class="pill" id="settingsBtn" title="API settings">⚙</button></header>
+<main id="home"><section class="hero" id="hero"><div class="hero-copy"><div class="eyebrow">YOUR NEXT GREAT WATCH STARTS HERE</div><h1 id="heroTitle">Discover stories<br>worth watching.</h1><p id="heroText">Explore the latest movies, series and fan favourites — all in one place.</p><div class="actions"><button class="primary" id="heroExplore">Explore titles ↗</button><button class="secondary" id="heroSave">＋ My List</button></div></div></section>
+<section class="wrap" id="movies"><div class="section-head"><div><div class="eyebrow">WHAT EVERYONE IS WATCHING</div><h2>Trending movies</h2></div><small>Updated from TMDB</small></div><div class="grid" id="trending"><div class="empty">Add your TMDB API key in settings to load the catalogue.</div></div></section>
+<section class="wrap" id="series"><div class="section-head"><div><div class="eyebrow">BINGE-WORTHY PICKS</div><h2>Popular series</h2></div></div><div class="grid" id="shows"><div class="empty">Series will appear here.</div></div></section>
+<section class="wrap" id="genres"><div class="section-head"><div><div class="eyebrow">FIND YOUR MOOD</div><h2>Browse genres</h2></div></div><div class="genres" id="genreList"><button class="genre" data-genre="28">Action</button><button class="genre" data-genre="35">Comedy</button><button class="genre" data-genre="18">Drama</button><button class="genre" data-genre="27">Horror</button><button class="genre" data-genre="878">Sci-Fi</button><button class="genre" data-genre="16">Animation</button><button class="genre" data-genre="10749">Romance</button><button class="genre" data-genre="53">Thriller</button></div><div class="grid" id="genreResults" style="margin-top:20px"></div></section>
+<section class="wrap" id="my-list"><div class="section-head"><div><div class="eyebrow">SAVE IT FOR LATER</div><h2>My List</h2></div></div><div class="grid" id="watchlist"><div class="empty">Your list is empty. Open a title and tap “Add to My List”.</div></div></section></main>
+<footer><a class="logo" href="#">MOVIE<span>ZONE</span></a><span>Movie information powered by TMDB. MovieZone is an independent discovery experience.</span><span>© <span id="year"></span> MovieZone</span></footer>
+<nav class="mobile"><a href="#home"><span>⌂</span>Home</a><a href="#movies"><span>▣</span>Movies</a><a href="#series"><span>▤</span>Series</a><a href="#my-list"><span>♡</span>My List</a></nav>
+<dialog class="modal" id="detailModal"><div class="modal-inner"><div class="modal-top"><span class="eyebrow">MOVIEZONE TITLE DETAILS</span><button class="close" id="closeDetail">×</button></div><div id="detailContent"></div></div></dialog>
+<dialog class="modal" id="settingsModal"><div class="modal-inner"><div class="modal-top"><h2 style="margin:0">MovieZone settings</h2><button class="close" id="closeSettings">×</button></div><p class="muted">Enter your TMDB API key (v3 auth) to load live movie posters, ratings and search. Your key is saved only in this browser.</p><div class="settings"><input id="apiKey" type="password" placeholder="TMDB API key"><button class="primary" id="saveKey">Save key</button></div><p class="muted" style="font-size:12px">Get a key from your TMDB account → Settings → API. Do not share your key publicly.</p></div></dialog>
+<script>
+(()=>{'use strict';
+const $=s=>document.querySelector(s), key=()=>localStorage.getItem('mz_tmdb_key')||'', img=p=>p?'https://image.tmdb.org/t/p/w500'+p:'', state={featured:null,selected:null};
+$('#year').textContent=new Date().getFullYear();
+function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function api(path){if(!key())throw Error('Add your TMDB API key in settings.');const r=await fetch('https://api.themoviedb.org/3'+path+(path.includes('?')?'&':'?')+'api_key='+encodeURIComponent(key()));if(!r.ok)throw Error('TMDB request failed ('+r.status+'). Check your API key and try again.');return r.json()}
+function card(m,type='movie'){const title=m.title||m.name||'Untitled';return '<article class="card" data-id="'+m.id+'" data-type="'+type+'"><img class="poster" loading="lazy" src="'+img(m.poster_path)+'" alt="'+escapeHtml(title)+'" onerror="this.style.opacity=.2"><h3>'+escapeHtml(title)+'</h3><p><span class="rating">★ '+(m.vote_average?m.vote_average.toFixed(1):'—')+'</span> · '+(m.release_date||m.first_air_date||'Release TBA').slice(0,4)+'</p></article>'}
+function render(id,items,type){const el=$('#'+id);el.innerHTML=items.length?items.map(m=>card(m,type)).join(''):'<div class="empty">No titles found.</div>'}
+async function load(){if(!key())return;try{const [movies,shows]=await Promise.all([api('/trending/movie/day?language=en-US'),api('/tv/popular?language=en-US&page=1')]);render('trending',movies.results.slice(0,12),'movie');render('shows',shows.results.slice(0,12),'tv');const hero=movies.results.find(x=>x.backdrop_path)||movies.results[0];if(hero){state.featured=hero;$('#hero').style.setProperty('--backdrop','url('+img(hero.backdrop_path)+')');$('#heroTitle').textContent=hero.title;$('#heroText').textContent=hero.overview||'Discover your next favourite movie.';$('#heroSave').onclick=()=>save(hero,'movie')}}catch(e){$('#trending').innerHTML='<div class="empty">'+escapeHtml(e.message)+'</div>'}}
+function saved(){try{return JSON.parse(localStorage.getItem('mz_list')||'[]')}catch{return []}}
+function save(m,type){const list=saved();if(!list.some(x=>x.id===m.id&&x.type===type))list.push({...m,type});localStorage.setItem('mz_list',JSON.stringify(list));showList();$('#heroSave').textContent='✓ Added to My List'}
+function showList(){const list=saved();$('#watchlist').innerHTML=list.length?list.map(m=>card(m,type=m.type||'movie')).join(''):'<div class="empty">Your list is empty. Open a title and tap “Add to My List”.</div>'}
+async function details(id,type){try{const m=await api('/'+(type==='tv'?'tv':'movie')+'/'+id+'?language=en-US');state.selected={...m,type};const title=m.title||m.name;$('#detailContent').innerHTML='<div class="detail"><img src="'+img(m.poster_path)+'" alt=""><div><h2>'+escapeHtml(title)+'</h2><p>★ '+(m.vote_average||'—')+' · '+(m.release_date||m.first_air_date||'')+' · '+(m.runtime?m.runtime+' min':'')+'</p><p>'+escapeHtml(m.overview||'No synopsis available.')+'</p><button class="primary" id="addList">＋ Add to My List</button><div class="notice">MovieZone provides discovery information. Full-length playback is available only through authorised streaming services or video files you have permission to use. A trailer may be available below.</div><p><a style="color:var(--lime)" target="_blank" rel="noopener" href="https://www.themoviedb.org/'+(type==='tv'?'tv':'movie')+'/'+id+'">View title on TMDB ↗</a></p></div></div>';$('#addList').onclick=()=>save(m,type);$('#detailModal').showModal()}catch(e){alert(e.message)}}
+document.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)details(c.dataset.id,c.dataset.type);const g=e.target.closest('[data-genre]');if(g){document.querySelectorAll('.genre').forEach(x=>x.classList.remove('active'));g.classList.add('active');api('/discover/movie?with_genres='+g.dataset.genre+'&sort_by=popularity.desc').then(d=>render('genreResults',d.results,'movie')).catch(err=>$('#genreResults').innerHTML='<div class="empty">'+escapeHtml(err.message)+'</div>')}});
+let timer;$('#search').addEventListener('input',e=>{clearTimeout(timer);const q=e.target.value.trim();if(!q)return;timer=setTimeout(async()=>{try{const d=await api('/search/multi?query='+encodeURIComponent(q)+'&include_adult=false');const results=d.results.filter(x=>x.media_type==='movie'||x.media_type==='tv');$('#trending').innerHTML=results.length?results.slice(0,12).map(m=>card(m,m.media_type)).join(''):'<div class="empty">No matching titles.</div>';$('#movies').scrollIntoView({behavior:'smooth'})}catch(err){$('#trending').innerHTML='<div class="empty">'+escapeHtml(err.message)+'</div>'}},350)});
+$('#settingsBtn').onclick=()=>{$('#apiKey').value=key();$('#settingsModal').showModal()};$('#closeSettings').onclick=()=>$('#settingsModal').close();$('#closeDetail').onclick=()=>$('#detailModal').close();$('#saveKey').onclick=()=>{const v=$('#apiKey').value.trim();if(!v){alert('Please enter your TMDB API key.');return}localStorage.setItem('mz_tmdb_key',v);$('#settingsModal').close();load()};$('#heroExplore').onclick=()=>$('#movies').scrollIntoView({behavior:'smooth'});showList();load();
+})();
+</script></body></html>
