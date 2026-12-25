@@ -68,7 +68,7 @@ async function handleApi(request, env) {
 
     if (parts[0] === "stream-catalog" && parts.length === 1) {
       const assetUrl = new URL("/stream-catalog.json", request.url);
-      const response = await env.ASSETS.fetch(new Request(assetUrl, request));
+      const response = await env.ASSETS.fetch(new Request(assetUrl.toString(), { method: "GET" }));
       if (!response.ok) return json({ customerCode: "", videos: [] });
       const catalog = await response.json();
       return json({ customerCode: catalog.customerCode || "", videos: Array.isArray(catalog.videos) ? catalog.videos : [] });
