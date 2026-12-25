@@ -66,6 +66,13 @@ async function handleApi(request, env) {
       return json({ error: "Invalid URL encoding" }, 400);
     }
 
+    if (parts[0] === "stream-catalog" && parts.length === 1) {
+      const assetUrl = new URL("/stream-catalog.json", request.url);
+      const response = await env.ASSETS.fetch(new Request(assetUrl, request));
+      if (!response.ok) return json({ customerCode: "", videos: [] });
+      const catalog = await response.json();
+      return json({ customerCode: catalog.customerCode || "", videos: Array.isArray(catalog.videos) ? catalog.videos : [] });
+    }
     if (parts[0] === "health" && parts.length === 1) {
       if (!getTmdbToken(env)) return json({
         ok: false, service: "moviezone-api", cloudflare: "ok",
@@ -211,7 +218,8 @@ async function handleApi(request, env) {
       return json(await tmdb("/tv/" + id + "/season/" + parts[3], env));
     }
     if (parts[2] === "watch-providers" && parts.length === 3) {
-      const region = "US";
+      const requestedRegion = (url.searchParams.get("region") || "NG").toUpperCase();
+      const region = /^[A-Z]{2}$/.test(requestedRegion) ? requestedRegion : "NG";
       const data = await tmdb("/" + kind + "/" + id + "/watch/providers", env);
       return json({
         results: data.results?.[region] || null,
