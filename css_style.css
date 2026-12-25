@@ -191,3 +191,23 @@ footer .logo { color: #fff; }
   .tabs a[aria-current] { color: #fff; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* MovieZone rebuild: dialog visibility and page-specific polish */
+dialog.player:not([open]) { display: none; }
+dialog.player[open] { display: flex; }
+#heroShot { background-position: center 20%; background-size: cover; background-repeat: no-repeat; }
+#heroTitle { max-width: 760px; }
+#heroDots button { border: 0; }
+#genrePicks .genre[aria-current] { background: #fff; color: #000; }
+#apiKey { width: 100%; min-height: 48px; background: #111; border: 1px solid var(--line); border-radius: var(--r); padding: 12px; margin-top: 10px; }
+#detailModal .page { padding-top: 24px; }
+#detailBody .detail { max-width: 1000px; margin: 12px auto; }
+#detailBody .detail > img { width: 100%; max-width: 220px; height: auto; object-fit: cover; border-radius: var(--r); }
+#playerModal .bar { border-bottom: 1px solid var(--line); }
+#playerModal iframe { min-height: 240px; }
+@media(max-width:760px) {
+  #detailBody .detail { grid-template-columns: 110px minmax(0,1fr); }
+  #detailBody .detail > img { width: 110px; }
+  #playerModal .bar { gap: 4px; padding: 6px; }
+  #playerModal .bar button { font-size: 12px; }
+}
