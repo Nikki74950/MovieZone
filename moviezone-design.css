@@ -112,3 +112,12 @@ footer{display:flex;align-items:center;justify-content:space-between;gap:16px;fl
 }
 @media(max-width:390px){.search-box{width:32vw}.header-tools{gap:5px}.header-icon{width:32px;height:32px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+
+/* Licensed streaming availability in title details */
+.watch-provider-group{display:grid;gap:10px;margin:16px 0}
+.watch-provider-group>b{color:var(--muted,#aaa);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.watch-provider-list{display:flex;flex-wrap:wrap;gap:12px}
+.watch-provider{display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04);font-size:13px}
+.watch-provider img{width:30px;height:30px;object-fit:contain;border-radius:7px}
+.watch-options>.button{margin-top:12px}
