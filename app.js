@@ -343,11 +343,8 @@ document.addEventListener("click", event => {
   if (!mount || !frame) return;
   const kind = button.dataset.playTitle || (button.id === "playSelectedEpisode" ? "tv" : "movie");
   const id = button.dataset.titleId || button.dataset.playMovie || button.dataset.playEpisode;
-  if (id && /^[0-9]{1,12}$/.test(String(id))) {
-    frame.dataset.src = kind === "tv"
-      ? "https://embed.getanimate.tech/embed/tv/" + encodeURIComponent(id) + "/1/1"
-      : "https://embed.getanimate.tech/embed/movie/" + encodeURIComponent(id);
-  }
+  // Only use an owner-configured licensed stream or the official trailer.
+  frame.dataset.src = frame.dataset.streamSrc || frame.dataset.trailerSrc || frame.dataset.src || "";
   startGetAnimatePlayback(frame, mount);
 });
 
