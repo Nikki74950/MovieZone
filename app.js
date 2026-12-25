@@ -1,6 +1,6 @@
 const API = "/api";
 const STORAGE = {watchlist:"moviezone-watchlist-v1",history:"moviezone-history-v1"};
-const state = {filter:"all",query:"",watchlist:readStore(STORAGE.watchlist),history:readStore(STORAGE.history),catalogue:{trending:[],trendingToday:[],movies:[],shows:[],latest:[],fans:[],topRated:[],topRatedMovies:[],comedy:[],anime:[],aotMovies:[],year2026:[]},personalRecommendations:[],featured:null,remoteResults:[],detailItems:[],currentDetailId:null,currentDetailKind:"movie",searchTimer:null,browseType:"movie",browseSort:"popularity.desc",browseRegion:"US",browseGenre:"",browseProvider:"",discoveryResults:[],moviePage:1,tvPage:1,movieLoading:false,tvLoading:false};
+const state = {filter:"all",query:"",watchlist:readStore(STORAGE.watchlist),history:readStore(STORAGE.history),catalogue:{trending:[],trendingToday:[],movies:[],shows:[],latest:[],fans:[],topRated:[],topRatedMovies:[],comedy:[],anime:[],aotMovies:[],year2026:[]},personalRecommendations:[],featured:null,remoteResults:[],detailItems:[],currentDetailId:null,currentDetailKind:"movie",searchTimer:null,browseType:"movie",browseSort:"popularity.desc",browseRegion:"NG",browseGenre:"",browseProvider:"",discoveryResults:[],moviePage:1,tvPage:1,movieLoading:false,tvLoading:false};
 const $ = (selector) => document.querySelector(selector);
 
 
@@ -212,7 +212,7 @@ async function loadMovieZoneStream(kind,id){
 }
 function startGetAnimatePlayback(frame,mount){
  if(!frame||!mount)return;
- const host="https://embed.getanimate.tech";
+ const host="https://www.youtube-nocookie.com";
  if(!document.querySelector('link[data-mz-player-preconnect]')){
   const preconnect=document.createElement("link");preconnect.rel="preconnect";preconnect.href=host;preconnect.crossOrigin="anonymous";preconnect.dataset.mzPlayerPreconnect="true";document.head.appendChild(preconnect);
   const dns=document.createElement("link");dns.rel="dns-prefetch";dns.href=host;document.head.appendChild(dns);
@@ -283,10 +283,10 @@ async function openDetails(key){
     if(!episodeSelect)return;
     episodeSelect.innerHTML=Array.from({length:count},(_,i)=>'<option value="'+(i+1)+'">Episode '+(i+1)+'</option>').join("");
     episodeSelect.value=String(Math.min(selectedEpisode,count));
-    frame.dataset.src="https://embed.getanimate.tech/embed/tv/"+encodeURIComponent(data.id)+"/"+season+"/"+episodeSelect.value;
+    frame.dataset.src=frame.dataset.trailerSrc||"";
    };
    seasonSelect?.addEventListener("change",refreshEpisodes);
-   episodeSelect?.addEventListener("change",()=>{frame.dataset.src="https://embed.getanimate.tech/embed/tv/"+encodeURIComponent(data.id)+"/"+Number(seasonSelect?.value||1)+"/"+Number(episodeSelect.value||1);});
+   episodeSelect?.addEventListener("change",()=>{frame.dataset.src=frame.dataset.trailerSrc||"";});
    $("#watchSelectedEpisode")?.addEventListener("click",()=>startGetAnimatePlayback(frame,playerMount));
   }else{
    $("#watchMovieNow")?.addEventListener("click",()=>startGetAnimatePlayback(frame,playerMount));
@@ -370,9 +370,9 @@ document.addEventListener("change",async event=>{
     const episodes=seasonData.episodes||[];
     episodeSelect.innerHTML=episodes.length?episodes.map(ep=>'<option value="'+ep.episode_number+'">Episode '+ep.episode_number+(ep.name?' · '+escapeHtml(ep.name):'')+'</option>').join(""):'<option value="1">Episode 1</option>';
   }catch{}
-  const source="https://embed.getanimate.tech/embed/tv/"+encodeURIComponent(titleId)+"/"+season+"/"+Number(episodeSelect.value||1);
+  const source=frame.dataset.trailerSrc||"";
   frame.dataset.src=source;
-  if(frame.dataset.started==="true")frame.src=source;
+  if(frame.dataset.started==="true"&&source)frame.src=source;
 });
 document.addEventListener("change",event=>{
   const episodeSelect=event.target.closest("#getAnimateEpisode");
@@ -381,9 +381,9 @@ document.addEventListener("change",event=>{
   const titleId=$("#getAnimateSeason")?.dataset.titleId;
   const frame=$("#getAnimateFrame");
   if(titleId&&frame){
-    const source="https://embed.getanimate.tech/embed/tv/"+encodeURIComponent(titleId)+"/"+season+"/"+Number(episodeSelect.value||1);
+    const source=frame.dataset.trailerSrc||"";
     frame.dataset.src=source;
-    if(frame.dataset.started==="true")frame.src=source;
+    if(frame.dataset.started==="true"&&source)frame.src=source;
   }
 });
 
