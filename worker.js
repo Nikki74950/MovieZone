@@ -172,7 +172,8 @@ async function handleApi(request, env) {
     }
     if (parts[0] === "discover" && parts.length === 1) {
       const type = url.searchParams.get("type") === "tv" ? "tv" : "movie";
-      const region = "US";
+      const requestedRegion = (url.searchParams.get("region") || "NG").toUpperCase();
+      const region = /^[A-Z]{2}$/.test(requestedRegion) ? requestedRegion : "NG";
       let sort = url.searchParams.get("sort") || "popularity.desc";
       const allowedSorts = type === "tv"
         ? ["popularity.desc","vote_average.desc","first_air_date.desc","primary_release_date.desc"]
