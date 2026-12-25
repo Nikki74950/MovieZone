@@ -32,7 +32,7 @@
       event.preventDefault();
       const title = dialog.querySelector("#mz-download-query").value.trim();
       if (!title) return;
-      const url = "https://www.justwatch.com/us/search?q=" + encodeURIComponent(title);
+      const url = "https://www.justwatch.com/ng/search?q=" + encodeURIComponent(title);
       window.open(url, "_blank", "noopener,noreferrer");
     });
     trigger.addEventListener("click", () => {
