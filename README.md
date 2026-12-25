@@ -1,47 +1,27 @@
 # MovieZone
 
-A responsive movie and TV discovery website using MovieZone's lime green, white and light-grey visual identity.
+Responsive movie and series discovery website built with HTML, CSS, JavaScript and the TMDB API.
 
-## Cloudflare Workers deployment
+## Included features
+- Responsive desktop and mobile layout.
+- Trending, popular and top-rated movies.
+- Popular TV series.
+- Search for movies and series.
+- Browse movies by genre and sort by popularity, rating, now playing or upcoming.
+- Movie and series detail pages with ratings, synopsis, cast and available YouTube trailers.
+- Personal watchlist saved in the visitor's browser.
+- TMDB API key settings stored locally in the visitor's browser, not in this public repository.
 
-This repository uses a Cloudflare Worker with Static Assets. The Worker handles the API and serves the existing root-level HTML, CSS, JavaScript and image assets.
+## Setup
+1. In the GitHub repository, open **Settings → Pages**.
+2. Under Build and deployment, choose **Deploy from a branch**.
+3. Select the **main** branch and **/(root)** folder, then save.
+4. Wait for GitHub Pages to publish the site.
+5. Create a TMDB API key from https://www.themoviedb.org/settings/api.
+6. Open MovieZone, select **Settings (⚙)**, paste the v3 API key and save.
 
-1. Connect this repository to Cloudflare Workers Builds, using the repository root.
-2. Set the deploy command to `npx wrangler deploy`. No build command or package installation is required.
-3. In the Worker's settings, add a server-side secret named `TMDB_API_KEY` containing your TMDB API Read Access Token. Do not put the token in browser JavaScript or commit it to Git.
-4. Deploy, then visit `/api/health`. It should return `ok: true` and report whether the secret is configured.
+## Playback
+MovieZone plays official YouTube trailers when TMDB provides one. It does not host or unlock full-length movies. Full-film playback requires a licensed streaming provider and that provider's documented, authorised embed/API integration, or video files you have distribution rights to use. Do not place private provider tokens in browser JavaScript.
 
-The `.assetsignore` file keeps Worker source, Wrangler configuration, documentation and the obsolete Pages Functions folder out of the public static asset bundle.
-
-## API routes
-
-- `GET /api/health`
-- `GET /api/home`
-- `GET /api/search?q={query}&page={page}`
-- `GET /api/movie/{id}`
-- `GET /api/tv/{id}`
-- `GET /api/movie/{id}/recommendations`
-- `GET /api/tv/{id}/recommendations`
-- `GET /api/tv/{id}/season/{season_number}`
-- `GET /api/movie/{id}/watch-providers?region=US`
-- `GET /api/tv/{id}/watch-providers?region=US`
-
-## Features
-
-- Responsive homepage and navigation for Home, Movies, TV Shows, Watchlist and History.
-- Live trending, popular movie and popular TV catalogue sections.
-- TMDB-backed search/detail API, recommendations, TV season metadata and regional watch-provider availability.
-- Browser-local watchlist and recently viewed history.
-- Accessible controls, lazy-loaded posters and reduced-motion support.
-
-## Playback, advertising and privacy
-
-MovieZone is a discovery guide and does not host or directly stream full movies or TV episodes. The title details page can open the metadata provider’s official regional watch-options link when one is listed. A direct embedded player requires a separate licensed provider agreement, supported playback API/SDK, and credentials supplied by the site owner. No stream scraping, DRM/paywall bypass or unauthorized hosting is included.
-
-Ad placements are not hard-coded; add only owner-supplied, approved ad snippets after reviewing the ad network's policies.
-
-Watchlist and recent-title history are stored in this browser's localStorage. Clearing browser site data removes them. Add a privacy notice that accurately describes actual storage, analytics, embeds and advertising before launch.
-
-## Metadata and attribution
-
-MovieZone uses TMDB metadata when configured. MovieZone is not endorsed or certified by TMDB. Regional availability is informational and should link users to the provider/TMDB destination rather than implying MovieZone hosts the content. Follow TMDB and JustWatch attribution and usage terms.
+## TMDB attribution
+Movie data and images are provided by TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB. Follow TMDB's current branding, attribution, API usage and commercial-use requirements: https://www.themoviedb.org/documentation/api/terms-of-use.
