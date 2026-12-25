@@ -199,7 +199,7 @@ function startGetAnimatePlayback(frame,mount){
   const dns=document.createElement("link");dns.rel="dns-prefetch";dns.href=host;document.head.appendChild(dns);
  }
  const source=frame.dataset.trailerSrc||frame.dataset.src||"";
- if(!source)return;
+ if(!source){let note=mount.querySelector(".player-no-trailer");if(!note){note=document.createElement("p");note.className="player-no-trailer muted";note.textContent="No official trailer is available for this title.";mount.appendChild(note);}return;}
  let status=mount.querySelector(".player-connection-status");
  if(!status){
   status=document.createElement("div");status.className="player-connection-status";status.setAttribute("role","status");status.setAttribute("aria-live","polite");
